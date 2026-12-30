@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Eden — Histoires en réalité augmentée",
-  "short_name": "Eden",
-  "description": "Des histoires audio, des tags NFC et des objets 3D en réalité augmentée.",
+  "name": "Le QG d’Eden",
+  "short_name": "QG d’Eden",
+  "description": "Des histoires audio et des jeux en réalité augmentée, ouverts par des tags NFC.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

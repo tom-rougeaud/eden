@@ -1,11 +1,12 @@
 /*
- * Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
  */
 import * as D from "./donnees.js";
 import * as RA from "./ra.js";
+import * as JEU from "./jeu.js";
 
 /* ===== SECTION : Outils ===== */
 const $ = (id) => document.getElementById(id);
@@ -59,7 +60,7 @@ function dessinerGrille() {
   const livres = liste().map((h) => {
     const b = el("button", { className: "livre", onclick: () => aller(h.id) });
     if (h.couverture) b.append(el("img", { src: adresse(h.couverture, urlsGrille), alt: "" }));
-    b.append(el("span", { textContent: h.titre })); return b;
+    b.append(el("i", { className: "genre", textContent: h.type === "jeu" ? "Jeu" : "Histoire" }), el("span", { textContent: h.titre })); return b;
   });
   $("grille").replaceChildren(...livres, el("button", { className: "livre ajout", onclick: () => editer(null) }, icone(PLUS), "Ajouter une histoire"));
 }
@@ -72,13 +73,13 @@ function afficherPage() {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   $("bibliotheque").hidden = !!h; $("histoire").hidden = !h;
   if (h) ouvrirHistoire(h); else {
-    fermerHistoire(); dessinerGrille(); document.title = "Eden — Histoires à écouter en réalité augmentée";
+    fermerHistoire(); dessinerGrille(); document.title = "Le QG d’Eden — Histoires et jeux en réalité augmentée";
     if (id) history.replaceState(null, "", "./");            // évite de revoir ce message avec le bouton « retour »
     if (id) demander("Histoire absente de cet appareil", "Ce tag ouvre une histoire rangée sur un autre appareil.\nExporte-la là-bas, puis importe-la ici avec le menu.", "J’ai compris", "");
   }
   scrollTo(0, 0);
 }
-addEventListener("popstate", () => { if (!$("ra").hidden) quitterVue(); else afficherPage(); });
+addEventListener("popstate", () => { if (JEU.enJeu()) JEU.quitter(); else if (!$("ra").hidden) quitterVue(); else afficherPage(); });
 clic("b-retour", () => { if (history.state?.depuisAppli) history.back(); else { history.replaceState(null, "", "./"); afficherPage(); } });
 
 /* ===== SECTION : Lecteur audio ===== */
@@ -95,14 +96,16 @@ function ouvrirHistoire(h) {
     }
   }
   $("h-titre").textContent = h.titre; $("h-resume").textContent = h.resume || ""; $("h-resume").hidden = !h.resume;
-  $("lecteur").hidden = !h.audio; $("sans-audio").hidden = !!h.audio;
+  const jeu = h.type === "jeu"; $("b-jouer").hidden = !jeu || !arPossible; $("b-virtuel").hidden = $("h-regles").hidden = !jeu; $("b-virtuel").className = arPossible ? "" : "primaire";
+  for (const b of document.querySelectorAll("[data-option=modifier],[data-option=exporter]")) b.hidden = jeu;      // un jeu ne se modifie pas dans l’appli
+  $("lecteur").hidden = !h.audio; $("sans-audio").hidden = !!h.audio || jeu;
   $("h-credits").textContent = h.modeles.filter((m) => m.credit).map((m) => "3D : " + m.credit).join("\n"); $("h-sources").hidden = !$("h-credits").textContent; dessinerObjets();
   $("b-ar").hidden = !(h.modeles.length && arPossible); $("b-3d").hidden = !h.modeles.length;
   $("b-video").hidden = !h.video;
   $("b-3d").className = arPossible ? "" : "primaire"; $("b-3d").textContent = arPossible ? "Voir en 3D, sans caméra" : "Voir en 3D";
-  $("h-note").hidden = !h.modeles.length || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
-  $("o-supprimer").hidden = !locales.includes(h); document.title = h.titre + " — Eden";
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.titre, artist: "Eden", artwork: h.couverture ? [{ src: new URL($("h-image").src, location.href).href }] : [] }); } catch (e) { /* facultatif */ }
+  $("h-note").hidden = !(h.modeles.length || jeu) || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
+  $("o-supprimer").hidden = !locales.includes(h); document.title = h.titre + " — Le QG d’Eden";
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.titre, artist: "Le QG d’Eden", artwork: h.couverture ? [{ src: new URL($("h-image").src, location.href).href }] : [] }); } catch (e) { /* facultatif */ }
   majAudio();
 }
 function fermerHistoire() { noterPosition(); audio.pause(); audio.removeAttribute("src"); audio.load(); courante = null; liberer(urlsHistoire); liberer(urlsVignettes); }
@@ -366,6 +369,22 @@ clic("r-quitter", quitterVue);
 $("ra").addEventListener("beforexrselect", (e) => e.preventDefault());
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ra").hidden) { if ($("r-fiche").hidden) $("r-quitter").click(); else fermerFiche(); } });
 
+/* ===== SECTION : Jeu « Eden’s War » ===== */
+JEU.brancherJeu();
+/** Réunit les réglages du jeu et les modèles déjà présents dans les histoires. */
+function optionsJeu() {
+  const modeles = publiees.flatMap((h) => h.modeles);
+  return { armes: courante.armes.map((a) => ({ ...a, modele: modeles.find((m) => m.id === a.id) })).filter((a) => a.modele), carte, lire: D.lire, ecrire: D.ecrire, surFin() { if (history.state?.vue) { ignorerRetour = true; history.back(); } } };
+}
+clic("b-jouer", async () => {
+  $("b-jouer").disabled = true;
+  try { await JEU.jouerAR(optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); } catch (e) {
+    const refus = e?.name === "NotAllowedError" || e?.name === "SecurityError";
+    await demander("Le jeu ne s’est pas lancé", refus ? "Autorise la caméra pour ce site, puis recommence." : "Vérifie que « Services Google Play pour la RA » est installé et à jour, puis recommence.\nDétail : " + (e?.message || e), "J’ai compris", "");
+  } finally { $("b-jouer").disabled = false; }
+});
+clic("b-virtuel", () => { JEU.jouerVirtuel(optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); });
+
 /* ===== SECTION : Tags NFC ===== */
 const nfcPossible = "NDEFReader" in window; let ecoute = false, ecritEnCours = false;
 $("b-scan").hidden = !nfcPossible;
@@ -378,9 +397,9 @@ clic("b-scan", async () => {
         for (const r of message.records) {
           if (r.recordType !== "url" && r.recordType !== "absolute-url") continue;
           let id = null; try { const u = new URL(new TextDecoder().decode(r.data)); if (u.origin === location.origin) id = u.searchParams.get("h"); } catch (e) { /* adresse illisible */ }
-          if (id && D.RE_ID.test(id)) { if (courante?.id !== id && $("ra").hidden) aller(id); return; }
+          if (id && D.RE_ID.test(id)) { if (courante?.id !== id && $("ra").hidden && !JEU.enJeu()) aller(id); return; }
         }
-        bulle("Ce tag ne contient pas d’histoire Eden.");
+        bulle("Ce tag n’ouvre rien dans Le QG d’Eden.");
       };
     }
     bulle("Approche le téléphone du tag.");
@@ -507,9 +526,9 @@ let invite = null;
 const installee = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const estIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); invite = e; });
-addEventListener("appinstalled", () => { invite = null; if ($("d-installer").open) $("d-installer").close(); bulle("Eden est installée."); });
+addEventListener("appinstalled", () => { invite = null; if ($("d-installer").open) $("d-installer").close(); bulle("Le QG d’Eden est installé."); });
 function proposerInstallation(voulu) {
-  if (installee()) { if (voulu) bulle("Eden est déjà installée."); return; }
+  if (installee()) { if (voulu) bulle("Le QG d’Eden est déjà installé."); return; }
   $("i-ios").hidden = !estIos; $("i-autre").hidden = estIos || !!invite; $("i-oui").hidden = !invite; $("i-tard").textContent = voulu ? "Fermer" : "Plus tard"; $("i-jamais").hidden = voulu;
   $("d-installer").showModal();
 }
@@ -531,4 +550,4 @@ relire().then(() => {
   // Après un scan, certains téléphones acceptent la lecture immédiate ; sinon la personne touche « Écouter ».
   if (courante?.audio) audio.play().catch(() => {});
 });
-if (location.hostname === "localhost") window.__ra = RA;      // accès réservé aux essais en local
+if (location.hostname === "localhost") { window.__ra = RA; window.__jeu = JEU; }      // accès réservé aux essais en local

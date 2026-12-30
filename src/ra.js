@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : afficher les modèles 3D, en réalité augmentée (WebXR) ou en simple aperçu, et les piloter au doigt.
@@ -52,6 +52,8 @@ function creerRendu() {
   reticule.visible = false; scene.add(reticule);
   addEventListener("resize", dimensionner);
 }
+/** Prête le moteur d’affichage au jeu : un seul contexte 3D pour toute l’appli. */
+export function moteur() { creerRendu(); return { rendu, zone, environnement: scene.environment }; }
 function dimensionner() {
   if (!rendu || rendu.xr.isPresenting || !zone.clientWidth) return;
   rendu.setSize(zone.clientWidth, zone.clientHeight);
@@ -64,7 +66,7 @@ function dimensionner() {
 /* ===== SECTION : Chargement d’un modèle ===== */
 const chargeur = new GLTFLoader();
 /** Lit un fichier .glb (adresse ou fichier rangé dans l’appareil). */
-async function lireGlb(source) {
+export async function lireGlb(source) {
   if (typeof source === "string") return chargeur.loadAsync(source);
   return chargeur.parseAsync(await source.arrayBuffer(), "");
 }
@@ -84,7 +86,7 @@ export async function analyser(source, largeur = 480, hauteur = 300) {
   rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); dimensionner(); liberer(objet);
   return { max, vignette };
 }
-function liberer(objet) {
+export function liberer(objet) {
   objet.traverse((o) => {
     if (!o.isMesh) return;
     o.geometry.dispose();

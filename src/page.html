@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
+  Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -10,12 +10,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src %EMPREINTES%; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eden — Histoires à écouter en réalité augmentée</title>
-<meta name="description" content="Eden : un lecteur d’histoires audio. Un tag NFC ouvre l’histoire, et ses objets en 3D apparaissent chez toi, en taille réelle, grâce à la réalité augmentée.">
+<title>Le QG d’Eden — Histoires et jeux en réalité augmentée</title>
+<meta name="description" content="Le QG d’Eden : des histoires audio et des jeux en réalité augmentée. Un tag NFC ouvre l’histoire, et ses objets en 3D apparaissent chez toi, en taille réelle, grâce à la réalité augmentée.">
 <meta name="author" content="Tom Rougeaud">
 <link rel="canonical" href="https://tom-rougeaud.github.io/eden/">
-<meta property="og:title" content="Eden — Histoires en réalité augmentée">
-<meta property="og:description" content="Écoute une histoire et fais apparaître ses objets en 3D chez toi.">
+<meta property="og:title" content="Le QG d’Eden — Histoires et jeux en réalité augmentée">
+<meta property="og:description" content="Écoute une histoire, fais apparaître ses objets en 3D chez toi, et joue à Eden’s War.">
 <meta property="og:image" content="https://tom-rougeaud.github.io/eden/images/icone-512.png">
 <meta name="theme-color" content="#101a31">
 <link rel="icon" href="images/favicon-32.png" type="image/png">
@@ -31,10 +31,10 @@
 <!-- ===== Bibliothèque ===== -->
 <main id="bibliotheque">
   <header class="tete">
-    <h1>Eden</h1>
+    <h1>Le QG d’Eden</h1>
     <button class="rond" id="b-menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
-  <p class="accroche">Approche ton téléphone d’un tag : son histoire s’ouvre.</p>
+  <p class="accroche">Approche ton téléphone d’un tag : son histoire ou son jeu s’ouvre.</p>
   <button class="nfc" id="b-scan" hidden><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 0 8M10 5.5a10 10 0 0 1 0 13M14 3a14 14 0 0 1 0 18"/></svg><span>Scanner un tag</span></button>
   <div id="grille"></div>
 </main>
@@ -62,6 +62,9 @@
       <p><b>Ajoute ton fichier MP3.</b> Une seule fois : il reste ensuite sur ce téléphone.</p>
       <button id="b-audio">Choisir le fichier audio</button>
     </div>
+    <button class="primaire" id="b-jouer" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg><span>Jouer chez moi</span></button>
+    <button id="b-virtuel" hidden>Jouer sans caméra</button>
+    <p class="doux" id="h-regles" hidden>Vise avec ton téléphone, touche pour tirer. Plus la cible est petite et loin, plus elle rapporte.<br>Regarde où tu marches. Dehors, joue loin de la route.</p>
     <button class="primaire" id="b-ar" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Lancer la réalité augmentée</span></button>
     <button id="b-video" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Voir la vidéo</span></button>
     <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
@@ -96,6 +99,23 @@
     </div>
   </div>
   <section id="r-fiche" aria-label="Histoire de l’objet" hidden></section>
+</div>
+
+<!-- ===== Jeu « Eden’s War » ===== -->
+<div id="jeu" hidden>
+  <div id="j-voile"></div>
+  <svg id="j-mire" viewBox="-100 -100 200 200" aria-hidden="true"></svg><p id="j-portee"></p>
+  <div id="j-zone"></div>
+  <div id="j-pops" aria-hidden="true"></div>
+  <span id="j-gauche" class="fleche" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span id="j-droite" class="fleche" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+  <button class="rond" id="j-quitter" aria-label="Quitter le jeu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="rond" id="j-son" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="ondes" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="barre" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  <div id="j-tableau" hidden><div><b id="j-score">0</b><small>points</small></div><div><b id="j-chrono">30</b><small>secondes</small></div></div>
+  <p id="j-message" role="status" aria-live="assertive"></p>
+  <section id="j-repere" class="j-panneau" aria-label="Repérage des murs"><p class="j-chiffre"><b id="j-distance">– m</b><span id="j-murs"></span></p><p id="j-consigne" role="status" aria-live="polite"></p><button class="primaire" id="j-suite" hidden>Choisir une arme</button><button id="j-dehors">Jouer sans mur, ou dehors</button></section>
+  <section id="j-choix" class="j-panneau" aria-label="Choix de l’arme" hidden><h2 id="j-nom"></h2><div id="j-armes"></div><div id="j-durees" role="group" aria-label="Durée"><button data-s="30">30 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button></div><button class="primaire" id="j-go">Commencer</button></section>
+  <div id="j-bas" hidden><button id="j-recharger" aria-label="Recharger"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10a8 8 0 1 0 .6 4"/></svg><span id="j-balles"></span></button><button class="primaire" id="j-feu">Tirer</button></div>
+  <section id="j-fin" aria-label="Résultat" hidden><img src="images/edens-war.svg" alt="Eden’s War"><h2 id="f-titre"></h2><p id="f-score"></p><dl><div><dt>Cibles</dt><dd id="f-touches"></dd></div><div><dt>Précision</dt><dd id="f-precision"></dd></div><div><dt>Tir le plus loin</dt><dd id="f-loin"></dd></div><div><dt>Record</dt><dd id="f-record"></dd></div></dl><button class="primaire" id="f-rejouer">Rejouer</button><button id="f-arme">Changer d’arme</button><button class="discret" id="f-quitter">Quitter</button></section>
 </div>
 
 <!-- ===== Fenêtres ===== -->
@@ -138,8 +158,8 @@
 <dialog id="d-message" aria-labelledby="m-titre"><h2 id="m-titre"></h2><p id="m-texte"></p><div class="paire"><button id="m-non">Annuler</button><button class="primaire" id="m-oui">Continuer</button></div></dialog>
 
 <dialog id="d-installer" aria-labelledby="i-titre">
-  <h2 id="i-titre">Installer Eden</h2>
-  <p>Eden s’ouvre alors comme une appli, depuis ton écran d’accueil. Rien n’est envoyé à un tiers.</p>
+  <h2 id="i-titre">Installer Le QG d’Eden</h2>
+  <p>Le QG d’Eden s’ouvre alors comme une appli, depuis ton écran d’accueil. Rien n’est envoyé à un tiers.</p>
   <ol id="i-ios" hidden><li>Touche <b>Partager</b> <svg class="mini" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg></li><li>Choisis <b>Sur l’écran d’accueil</b></li><li>Touche <b>Ajouter</b></li></ol>
   <p id="i-autre" hidden>Ouvre le menu de ton navigateur, puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</p>
   <div class="liste"><button class="primaire" id="i-oui">Installer l’appli</button><button id="i-tard">Plus tard</button><button class="discret" id="i-jamais">Ne plus proposer</button></div>
@@ -147,8 +167,9 @@
 
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p>Eden lit des histoires audio et fait apparaître leurs objets en 3D chez toi.</p>
-  <p>Version 2.4.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Le QG d’Eden réunit des histoires audio et des jeux. Les objets apparaissent en 3D chez toi.</p>
+  <p><b>Eden’s War :</b> les cibles sont en bois. Les distances sont mesurées par le téléphone, à quelques centimètres près sur un bon mur. Les mires sont inspirées des vraies. Les sons sont fabriqués par l’appli.</p>
+  <p>Version 2.5.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
@@ -177,15 +198,15 @@
     <li><a href="https://sketchfab.com/3d-models/escape-germany-eihandgranate-083a9bbbb6af4e8d84de4c93ed521156" target="_blank" rel="noopener">Escape Germany - Eihandgranate</a> par GRIP420, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
   </ul>
   <p><b>Photos :</b> le crédit et la licence de chaque photo sont écrits dans sa fiche.</p>
-  <p>Sauf Nemesis, les modèles ont été allégés pour le téléphone. Les modèles MG 08 et MG 81 ont été dessinés pour Eden.</p>
-  <p><b>Bibliothèque et polices :</b> three.js (licence MIT), Fraunces et Nunito (licence OFL).</p>
+  <p>Sauf Nemesis, les modèles ont été allégés pour le téléphone. Les modèles MG 08 et MG 81 ont été dessinés pour l’appli.</p>
+  <p><b>Bibliothèque et polices :</b> three.js (licence MIT), Fraunces, Nunito et Black Ops One pour le logo (licence OFL).</p>
   <p><b>Limites :</b> la réalité augmentée demande Chrome sur un appareil Android compatible ARCore. Ailleurs, la vue 3D sans caméra la remplace.</p>
 </dialog>
 
 <dialog id="d-confidentialite" aria-labelledby="c-titre">
   <div class="tete-fenetre"><h2 id="c-titre">Confidentialité</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p><b>Tes histoires restent sur ton appareil.</b> Les audios, images et modèles que tu ajoutes ne sont envoyés nulle part.</p>
-  <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée. Aucune image n’est enregistrée ni transmise.</p>
+  <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée et le jeu. Aucune image n’est enregistrée ni transmise. Dans le jeu, le téléphone mesure aussi la distance des murs : ces mesures disparaissent à la fin de la partie. Seul ton record reste sur l’appareil.</p>
   <p><b>NFC :</b> le tag contient seulement l’adresse de l’histoire.</p>
   <p><b>Pas de compte, pas de publicité, pas de traceur.</b> Le site est hébergé par GitHub Pages, qui peut noter l’adresse IP des visites pour sa sécurité.</p>
   <p><b>Sauvegarde :</b> le fichier exporté contient tes histoires. Tu le gardes toi-même. « Effacer mes données » supprime tout de cet appareil.</p>
