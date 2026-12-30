@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scène en réalité augmentée — Histoires</title>
+<meta name="description" content="Scène 3D et réalité augmentée pilotée à distance depuis un téléphone.">
+<meta name="theme-color" content="#12203d">
+<link rel="icon" href="images/favicon-32.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<!-- Conçu par Tom Rougeaud ; page écrite avec Claude (Sonnet 5.5). Aucun CDN : tout est embarqué dans js/scene.js. -->
+</head>
+<body>
+<div id="zone3d"></div>
+<div id="surcouche">
+  <div id="bandeau">
+    <span id="code" aria-label="Code de la scène"></span>
+    <span class="puce" id="nom-modele">…</span>
+  </div>
+  <div id="chargement" hidden>Chargement du modèle…</div>
+  <div id="bas">
+    <div class="carte" id="aide-scene">
+      <p id="statut" class="doux a-masquer">Connexion au canal…</p>
+      <p class="doux a-masquer">Sur ton téléphone, ouvre <b id="lien-tel"></b> et saisis le code ci-dessus.</p>
+      <button class="primaire" id="btn-ar" hidden>Lancer la réalité augmentée</button>
+      <p class="doux" id="msg-ar" hidden>Réalité augmentée indisponible sur cet appareil : l’aperçu 3D fonctionne, piloté de la même façon. (Il faut Chrome sur Android.)</p>
+      <button id="btn-apropos" type="button">À propos et confidentialité</button>
+    </div>
+  </div>
+</div>
+<dialog id="dlg-apropos">
+  <h1>À propos et confidentialité</h1>
+  <p>Conçu par Tom Rougeaud, avec Claude (Sonnet 5.5).</p>
+  <p><b>Modèle 3D :</b> « Nemesis Sniper Rifle » par CaptainToggle, licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, source <a href="https://sketchfab.com/3d-models/nemesis-sniper-rifle-c68434f1190f48e1902be623971b4031" target="_blank" rel="noopener">Sketchfab</a>.</p>
+  <p><b>Données :</b> aucune donnée personnelle n’est collectée. Le code à 5 caractères relie la scène et la télécommande ; les commandes passent en direct et ne sont pas enregistrées. La caméra du téléphone sert seulement à la réalité augmentée et reste sur l’appareil.</p>
+  <form method="dialog"><button class="primaire">Fermer</button></form>
+</dialog>
+<script src="js/scene.js"></script>
+<script>document.getElementById('btn-apropos').addEventListener('click', function () { document.getElementById('dlg-apropos').showModal(); });</script>
+</body>
+</html>

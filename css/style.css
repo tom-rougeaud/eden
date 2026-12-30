@@ -1,0 +1,46 @@
+/* style.css — habillage des deux pages (scène et télécommande). Conçu par Tom Rougeaud ; code écrit avec Claude (Sonnet 5.5). */
+:root { --fond:#12203d; --carte:#1c2f55; --trait:#2f4778; --texte:#eaf0fb; --doux:#a9b8d6; --bleu:#7fb2ff; --or:#e0b25a; --vert:#8dc26f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 16px; background: #2b4676; border: 1px solid #3d5c93; padding: 14px 16px; touch-action: manipulation; }
+button:active { transform: scale(.97); }
+button.actif { outline: 3px solid var(--or); }
+input { font: inherit; color: var(--texte); background: #0e1a33; border: 2px solid var(--trait); border-radius: 14px; padding: 14px; width: 100%; text-align: center; letter-spacing: .3em; text-transform: uppercase; font-size: 1.6rem; }
+.primaire { background: var(--bleu); color: #0b1730; font-weight: 700; }
+.puce { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--carte); color: var(--doux); font-size: .85rem; }
+.puce.ok { color: var(--vert); }
+h1 { font-size: 1.25rem; margin: 0 0 6px; }
+p { line-height: 1.45; margin: 6px 0; }
+.doux { color: var(--doux); font-size: .9rem; }
+a { color: var(--bleu); }
+dialog { background: var(--carte); color: var(--texte); border: 2px solid var(--trait); border-radius: 18px; max-width: min(92vw, 520px); }
+dialog::backdrop { background: rgba(5, 10, 25, .7); }
+.pied { text-align: center; padding: 10px; font-size: .85rem; color: var(--doux); }
+.pied button { background: none; border: 0; padding: 6px 10px; text-decoration: underline; color: var(--doux); }
+
+/* Scène */
+#zone3d { position: fixed; inset: 0; }
+#zone3d canvas { display: block; width: 100%; height: 100%; }
+#surcouche { position: fixed; inset: 0; pointer-events: none; }
+#surcouche > * { pointer-events: auto; }
+#bandeau { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#code { font-size: 1.6rem; letter-spacing: .25em; font-weight: 800; color: var(--or); background: rgba(18,32,61,.85); padding: 6px 14px; border-radius: 14px; }
+#bas { position: absolute; left: 10px; right: 10px; bottom: 14px; display: grid; gap: 8px; justify-items: center; }
+#bas .carte { background: rgba(18,32,61,.88); border-radius: 16px; padding: 10px 14px; max-width: 560px; text-align: center; }
+.en-ar #aide-scene { display: none; }
+#chargement { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(18,32,61,.9); padding: 12px 18px; border-radius: 14px; }
+
+/* Télécommande */
+.tel { max-width: 520px; margin: 0 auto; padding: 14px 14px 30px; display: grid; gap: 14px; }
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.carte { background: var(--carte); border-radius: 18px; padding: 14px; display: grid; gap: 10px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.gros { min-height: 64px; font-weight: 700; }
+#pave { height: 34vh; min-height: 200px; border-radius: 18px; border: 2px dashed var(--trait); display: grid; place-items: center; color: var(--doux); touch-action: none; user-select: none; background: repeating-linear-gradient(45deg, #172745 0 14px, #1a2c4e 14px 28px); text-align: center; padding: 10px; }
+.croix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 280px; margin: 0 auto; width: 100%; }
+.croix button { min-height: 56px; font-size: 1.4rem; touch-action: none; }
+.rang { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.erreur { color: #f0a0a0; min-height: 1.2em; }
+#ecran-pilote { display: grid; gap: 14px; }
+[hidden] { display: none !important; }
+body.connecte #aide-scene .a-masquer { display: none; }

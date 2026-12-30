@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Télécommande AR — Histoires</title>
+<meta name="description" content="Télécommande pour piloter la scène en réalité augmentée.">
+<meta name="theme-color" content="#12203d">
+<link rel="icon" href="images/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<!-- Conçu par Tom Rougeaud ; page écrite avec Claude (Sonnet 5.5). Aucun CDN : tout est embarqué dans js/remote.js. -->
+</head>
+<body>
+<main class="tel">
+  <section id="ecran-code" class="carte">
+    <h1>Télécommande</h1>
+    <p class="doux">Saisis le code affiché sur la scène (5 caractères).</p>
+    <input id="saisie-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="•••••" aria-label="Code de la scène">
+    <p class="erreur" id="erreur-code"></p>
+    <button class="primaire" id="btn-connexion">Se connecter</button>
+    <button id="btn-installer" hidden>Installer sur l’écran d’accueil</button>
+    <p class="doux" id="aide-ios" hidden>iPhone : touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.</p>
+  </section>
+
+  <div id="ecran-pilote" hidden>
+    <div class="entete"><span class="puce" id="lien">En attente de la scène…</span><span><b id="code-actif"></b> <button id="btn-changer" style="padding:6px 10px">Changer</button></span></div>
+    <p class="doux" id="mode" style="margin:0"></p>
+    <section class="carte"><b>Modèle</b><div class="grille" id="liste-modeles"></div></section>
+    <section class="carte">
+      <b>Faire tourner</b>
+      <div id="pave">Glisse ton doigt ici<br>pour tourner le modèle</div>
+      <div class="croix">
+        <span></span><button id="btn-haut" aria-label="Pencher vers le haut">▲</button><span></span>
+        <button id="btn-gauche" aria-label="Tourner à gauche">◀</button><button id="btn-auto">⏸ Auto</button><button id="btn-droite" aria-label="Tourner à droite">▶</button>
+        <span></span><button id="btn-bas" aria-label="Pencher vers le bas">▼</button><span></span>
+      </div>
+    </section>
+    <section class="carte">
+      <div class="rang"><button id="btn-moins" class="gros">− Plus petit</button><button id="btn-plus" class="gros">+ Plus grand</button></div>
+      <div class="rang"><button id="btn-placer">Placer devant moi</button><button id="btn-reset">Réinitialiser</button></div>
+    </section>
+  </div>
+  <div class="pied"><button id="btn-apropos" type="button">À propos et confidentialité</button></div>
+</main>
+<dialog id="dlg-apropos">
+  <h1>À propos et confidentialité</h1>
+  <p>Conçu par Tom Rougeaud, avec Claude (Sonnet 5.5).</p>
+  <p>Modèle 3D d’essai : « Nemesis Sniper Rifle » par CaptainToggle, licence CC BY 4.0 (Sketchfab).</p>
+  <p><b>Données :</b> aucune donnée personnelle n’est collectée. Les commandes passent en direct entre ton téléphone et la scène grâce au code à 5 caractères, sans être enregistrées. Le dernier code saisi reste dans la mémoire de ton navigateur pour te faire gagner du temps.</p>
+  <form method="dialog"><button class="primaire">Fermer</button></form>
+</dialog>
+<script src="js/remote.js"></script>
+<script>document.getElementById('btn-apropos').addEventListener('click', function () { document.getElementById('dlg-apropos').showModal(); });</script>
+</body>
+</html>
