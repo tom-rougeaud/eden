@@ -1,5 +1,5 @@
 """
-Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
+Projet : Le QG d’Eden  ·  Version : 2.11.1  ·  Date : 30/12/2026
 Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
 Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
 Rôle : questions du quiz sur Call of Duty : jeux et dates, armes, maps et zombies, personnages. Appelé par quiz-questions.py.

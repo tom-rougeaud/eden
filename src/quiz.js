@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.11.1  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : le quiz des deux guerres, en catégories. Sept sortes de questions, un indice à la première erreur, une synthèse après chaque réponse.
@@ -62,11 +62,20 @@ async function garder(cle, fichier) {
 }
 const jouable = (q) => !q.besoin || miennes[q.img] || photos[q.img];
 const simplifier = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-/** Ajoute plusieurs images d’un coup : le nom du fichier doit contenir le nom de la personne, du jeu ou de la map. */
+/** Retrouve l’image attendue d’après le nom du fichier : code court, nom complet, ou nom de famille pour un portrait. */
+export function reconnaitre(fichier) {
+  const n = simplifier(fichier.replace(/\.[a-z0-9]+$/i, "")); let choix = null, taille = 0;
+  donnees.images.forEach(([, , liste], g) => liste.forEach(([cle, nom]) => {
+    const complet = simplifier(nom.replace(/\(\d{4}\)/, "")), famille = complet.split(" ").at(-1), code = simplifier(cle), noms = [code, simplifier(nom), complet, complet.replace(/^call of duty /, ""), code.replace(/^(map|arme|scene) /, "")]; if (!g && famille.length > 3) noms.push(famille);
+    // « Call of Duty » figure dans presque tous les titres : le premier jeu demande donc le nom exact.
+    for (const x of noms) if (x.length > 2 && x.length > taille && (x === "call of duty" ? n === x : (" " + n + " ").includes(" " + x + " "))) { choix = cle; taille = x.length; }
+  }));
+  return choix;
+}
+/** Ajoute plusieurs images d’un coup. */
 async function garderPlusieurs(fichiers) {
-  // Les noms les plus longs passent d’abord : « Black Ops II » avant « Black Ops ».
-  const noms = donnees.images.flatMap(([, , l]) => l).map(([cle, nom]) => { const n = simplifier(nom.replace(/\(\d{4}\)/, "")); return [cle, donnees.images[0][2].some((x) => x[0] === cle) ? n.split(" ").at(-1) : n]; }).sort((a, b) => b[1].length - a[1].length); let bons = 0; const rates = [];
-  for (const f of fichiers) { const n = " " + simplifier(f.name.replace(/\.[a-z]+$/i, "")) + " ", t = noms.find(([, x]) => n.includes(" " + x + " ")); try { if (!t) throw new Error("nom"); await garder(t[0], f); bons++; } catch (e) { rates.push(f.name); } }
+  let bons = 0; const rates = [];
+  for (const f of fichiers) { const cle = reconnaitre(f.name); try { if (!cle) throw new Error("nom"); await garder(cle, f); bons++; } catch (e) { rates.push(f.name); } }
   mesImages(); boite.querySelector(".q-lot").textContent = bons + (bons > 1 ? " images ajoutées." : " image ajoutée.") + (rates.length ? " Non reconnues : " + rates.join(", ") + "." : "");
 }
 /** Liste des images à ajouter, avec un bouton par image. */
