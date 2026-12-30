@@ -1517,7 +1517,7 @@
    "id": "quiz",
    "type": "quiz",
    "titre": "Le grand quiz",
-   "resume": "Les deux guerres mondiales et Call of Duty, en quinze catégories : portraits, cartes, dates, armes, maps.",
+   "resume": "Les deux guerres mondiales et Call of Duty, en dix-sept catégories : portraits, cartes, dates, armes, maps.",
    "couverture": "histoires/quiz/couverture.jpg",
    "regles": "Une erreur donne un indice et un second essai.\nUne courte explication suit chaque réponse.",
    "modeles": []

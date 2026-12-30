@@ -405,22 +405,32 @@
   },
   {
    "id": "cod",
-   "nom": "Call of Duty : jeux et dates",
-   "sous": "Jaquettes, sorties, studios"
+   "nom": "Jeux et dates",
+   "sous": "Sorties, studios, chronologie"
+  },
+  {
+   "id": "codj",
+   "nom": "Jaquettes",
+   "sous": "Reconnais le jeu, trouve l’année"
   },
   {
    "id": "coda",
-   "nom": "Call of Duty : les armes",
+   "nom": "Armes",
    "sous": "De l’AK-47 au Ray Gun"
   },
   {
    "id": "codm",
-   "nom": "Call of Duty : maps et zombies",
+   "nom": "Maps",
    "sous": "De Nuketown à Verdansk"
   },
   {
+   "id": "codz",
+   "nom": "Zombies",
+   "sous": "De Nacht der Untoten à aujourd’hui"
+  },
+  {
    "id": "codp",
-   "nom": "Call of Duty : personnages",
+   "nom": "Personnages",
    "sous": "Price, Ghost et les autres"
   }
  ],
@@ -4651,9 +4661,9 @@
    "ind": "Son nom allemand veut dire « la nuit des morts-vivants ».",
    "syn": "[m:Nacht der Untoten] apparaît dans « [m:World at War] », en [d:2008]. C’est un simple bunker abandonné.",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-24"
+   "id": "codz-1"
   },
   {
    "t": "qcm",
@@ -4667,9 +4677,9 @@
    "ind": "« Kino » veut dire cinéma en allemand.",
    "syn": "[m:Kino der Toten] est la map de départ de « [m:Black Ops] » ([d:2010]). Son téléporteur mène à la salle de projection.",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-25"
+   "id": "codz-2"
   },
   {
    "t": "qcm",
@@ -4683,9 +4693,9 @@
    "ind": "« Mob » désigne la mafia.",
    "syn": "Dans [m:Mob of the Dead] (« [m:Black Ops II] »), quatre gangsters tentent de s’évader d’[l:Alcatraz].",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-26"
+   "id": "codz-3"
   },
   {
    "t": "qcm",
@@ -4699,9 +4709,9 @@
    "ind": "Elle raconte le début de l’histoire.",
    "syn": "[m:Origins], dans « [m:Black Ops II] », se passe dans les [m:tranchées], avec des robots géants.",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-27"
+   "id": "codz-4"
   },
   {
    "t": "qcm",
@@ -4715,9 +4725,9 @@
    "ind": "Il est sorti en 2015.",
    "syn": "[m:Shadows of Evil] ouvre les Zombies de « [m:Black Ops III] ». Elle se passe dans une ville des années [d:1940].",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-28"
+   "id": "codz-5"
   },
   {
    "t": "qcm",
@@ -4731,9 +4741,9 @@
    "ind": "Il est sorti en 2016.",
    "syn": "[m:Zombies in Spaceland] fait partie d’« [m:Infinite Warfare] » ([d:2016]). Le parc date des années [d:1980].",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-29"
+   "id": "codz-6"
   },
   {
    "t": "qcm",
@@ -4747,9 +4757,9 @@
    "ind": "On y dépose son arme quelques secondes.",
    "syn": "Le [m:Pack-a-Punch] rend l’arme bien plus puissante et change son [m:nom].",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-30"
+   "id": "codz-7"
   },
   {
    "t": "qcm",
@@ -4763,9 +4773,9 @@
    "ind": "Sa machine est rouge.",
    "syn": "[m:Juggernog] permet d’encaisser plus de coups. [m:Speed Cola] recharge plus vite, [m:Quick Revive] relève plus vite.",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-31"
+   "id": "codz-8"
   },
   {
    "t": "qcm",
@@ -4779,9 +4789,9 @@
    "ind": "On ne sait jamais ce qui va sortir.",
    "syn": "La [m:Mystery Box] coûte 950 points et donne une [m:arme au hasard]. Avec de la chance, c’est le [m:Ray Gun].",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-32"
+   "id": "codz-9"
   },
   {
    "t": "ordre",
@@ -4809,7 +4819,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-33"
+   "id": "codm-24"
   },
   {
    "t": "paires",
@@ -4837,7 +4847,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-34"
+   "id": "codm-25"
   },
   {
    "t": "paires",
@@ -4865,7 +4875,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-35"
+   "id": "codm-26"
   },
   {
    "t": "paires",
@@ -4891,9 +4901,9 @@
    "ind": "La toute première date de 2008.",
    "syn": "[m:Treyarch] fait évoluer les Zombies depuis [d:2008], d’un petit bunker jusqu’à de vraies aventures.",
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-36"
+   "id": "codz-10"
   },
   {
    "t": "vf",
@@ -4903,7 +4913,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-37"
+   "id": "codm-27"
   },
   {
    "t": "qcm",
@@ -5177,9 +5187,9 @@
    "img": "cod1",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-46"
+   "id": "codj-1"
   },
   {
    "t": "qcm",
@@ -5195,9 +5205,9 @@
    "img": "cod1",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-47"
+   "id": "codj-2"
   },
   {
    "t": "qcm",
@@ -5213,9 +5223,9 @@
    "img": "cod2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-48"
+   "id": "codj-3"
   },
   {
    "t": "qcm",
@@ -5231,9 +5241,9 @@
    "img": "cod2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-49"
+   "id": "codj-4"
   },
   {
    "t": "qcm",
@@ -5249,9 +5259,9 @@
    "img": "cod3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-50"
+   "id": "codj-5"
   },
   {
    "t": "qcm",
@@ -5267,9 +5277,9 @@
    "img": "cod3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-51"
+   "id": "codj-6"
   },
   {
    "t": "qcm",
@@ -5285,9 +5295,9 @@
    "img": "cod-mw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-52"
+   "id": "codj-7"
   },
   {
    "t": "qcm",
@@ -5303,9 +5313,9 @@
    "img": "cod-mw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-53"
+   "id": "codj-8"
   },
   {
    "t": "qcm",
@@ -5321,9 +5331,9 @@
    "img": "cod-waw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-54"
+   "id": "codj-9"
   },
   {
    "t": "qcm",
@@ -5339,9 +5349,9 @@
    "img": "cod-waw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-55"
+   "id": "codj-10"
   },
   {
    "t": "qcm",
@@ -5357,9 +5367,9 @@
    "img": "cod-mw2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-56"
+   "id": "codj-11"
   },
   {
    "t": "qcm",
@@ -5375,9 +5385,9 @@
    "img": "cod-mw2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-57"
+   "id": "codj-12"
   },
   {
    "t": "qcm",
@@ -5393,9 +5403,9 @@
    "img": "cod-bo",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-58"
+   "id": "codj-13"
   },
   {
    "t": "qcm",
@@ -5411,9 +5421,9 @@
    "img": "cod-bo",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-59"
+   "id": "codj-14"
   },
   {
    "t": "qcm",
@@ -5429,9 +5439,9 @@
    "img": "cod-mw3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-60"
+   "id": "codj-15"
   },
   {
    "t": "qcm",
@@ -5447,9 +5457,9 @@
    "img": "cod-mw3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-61"
+   "id": "codj-16"
   },
   {
    "t": "qcm",
@@ -5465,9 +5475,9 @@
    "img": "cod-bo2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-62"
+   "id": "codj-17"
   },
   {
    "t": "qcm",
@@ -5483,9 +5493,9 @@
    "img": "cod-bo2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-63"
+   "id": "codj-18"
   },
   {
    "t": "qcm",
@@ -5501,9 +5511,9 @@
    "img": "cod-ghosts",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-64"
+   "id": "codj-19"
   },
   {
    "t": "qcm",
@@ -5519,9 +5529,9 @@
    "img": "cod-ghosts",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-65"
+   "id": "codj-20"
   },
   {
    "t": "qcm",
@@ -5537,9 +5547,9 @@
    "img": "cod-aw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-66"
+   "id": "codj-21"
   },
   {
    "t": "qcm",
@@ -5555,9 +5565,9 @@
    "img": "cod-aw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-67"
+   "id": "codj-22"
   },
   {
    "t": "qcm",
@@ -5573,9 +5583,9 @@
    "img": "cod-bo3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-68"
+   "id": "codj-23"
   },
   {
    "t": "qcm",
@@ -5591,9 +5601,9 @@
    "img": "cod-bo3",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-69"
+   "id": "codj-24"
   },
   {
    "t": "qcm",
@@ -5609,9 +5619,9 @@
    "img": "cod-iw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-70"
+   "id": "codj-25"
   },
   {
    "t": "qcm",
@@ -5627,9 +5637,9 @@
    "img": "cod-iw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-71"
+   "id": "codj-26"
   },
   {
    "t": "qcm",
@@ -5645,9 +5655,9 @@
    "img": "cod-ww2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-72"
+   "id": "codj-27"
   },
   {
    "t": "qcm",
@@ -5663,9 +5673,9 @@
    "img": "cod-ww2",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-73"
+   "id": "codj-28"
   },
   {
    "t": "qcm",
@@ -5681,9 +5691,9 @@
    "img": "cod-bo4",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-74"
+   "id": "codj-29"
   },
   {
    "t": "qcm",
@@ -5699,9 +5709,9 @@
    "img": "cod-bo4",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-75"
+   "id": "codj-30"
   },
   {
    "t": "qcm",
@@ -5717,9 +5727,9 @@
    "img": "cod-mw19",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-76"
+   "id": "codj-31"
   },
   {
    "t": "qcm",
@@ -5735,9 +5745,9 @@
    "img": "cod-mw19",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-77"
+   "id": "codj-32"
   },
   {
    "t": "qcm",
@@ -5753,9 +5763,9 @@
    "img": "cod-cw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-78"
+   "id": "codj-33"
   },
   {
    "t": "qcm",
@@ -5771,9 +5781,9 @@
    "img": "cod-cw",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-79"
+   "id": "codj-34"
   },
   {
    "t": "qcm",
@@ -5789,9 +5799,9 @@
    "img": "cod-van",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-80"
+   "id": "codj-35"
   },
   {
    "t": "qcm",
@@ -5807,9 +5817,9 @@
    "img": "cod-van",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-81"
+   "id": "codj-36"
   },
   {
    "t": "qcm",
@@ -5825,9 +5835,9 @@
    "img": "cod-mwii",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-82"
+   "id": "codj-37"
   },
   {
    "t": "qcm",
@@ -5843,9 +5853,9 @@
    "img": "cod-mwii",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-83"
+   "id": "codj-38"
   },
   {
    "t": "qcm",
@@ -5861,9 +5871,9 @@
    "img": "cod-mwiii",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-84"
+   "id": "codj-39"
   },
   {
    "t": "qcm",
@@ -5879,9 +5889,9 @@
    "img": "cod-mwiii",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-85"
+   "id": "codj-40"
   },
   {
    "t": "qcm",
@@ -5897,9 +5907,9 @@
    "img": "cod-bo6",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-86"
+   "id": "codj-41"
   },
   {
    "t": "qcm",
@@ -5915,9 +5925,9 @@
    "img": "cod-bo6",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-87"
+   "id": "codj-42"
   },
   {
    "t": "qcm",
@@ -5933,9 +5943,9 @@
    "img": "cod-bo7",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-88"
+   "id": "codj-43"
   },
   {
    "t": "qcm",
@@ -5951,9 +5961,9 @@
    "img": "cod-bo7",
    "besoin": 1,
    "c": [
-    "cod"
+    "codj"
    ],
-   "id": "cod-89"
+   "id": "codj-44"
   },
   {
    "t": "qcm",
@@ -5971,7 +5981,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-38"
+   "id": "codm-28"
   },
   {
    "t": "qcm",
@@ -5989,7 +5999,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-39"
+   "id": "codm-29"
   },
   {
    "t": "qcm",
@@ -6007,7 +6017,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-40"
+   "id": "codm-30"
   },
   {
    "t": "qcm",
@@ -6025,7 +6035,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-41"
+   "id": "codm-31"
   },
   {
    "t": "qcm",
@@ -6043,7 +6053,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-42"
+   "id": "codm-32"
   },
   {
    "t": "qcm",
@@ -6061,7 +6071,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-43"
+   "id": "codm-33"
   },
   {
    "t": "qcm",
@@ -6079,7 +6089,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-44"
+   "id": "codm-34"
   },
   {
    "t": "qcm",
@@ -6097,7 +6107,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-45"
+   "id": "codm-35"
   },
   {
    "t": "qcm",
@@ -6113,9 +6123,9 @@
    "img": "map-kino",
    "besoin": 1,
    "c": [
-    "codm"
+    "codz"
    ],
-   "id": "codm-46"
+   "id": "codz-11"
   },
   {
    "t": "qcm",
@@ -6133,7 +6143,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-47"
+   "id": "codm-36"
   },
   {
    "t": "qcm",
@@ -6259,7 +6269,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-48"
+   "id": "codm-37"
   },
   {
    "t": "qcm",
@@ -6277,7 +6287,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-49"
+   "id": "codm-38"
   },
   {
    "t": "qcm",
@@ -6295,7 +6305,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-50"
+   "id": "codm-39"
   },
   {
    "t": "qcm",
@@ -6313,7 +6323,7 @@
    "c": [
     "codm"
    ],
-   "id": "codm-51"
+   "id": "codm-40"
   },
   {
    "t": "qcm",

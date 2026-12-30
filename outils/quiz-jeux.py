@@ -1,5 +1,5 @@
 """
-Projet : Le QG d’Eden  ·  Version : 2.10.0  ·  Date : 30/12/2026
+Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
 Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
 Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
 Rôle : questions du quiz sur Call of Duty : jeux et dates, armes, maps et zombies, personnages. Appelé par quiz-questions.py.
@@ -109,6 +109,10 @@ def ajouter(qcm, vf, ordre, paires, Q):
     paires(G, "Associe chaque map Zombies à son jeu.", [["Nacht der Untoten", "World at War"], ["Kino der Toten", "Black Ops"], ["Mob of the Dead", "Black Ops II"], ["Die Maschine", "Black Ops Cold War"]], "La toute première date de 2008.", "[m:Treyarch] fait évoluer les Zombies depuis [d:2008], d’un petit bunker jusqu’à de vraies aventures.")
     vf(G, "Shipment est l’une des plus grandes maps de la série.", False, "C’est faux. [m:Shipment] est l’une des plus [m:petites] : on peut croiser quelqu’un dès la première seconde.")
 
+    ZOMBIES = ("zombie", "nacht", "kino", "pack-a-punch", "mystery", "untoten")
+    for q in Q:
+        if q["th"] == "codm" and any(z in (q["q"] + q["syn"]).lower() for z in ZOMBIES): q["th"] = "codz"
+
     # ----- Personnages -----
     G = "codp"
     for q, rep, ind, syn in [
@@ -131,7 +135,7 @@ def ajouter(qcm, vf, ordre, paires, Q):
     # ----- Questions qui demandent une image ajoutée sur l’appareil -----
     def besoin(*a): qcm(*a); Q[-1]["besoin"] = 1
     for n, j in enumerate(JEUX):
-        autres = R.sample([x for x in JEUX if x[0] != j[0]], 3); besoin("cod", "Quel est ce jeu, d’après sa jaquette ?", [j[1]] + [x[1] for x in autres], j[4] + ".", f"« [m:{j[1]}] » est sorti le [d:{j[2]}]. {j[4]}.", j[0])
-        besoin("cod", "D’après sa jaquette, en quelle année ce jeu est-il sorti ?", [an(j)] + proches(int(an(j))), j[4] + ".", f"« [m:{j[1]}] » est sorti le [d:{j[2]}].", j[0])
-    for k, nom in MAPS: besoin("codm", "Comment s’appelle cette map ?", [nom] + R.sample([m[1] for m in MAPS if m[1] != nom], 3), "Regarde les bâtiments et le décor.", f"C’est [m:{nom}], l’une des maps les plus connues de la série.", k)
+        autres = R.sample([x for x in JEUX if x[0] != j[0]], 3); besoin("codj", "Quel est ce jeu, d’après sa jaquette ?", [j[1]] + [x[1] for x in autres], j[4] + ".", f"« [m:{j[1]}] » est sorti le [d:{j[2]}]. {j[4]}.", j[0])
+        besoin("codj", "D’après sa jaquette, en quelle année ce jeu est-il sorti ?", [an(j)] + proches(int(an(j))), j[4] + ".", f"« [m:{j[1]}] » est sorti le [d:{j[2]}].", j[0])
+    for k, nom in MAPS: besoin("codz" if k == "map-kino" else "codm", "Comment s’appelle cette map ?", [nom] + R.sample([m[1] for m in MAPS if m[1] != nom], 3), "Regarde les bâtiments et le décor.", f"C’est [m:{nom}], l’une des maps les plus connues de la série.", k)
     for k, nom in ARMES: besoin("coda", "Comment s’appelle cette arme ?", [nom] + R.sample([m[1] for m in ARMES if m[1] != nom], 3), "Observe sa forme et son chargeur.", f"C’est l’arme [m:{nom}], l’une des plus connues de la série.", k)

@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.10.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -234,7 +234,7 @@ dialog h2 { font-size:1.6rem; }
 .z-ww { grid-template-columns:1fr 1fr; } .q-guerre { flex-direction:column; justify-content:center; gap:2px; text-align:center; min-height:132px; } .q-guerre b { font-size:2.25rem; line-height:1.1; } .q-guerre span { font-size:1.0625rem; line-height:1.2; } .q-guerre small { font-size:1rem; font-weight:700; opacity:.85; } .q-guerre.g1 { background:#5b6f92; } .q-guerre.g2 { background:#5d6b46; }
 .q-credits p { margin:6px 0; font-size:.9375rem; overflow-wrap:anywhere; } .q-aider summary { min-height:44px; } .q-aider .q-indice { margin:6px 0 0; } .q-photo.rendu img { height:min(30dvh,260px); }
 #quiz details > summary { font-weight:800; min-height:48px; } .q-images { display:grid; gap:8px; margin-top:10px; } .q-mienne { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:10px; border-radius:18px; background:var(--fond2); } .q-mienne img,.q-mienne .vide { width:64px; height:64px; border-radius:12px; object-fit:cover; background:#0b1326; flex:none; } .q-mienne > span:not(.vide) { flex:1 1 130px; line-height:1.25; display:grid; } .q-mienne small { font-size:.9375rem; color:var(--doux); } .q-mienne button { padding:0 16px; }
-.t-14 { background:#5b6f92; } .t-39 { background:#5d6b46; } .t-fig { background:#7a5140; } .t-uni { background:#4c5a68; } .t-carte { background:#2f6a6b; } .t-cod { background:#6a4a63; } .t-coda { background:#5a4f3a; } .t-codm { background:#3d5a6e; } .t-codp { background:#6b4340; } .t-por { background:#5a5478; } .q-groupe { font-size:1.375rem; color:var(--sable); padding-top:8px; } .q-chercher { font-weight:800; min-height:44px; display:inline-flex; align-items:center; padding:0 6px; }
+.t-14 { background:#5b6f92; } .t-39 { background:#5d6b46; } .t-fig { background:#7a5140; } .t-uni { background:#4c5a68; } .t-carte { background:#2f6a6b; } .t-cod { background:#6a4a63; } .t-coda { background:#5a4f3a; } .t-codm { background:#3d5a6e; } .t-codj { background:#5f5a2f; } .t-codz { background:#3f5a45; } .t-codp { background:#6b4340; } .t-por { background:#5a5478; } .q-groupe { font-size:1.375rem; color:var(--sable); padding-top:8px; } .q-chercher { font-weight:800; min-height:44px; display:inline-flex; align-items:center; padding:0 6px; }
 .etoiles { display:flex; gap:3px; margin-top:auto; } .etoiles svg { width:26px; height:26px; stroke-width:1.6; stroke:rgba(255,255,255,.75); } .etoiles .pleine { fill:#f0c274; stroke:#f0c274; }
 .q-legende { font-size:1.0625rem; line-height:2; color:var(--doux); }
 .cle { font-weight:900; } .cle.date { color:var(--q-date); } .cle.lieu { color:var(--q-lieu); } .cle.personne { color:var(--q-personne); } .cle.mot { color:var(--q-mot); }

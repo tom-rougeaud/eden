@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.10.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : jouer les sons du jeu et la musique, et les placer dans l’espace. Les tirs, le bois et la musique sont de vrais

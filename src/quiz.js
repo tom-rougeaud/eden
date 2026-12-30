@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.10.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.11.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : le quiz des deux guerres, en catégories. Sept sortes de questions, un indice à la première erreur, une synthèse après chaque réponse.
@@ -93,7 +93,7 @@ function tete(titre, retour) { const b = el("button", { className: "rond", oncli
 function accueil() {
   o.taire(); partie = null; const p = lireProgres(), revoir = (p.revoir || []).filter((i) => donnees.questions.some((q) => q.id === i));
   const etoiles = (n) => { const s = el("span", { className: "etoiles" }, ...[1, 2, 3].map((i) => { const e = icone("M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z"); if (i <= n) e.setAttribute("class", "pleine"); return e; })); s.setAttribute("aria-label", n + (n > 1 ? " étoiles" : " étoile") + " sur 3"); return s; };
-  const grille = (cod) => el("div", { className: "q-themes" }, ...donnees.categories.filter((t) => t.id.startsWith("cod") === cod).map((t) => { const q = donnees.questions.filter((x) => x.c.includes(t.id)); return el("button", { className: "q-theme t-" + t.id, onclick: () => lancer(t.id, q, 10) }, el("b", { textContent: t.nom }), el("small", { textContent: t.sous + " · " + q.filter(jouable).length + " questions" }), etoiles(p.etoiles?.[t.id] || 0)); }));
+  const grille = (cod) => el("div", { className: "q-themes" }, ...donnees.categories.filter((t) => t.id.startsWith("cod") === cod).map((t) => { const q = donnees.questions.filter((x) => x.c.includes(t.id)); return el("button", { className: "q-theme t-" + t.id, onclick: () => { if (q.some(jouable)) lancer(t.id, q, 10); else mesImages(donnees.images.findIndex(([x]) => x.startsWith(t.nom))); } }, el("b", { textContent: t.nom }), el("small", { textContent: q.some(jouable) ? t.sous + " · " + q.filter(jouable).length + " questions" : "Ajoute tes images pour jouer (" + q.length + " questions)" }), etoiles(p.etoiles?.[t.id] || 0)); }));
   boite.replaceChildren(tete(el("h2", { textContent: "Le grand quiz" }), fermerQuiz), el("div", { className: "q-corps" },
     el("p", { className: "q-intro", textContent: "Choisis une catégorie. Une courte explication suit chaque réponse." }),
     el("button", { className: "primaire q-large", onclick: () => lancer("tout", donnees.questions.filter((q) => !q.c[0].startsWith("cod")), ORDRE_MAXI) }, "Mélanger l’Histoire : 20 questions"),
