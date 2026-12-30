@@ -5,7 +5,9 @@ Eden est un lecteur d’histoires. Un tag NFC ouvre une histoire ; ses objets en
 **Ouvrir l’appli :** https://tom-rougeaud.github.io/eden/
 
 - Bibliothèque avec images de couverture, lecteur audio intégré (reprise là où l’on s’est arrêté).
-- Réalité augmentée dans la page : pose automatique au sol, déplacement, rotation, approche, taille réelle, plusieurs modèles.
+- Réalité augmentée dans la page, pilotée au doigt : tourner, pincer pour zoomer, deux doigts pour déplacer, taille réelle.
+- Carrousel de miniatures pour changer d’objet pendant l’écoute.
+- Fiche de chaque objet : photo, histoire et sources.
 - Création d’histoires sur l’appareil (MP3, image, modèles `.glb`), écriture du tag NFC, export et import.
 - Aucun compte, aucun traceur : les fichiers ajoutés restent sur l’appareil.
 
@@ -24,5 +26,7 @@ Modèles 3D (Sketchfab), textures allégées sauf Nemesis :
 - « HK G28 Sniper Rifle » par trolosqlfod (CC BY 4.0)
 - « KSR 29 Sniper » par 3DHaupt (CC BY-NC 4.0)
 - « Nemesis Sniper Rifle » par CaptainToggle (CC BY 4.0)
+
+Photos des fiches : Armémuseum (domaine public), Ricce (domaine public), Ken Bell / Bibliothèque et Archives Canada PA-140408 (domaine public au Canada), Rüdiger Müller (CC BY-SA 4.0, réduite) ; via Wikimedia Commons.
 
 three.js (MIT). Polices Fraunces et Nunito (OFL).

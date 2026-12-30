@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.1.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : afficher les modèles 3D, en réalité augmentée (WebXR) ou en simple aperçu, et les piloter au doigt.
@@ -9,15 +9,16 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /* ===== SECTION : Constantes ===== */
-const DELAI_POSE = 0.7;          // s : durée pendant laquelle la surface doit rester stable avant la pose automatique
-const DELAI_EXIGENCE = 9;        // s : au-delà, un grand objet accepte aussi une surface haute (table, lit)
+const DELAI_SECOURS = 5;         // s : sans surface trouvée, on propose de poser l’objet devant soi
 const DISTANCE_MAX = 8;          // m
 const GRAND = 1.8;               // m : au-delà, l’objet reste au sol quand il s’approche
+const DUREE_ENTREE = 0.9;        // s : tour de présentation quand l’objet apparaît
 
 /* ===== SECTION : État ===== */
 let rendu = null, scene, camera, soleil, reticule, zone, gestes, prevenir = () => {};
-let instances = [], active = null, enAR = false, session = null, sourceSol = null, avecSurcouche = false;
-let mode = "deplacer", poussee = 0, orbite = 2.5, poserVite = false, tAttente = 0, tStable = 0, ySurface = null, numero = 0, avant = 0;
+let active = null, enAR = false, session = null, sourceSol = null, demande = 0;
+let orbite = 2.5, tAttente = 0, surface = null, veutPoser = false, elan = 0, numero = 0, avant = 0;
+const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
 
 /* ===== SECTION : Préparation du rendu (une seule fois) ===== */
@@ -65,11 +66,21 @@ async function lireGlb(source) {
   if (typeof source === "string") return chargeur.loadAsync(source);
   return chargeur.parseAsync(await source.arrayBuffer(), "");
 }
-/** Mesure un modèle, en mètres, tel qu’il est écrit dans son fichier. */
-export async function mesurer(source) {
-  const g = await lireGlb(source), t = new THREE.Box3().setFromObject(g.scene).getSize(new THREE.Vector3());
-  liberer(g.scene);
-  return Math.max(t.x, t.y, t.z);
+/** Mesure un modèle (en mètres) et en tire une miniature sur fond transparent. */
+export async function analyser(source, largeur = 480, hauteur = 300) {
+  const g = await lireGlb(source), objet = g.scene, b = new THREE.Box3().setFromObject(objet), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  const max = Math.max(t.x, t.y, t.z);
+  creerRendu();
+  // Petite scène à part : l’objet de profil, cadré au plus juste.
+  const studio = new THREE.Scene(), porte = new THREE.Group(), lampe = new THREE.DirectionalLight(0xffffff, 2);
+  studio.environment = scene.environment; lampe.position.set(1, 2, 3); objet.position.sub(c); porte.add(objet); studio.add(porte, lampe);
+  const tourne = t.z > t.x * 1.3; if (tourne) porte.rotation.y = Math.PI / 2;
+  const large = tourne ? t.z : t.x, demi = Math.max(t.y / 2, (large / 2) * (hauteur / largeur)) * 1.08;
+  const oeil = new THREE.OrthographicCamera(-demi * largeur / hauteur, demi * largeur / hauteur, demi, -demi, 0.001, max * 6); oeil.position.z = max * 3;
+  rendu.setPixelRatio(1); rendu.setSize(largeur, hauteur, false); rendu.render(studio, oeil);
+  const vignette = await new Promise((ok) => rendu.domElement.toBlob(ok, "image/webp", 0.86));
+  rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); dimensionner(); liberer(objet);
+  return { max, vignette };
 }
 function liberer(objet) {
   objet.traverse((o) => {
@@ -92,122 +103,86 @@ async function creerInstance(def) {
   scene.add(racine, ombre);
   let anim = null;
   if (g.animations.length) { anim = new THREE.AnimationMixer(objet); g.animations.forEach((a) => anim.clipAction(a).play()); }
-  return { def, racine, orient, ombre, anim, dims: t.multiplyScalar(k), max: brut * k, echelle: 1, lacet: 0, tangage: 0, place: false, sol: 0, repos: 0, ancre: null, posAncre: null };
+  return { def, racine, orient, ombre, anim, dims: t.multiplyScalar(k), max: brut * k, echelle: 1, lacet: 0, tangage: 0, place: false, sol: 0, repos: 0, entree: 0, depart: null, ancre: null, posAncre: null };
 }
 function retirer(i) {
   scene.remove(i.racine, i.ombre); liberer(i.racine); i.ombre.geometry.dispose(); i.ombre.material.dispose();
   try { i.ancre?.delete(); } catch (e) { /* ancre déjà perdue */ }
 }
 
-/* ===== SECTION : Choix des modèles affichés ===== */
-/** Affiche un modèle (ou le sélectionne s’il est déjà là). En RA, plusieurs modèles restent visibles ensemble. */
+/* ===== SECTION : Choix du modèle affiché ===== */
+/** Affiche un modèle. S’il y en a déjà un dans la pièce, le nouveau prend exactement sa place. */
 export async function afficher(def) {
-  const jeton = numero;                              // évite d’ajouter un modèle après la fermeture
-  let i = instances.find((x) => x.def.id === def.id);
-  if (!i) {
-    prevenir({ type: "charge", nom: def.nom });
-    try { i = await creerInstance(def); } catch (e) { if (jeton === numero) prevenir({ type: "erreur", texte: "Le modèle « " + def.nom + " » ne s’ouvre pas. Il faut un fichier .glb non compressé." }); return; }
-    if (jeton !== numero || instances.some((x) => x.def.id === def.id)) { retirer(i); return; }
-    instances.push(i);
-  }
-  // Un modèle encore en attente de pose laisse sa place au nouveau.
-  if (enAR) for (const x of instances.filter((y) => !y.place && y !== i)) { retirer(x); instances.splice(instances.indexOf(x), 1); }
-  active = i;
-  if (enAR) { if (!i.place) attendrePose(); } else {
-    instances.forEach((x) => { x.racine.visible = x.ombre.visible = x === i; });
-    if (!i.place) { i.lacet = profil(i); i.place = true; }
-    recadrer();
-  }
+  if (active?.def.id === def.id) return;
+  const jeton = numero, tour = ++demande;            // seul le dernier modèle demandé s’affiche
+  prevenir({ type: "charge", def });
+  let i;
+  try { i = await creerInstance(def); } catch (e) { if (jeton === numero && tour === demande) prevenir({ type: "erreur", texte: "« " + def.nom + " » ne s’ouvre pas. Vérifie ta connexion." }); return; }
+  if (jeton !== numero || tour !== demande) { retirer(i); return; }
+  const ancien = active; active = i; elan = 0; i.entree = calme.matches ? 0 : DUREE_ENTREE;
+  if (!enAR) { i.lacet = profil(i); i.place = i.racine.visible = i.ombre.visible = true; orbite = 2.5; } else if (ancien?.place) {
+    i.sol = ancien.sol; i.repos = i.sol + (ancien.surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0); i.surTable = ancien.surTable;
+    i.racine.position.set(ancien.racine.position.x, i.repos, ancien.racine.position.z);
+    const c = camera.getWorldPosition(v1); i.lacet = Math.atan2(c.x - i.racine.position.x, c.z - i.racine.position.z) + profil(i);
+    i.ancre = ancien.ancre; i.posAncre = ancien.posAncre; ancien.ancre = null; fixer(i);
+  } else if (!ancien) { tAttente = 0; surface = null; }
+  if (ancien) retirer(ancien);
   signaler();
 }
-export function masquer() {
-  if (!active) return;
-  retirer(active); instances.splice(instances.indexOf(active), 1);
-  active = instances.at(-1) || null; reticule.visible = false; signaler();
-}
-export function reposer() { if (active && enAR) { active.place = false; active.racine.visible = active.ombre.visible = false; active.echelle = 1; active.tangage = 0; attendrePose(); signaler(); } }
-function attendrePose() { tAttente = tStable = 0; ySurface = null; poserVite = false; }
-/** Envoie l’état à l’interface (modèles visibles, taille, étape). */
-function signaler() {
-  prevenir({ type: "etat", ar: enAR, visibles: instances.map((i) => i.def.id), actif: active?.def.id || null, place: !!active?.place, echelle: active?.echelle || 1, max: active ? active.max * active.echelle : 0, mode });
-}
+/** Envoie l’état à l’interface. */
+function signaler() { prevenir({ type: "etat", ar: enAR, actif: active?.def.id || null, place: !!active?.place }); }
+function direTaille() { prevenir({ type: "taille", echelle: active.echelle }); }
 
 /* ===== SECTION : Pose dans la pièce ===== */
 /** Angle qui présente le plus grand côté face à la personne. */
 function profil(i) { return i.dims.z > i.dims.x * 1.3 ? Math.PI / 2 : 0; }
 function rayon(i) { return (Math.hypot(i.dims.x, i.dims.z) / 2) * i.echelle; }
-/** Cherche le plus petit décalage [côté, profondeur], en mètres, qui évite les objets déjà posés. */
-function placeLibre(i, cam, dir, d) {
-  const large = (x) => Math.max(x.dims.x, x.dims.z) * x.echelle, epais = (x) => Math.min(x.dims.x, x.dims.z) * x.echelle;
-  const flotte = (x) => x.def.hauteur > 0;                   // deux objets en l’air s’empilent (voir « etage »)
-  const autres = instances.filter((x) => x !== i && x.place && !(flotte(x) && flotte(i))).map((x) => {
-    const dx = x.racine.position.x - cam.x, dz = x.racine.position.z - cam.z;
-    return { cote: -dx * dir.z + dz * dir.x, fond: dx * dir.x + dz * dir.z - d, l: (large(x) + large(i)) / 2 + 0.1, e: (epais(x) + epais(i)) / 2 + 0.3 };
-  });
-  let mieux = [0, 0], cout = Infinity;
-  for (let c = -2.4; c <= 2.41; c += 0.2) for (let f = 0; f <= 2.41; f += 0.2) {
-    const prix = Math.abs(c) + f * 1.6;                     // on préfère « à côté » à « derrière », pour que rien ne soit caché
-    if (prix < cout && !autres.some((a) => Math.abs(a.cote - c) < a.l && Math.abs(a.fond - f) < a.e)) { cout = prix; mieux = [c, f]; }
-  }
-  return mieux;
-}
-/** Présentoir : décale en hauteur un objet flottant pour qu’il n’en cache pas un autre. */
-function etage(i, repos) {
-  if (!(i.def.hauteur > 0)) return repos;
-  const p = i.racine.position, voisins = instances.filter((x) => x !== i && x.place && x.def.hauteur > 0 && Math.hypot(x.racine.position.x - p.x, x.racine.position.z - p.z) < (x.max * x.echelle + i.max) / 2);
-  for (const e of [0, 0.4, -0.4, 0.8, -0.75, 1.2]) if (!voisins.some((x) => Math.abs(x.racine.position.y - (repos + e)) < 0.36)) return repos + e;
-  return repos;
-}
-/** Pose l’objet actif au point donné, assez loin de la personne et à côté des autres objets. */
-function poser(point, surTable) {
-  const i = active, cam = camera.getWorldPosition(v1);
-  const dir = v2.set(point.x - cam.x, 0, point.z - cam.z);
+/** Présente l’objet au point visé, assez loin de la personne et tourné vers elle. */
+function presenter(i, point, surTable) {
+  const cam = camera.getWorldPosition(v1), dir = v2.set(point.x - cam.x, 0, point.z - cam.z);
   if (dir.length() < 0.05) camera.getWorldDirection(dir).setY(0);
   const d = Math.max(dir.length(), surTable ? 0 : rayon(i) + 0.7); dir.normalize();
-  const [cote, fond] = surTable ? [0, 0] : placeLibre(i, cam, dir, d);
-  i.racine.position.set(cam.x + dir.x * (d + fond) - dir.z * cote, 0, cam.z + dir.z * (d + fond) + dir.x * cote);
-  i.sol = point.y;
-  i.repos = point.y + (surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
-  if (!surTable) i.repos = etage(i, i.repos);
-  i.racine.position.y = i.repos;
+  i.surTable = surTable; i.sol = point.y; i.repos = point.y + (surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
+  i.racine.position.set(cam.x + dir.x * d, i.repos, cam.z + dir.z * d);
   i.lacet = Math.atan2(-dir.x, -dir.z) + profil(i);
-  i.place = i.racine.visible = i.ombre.visible = true;
-  reticule.visible = false; poserVite = false;
+  i.racine.visible = i.ombre.visible = true;
+}
+/** Fixe l’objet dans la pièce et retient sa position de départ (pour le double appui). */
+function fixer(i) {
+  i.place = i.racine.visible = i.ombre.visible = true; reticule.visible = false; veutPoser = false;
+  i.depart = { x: i.racine.position.x, z: i.racine.position.z, lacet: i.lacet };
   try { navigator.vibrate?.(30); } catch (e) { /* facultatif */ }
-  signaler();
 }
-/** Pose de secours, sans surface : 1,5 m devant la personne, 1,3 m sous le téléphone. */
-export function poserDevant() {
-  if (!active || active.place) return;
-  const c = camera.getWorldPosition(v3).clone(), d = camera.getWorldDirection(new THREE.Vector3()).setY(0);
-  if (d.length() < 0.05) d.set(0, 0, -1);
-  c.addScaledVector(d.normalize(), 1.5); c.y -= 1.3; poser(c, false);
-}
-/** À chaque image : cherche une surface horizontale et y pose l’objet dès qu’elle est stable. */
-function chercherSurface(frame, ref, dt) {
+/** À chaque image, avant la pose : l’objet suit le point visé au sol. */
+function viser(frame, ref, dt) {
   tAttente += dt;
   let trouve = null; const yTel = camera.getWorldPosition(v3).y;
   for (const r of frame.getHitTestResults(sourceSol)) {
     const m = r.getPose(ref)?.transform.matrix;
     if (m && m[5] > 0.85 && yTel - m[13] > 0.2) { trouve = { r, p: new THREE.Vector3(m[12], m[13], m[14]) }; break; }     // surface tournée vers le haut, et sous le téléphone
   }
-  const attendait = tStable;
-  if (!trouve) { reticule.visible = false; tStable = 0; ySurface = null; poserVite = false; return; }
-  reticule.visible = true; reticule.position.copy(trouve.p); reticule.position.y += 0.005;
-  const surTable = yTel - trouve.p.y < 0.9;
-  // Un objet de plus d’un mètre attend le vrai sol plutôt qu’une table.
-  const convient = active.max < 1 || !surTable || tAttente > DELAI_EXIGENCE;
-  tStable = convient && ySurface !== null && Math.abs(trouve.p.y - ySurface) < 0.04 ? attendait + dt : 0;
-  ySurface = trouve.p.y;
-  if (tStable < DELAI_POSE && !poserVite) return;
   const i = active;
-  poser(trouve.p, surTable);
-  // L’ancre corrige la position quand le téléphone affine sa compréhension de la pièce.
-  if (trouve.r.createAnchor) {
-    try { i.ancre?.delete(); } catch (e) { /* déjà perdue */ }
-    i.ancre = i.posAncre = null;
-    try { trouve.r.createAnchor().then((a) => { i.ancre = a; }).catch(() => {}); } catch (e) { /* ancres non gérées */ }
+  if (trouve) {
+    // Le point visé est adouci pour que l’objet ne tremble pas.
+    surface = surface ? surface.lerp(trouve.p, Math.min(1, dt * 12)) : trouve.p.clone();
+    presenter(i, surface, yTel - surface.y < 0.9);
+  } else if (veutPoser && tAttente > DELAI_SECOURS) {
+    // Pose de secours : 1,5 m devant la personne, 1,3 m sous le téléphone.
+    const p = camera.getWorldPosition(new THREE.Vector3()), d = camera.getWorldDirection(new THREE.Vector3()).setY(0);
+    if (d.length() < 0.05) d.set(0, 0, -1);
+    p.addScaledVector(d.normalize(), 1.5); p.y -= 1.3; presenter(i, p, false);
+  } else { surface = null; veutPoser = false; i.racine.visible = i.ombre.visible = reticule.visible = false; prevenir({ type: "cible", etat: tAttente > DELAI_SECOURS ? "secours" : "cherche" }); return; }
+  if (veutPoser) {
+    fixer(i); i.entree = calme.matches ? 0 : DUREE_ENTREE; signaler();
+    // L’ancre corrige la position quand le téléphone affine sa compréhension de la pièce.
+    if (trouve?.r.createAnchor) try { trouve.r.createAnchor().then((a) => { if (i === active) i.ancre = a; }).catch(() => {}); } catch (e) { /* ancres non gérées */ }
+    return;
   }
+  reticule.visible = true; reticule.position.set(i.racine.position.x, i.sol + 0.005, i.racine.position.z);
+  reticule.scale.setScalar(1.3 + Math.sin(tAttente * 5) * 0.15);
+  // Position du rond à l’écran : la petite étiquette « Appuie » s’y accroche.
+  v3.copy(reticule.position).project(camera);
+  prevenir({ type: "cible", etat: "prete", x: (v3.x + 1) / 2 * innerWidth, y: (1 - v3.y) / 2 * innerHeight });
 }
 function suivreAncre(i, frame, ref) {
   if (!i.ancre || !i.place) return;
@@ -215,24 +190,15 @@ function suivreAncre(i, frame, ref) {
   if (!p) return;
   if (i.posAncre) {
     v1.set(p.x, p.y, p.z).sub(i.posAncre);
-    i.racine.position.add(v1); i.sol += v1.y; i.repos += v1.y; i.posAncre.set(p.x, p.y, p.z);
+    i.racine.position.add(v1); i.sol += v1.y; i.repos += v1.y; i.depart.x += v1.x; i.depart.z += v1.z; i.posAncre.set(p.x, p.y, p.z);
   } else i.posAncre = new THREE.Vector3(p.x, p.y, p.z);
 }
 
-/* ===== SECTION : Commandes ===== */
-export function choisirMode(m) { mode = m; signaler(); }
-/** Bouton maintenu : 1 = approcher, -1 = éloigner, 0 = arrêt. */
-export function pousser(sens) { poussee = sens; }
-export function changerTaille(k) {
-  if (!active) return;
-  active.echelle = k === null ? 1 : Math.min(5, Math.max(0.05, active.echelle * k));
-  if (!enAR) recadrer();
-  signaler();
-}
+/* ===== SECTION : Mouvements de l’objet ===== */
 function centre(i, sortie) { return sortie.copy(i.racine.position).setY(i.racine.position.y + (i.dims.y * i.echelle) / 2); }
-/** Déplace l’objet vers la personne (mètres > 0) ou l’éloigne (mètres < 0). La taille ne change pas. */
+function eloignement(i) { return camera.getWorldPosition(v1).distanceTo(centre(i, v2)); }
+/** Rapproche l’objet (mètres > 0) ou l’éloigne (mètres < 0), sans changer sa taille. */
 function avancer(i, metres) {
-  if (!enAR) { orbite = Math.min(6, Math.max(0.7, orbite - metres)); return; }
   const cam = camera.getWorldPosition(v1), dir = v2.subVectors(cam, centre(i, v3)), grand = i.max * i.echelle > GRAND;
   if (grand || metres < 0) dir.y = 0;                 // les grands objets glissent au sol ; les autres montent vers le regard
   const d = dir.length(), mini = grand ? rayon(i) + 0.3 : Math.max(0.3, i.max * i.echelle * 0.35 + 0.1);
@@ -242,72 +208,85 @@ function avancer(i, metres) {
   // En s’éloignant, l’objet redescend doucement à sa hauteur de départ.
   if (metres < 0) i.racine.position.y += (i.repos - i.racine.position.y) * Math.min(1, -metres * 1.2);
 }
-/** Glisser d’un doigt : l’effet dépend du mode choisi. */
-function glisser(dx, dy) {
-  const i = active; if (!i?.place) return;
-  if (!enAR || mode === "tourner") { i.lacet += dx * 0.01; i.tangage = Math.max(-1.4, Math.min(1.4, i.tangage + dy * 0.008)); return; }
-  const d = camera.getWorldPosition(v1).distanceTo(centre(i, v2));
-  const m = (2 * Math.max(d, 0.3)) / (camera.projectionMatrix.elements[5] * innerHeight);      // mètres par pixel à cette distance
-  if (mode === "hauteur") { i.racine.position.y = Math.max(i.sol, i.racine.position.y - dy * m); return; }
-  const face = camera.getWorldDirection(v1).setY(0);
-  if (face.length() < 0.05) return;
-  face.normalize(); v2.set(-face.z, 0, face.x);
-  v3.copy(i.racine.position).addScaledVector(v2, dx * m).addScaledVector(face, -dy * m * 1.6);
-  if (v3.distanceTo(camera.getWorldPosition(v1)) < DISTANCE_MAX) i.racine.position.copy(v3);
+/** Pincer : l’objet vient d’abord vers la personne ; tout près, il grossit. Le geste inverse fait le chemin inverse. */
+function zoomer(k) {
+  const i = active; if (!i?.place || !(k > 0)) return;
+  if (!enAR) { orbite = Math.min(6, Math.max(0.6, orbite / k)); return; }
+  const taille = i.echelle;
+  if (k < 1 && i.echelle > 1) i.echelle = Math.max(1, i.echelle * k); else {
+    const d = eloignement(i); avancer(i, d - d / k);
+    const reste = k / (d / Math.max(0.01, eloignement(i)));
+    if (k > 1 && reste > 1.001) i.echelle = Math.min(4, i.echelle * reste);
+  }
+  if (i.echelle !== taille) direTaille();
 }
-/** Toucher bref : pose l’objet en attente, ou sélectionne l’objet touché. */
-function toucher(x, y) {
-  if (!enAR || !active) return;
-  if (!active.place) { poserVite = true; return; }
-  const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2), camera);
-  const h = r.intersectObjects(instances.filter((i) => i.place).map((i) => i.racine), true)[0];
-  if (h) { active = instances.find((i) => { let o = h.object; while (o && o !== i.racine) o = o.parent; return o; }) || active; signaler(); }
+/** Un doigt : tourner. */
+function tourner(dx, dy, dt) { active.lacet += dx * 0.01; active.tangage = Math.max(-1.4, Math.min(1.4, active.tangage + dy * 0.008)); elan = Math.max(-5, Math.min(5, (dx * 0.01) / Math.max(dt, 0.012))); }
+/** Deux doigts qui glissent : l’objet suit les doigts, à gauche, à droite, en haut, en bas. */
+function deplacer(dx, dy) {
+  const i = active; if (!enAR) return;
+  const m = (2 * Math.max(eloignement(i), 0.3)) / (camera.projectionMatrix.elements[5] * innerHeight);      // mètres par pixel à cette distance
+  const face = camera.getWorldDirection(v1).setY(0); if (face.length() < 0.05) return; face.normalize();
+  i.racine.position.x += -face.z * dx * m; i.racine.position.z += face.x * dx * m;
+  i.racine.position.y = Math.max(i.sol, i.racine.position.y - dy * m); i.repos = i.racine.position.y;
+}
+/** Double appui : l’objet revient à sa place, droit et en taille réelle. */
+function remettre() {
+  const i = active; elan = 0; i.tangage = 0; i.echelle = 1; i.entree = calme.matches ? 0 : DUREE_ENTREE;
+  if (!enAR) { orbite = 2.5; i.lacet = profil(i); return; }
+  i.repos = i.sol + (i.surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
+  i.racine.position.set(i.depart.x, i.repos, i.depart.z); i.lacet = i.depart.lacet; direTaille();
 }
 
 /* ===== SECTION : Gestes tactiles ===== */
 function brancherGestes() {
-  const doigts = new Map(); let parcours = 0, multiple = false, ecart = 0, angle = 0;
-  const duo = () => { const [a, b] = [...doigts.values()]; return [Math.hypot(a.x - b.x, a.y - b.y), Math.atan2(b.y - a.y, b.x - a.x)]; };
+  const doigts = new Map(); let parcours = 0, multiple = false, ecart = 0, mx = 0, my = 0, dernierAppui = -1e4, dernierGeste = 0;
+  const duo = () => { const [a, b] = [...doigts.values()]; return [Math.hypot(a.x - b.x, a.y - b.y), (a.x + b.x) / 2, (a.y + b.y) / 2]; };
   gestes.addEventListener("pointerdown", (e) => {
-    doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); elan = 0;
     try { gestes.setPointerCapture(e.pointerId); } catch (x) { /* pointeur déjà relâché */ }
     if (doigts.size === 1) { parcours = 0; multiple = false; }
-    if (doigts.size === 2) { multiple = true; [ecart, angle] = duo(); }
+    if (doigts.size === 2) { multiple = true; [ecart, mx, my] = duo(); }
   });
   gestes.addEventListener("pointermove", (e) => {
     const p = doigts.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; parcours += Math.abs(dx) + Math.abs(dy);
-    if (doigts.size === 1) { if (parcours > 6 && !multiple) glisser(dx, dy); return; }
-    if (doigts.size !== 2 || !active?.place) return;
-    const [d, a] = duo();
-    // Écarter les doigts rapproche l’objet ; les faire pivoter le tourne.
-    const loin = enAR ? camera.getWorldPosition(v1).distanceTo(centre(active, v2)) : orbite;
-    avancer(active, loin * (1 - ecart / Math.max(d, 1)));
-    let da = a - angle; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
-    active.lacet -= da; ecart = d; angle = a;
+    if (!active?.place) return;
+    if (doigts.size === 1) { if (parcours > 6 && !multiple) tourner(dx, dy, (e.timeStamp - dernierGeste) / 1000); dernierGeste = e.timeStamp; return; }
+    if (doigts.size !== 2) return;
+    const [d, x, y] = duo();
+    zoomer(d / Math.max(ecart, 1)); deplacer(x - mx, y - my); ecart = d; mx = x; my = y;
   });
   const fin = (e) => {
     if (!doigts.delete(e.pointerId)) return;
-    if (e.type === "pointerup" && !doigts.size && !multiple && parcours <= 6) toucher(e.clientX, e.clientY);
+    if (multiple || e.timeStamp - dernierGeste > 80) elan = 0;          // doigt arrêté avant d’être levé : pas d’élan
+    if (e.type !== "pointerup" || doigts.size || multiple || parcours > 6) return;
+    elan = 0; prevenir({ type: "appui" });
+    if (active && !active.place) { veutPoser = true; return; }
+    const t = e.timeStamp; if (active && t - dernierAppui < 350) { dernierAppui = -1e4; remettre(); } else dernierAppui = t;
   };
   gestes.addEventListener("pointerup", fin); gestes.addEventListener("pointercancel", fin);
-  gestes.addEventListener("wheel", (e) => { e.preventDefault(); if (active?.place) avancer(active, -e.deltaY * 0.002); }, { passive: false });
+  gestes.addEventListener("wheel", (e) => { e.preventDefault(); zoomer(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 }
 
 /* ===== SECTION : Boucle d’affichage ===== */
-function recadrer() { orbite = 2.5; }
 function boucle(temps, frame) {
   const dt = Math.min(0.1, Math.max(0, (temps - avant) / 1000)); avant = temps;
   if (enAR && frame) {
     // En RA, la caméra 3D suit le téléphone : on met sa position à jour avant tout calcul.
     rendu.xr.updateCamera(camera);
     const ref = rendu.xr.getReferenceSpace();
-    if (active && !active.place && sourceSol) chercherSurface(frame, ref, dt);
-    for (const i of instances) suivreAncre(i, frame, ref);
+    if (active && !active.place && sourceSol) viser(frame, ref, dt);
+    if (active) suivreAncre(active, frame, ref);
   }
-  if (poussee && active?.place) avancer(active, poussee * dt * (enAR ? 0.35 + camera.getWorldPosition(v1).distanceTo(centre(active, v2)) * 0.7 : 1.6));
-  for (const i of instances) {
-    i.racine.scale.setScalar(i.echelle); i.orient.rotation.set(i.tangage, i.lacet, 0, "XYZ"); i.anim?.update(dt);
+  if (active) {
+    const i = active;
+    // L’objet lancé du doigt continue de tourner, puis ralentit.
+    if (Math.abs(elan) > 0.02) { i.lacet += elan * dt; elan *= Math.exp(-dt * 2.6); }
+    // Entrée en scène : un tour sur lui-même en grandissant.
+    if (i.place && i.entree > 0) i.entree = Math.max(0, i.entree - dt);
+    const e = i.place ? Math.pow(i.entree / DUREE_ENTREE, 3) : 0;
+    i.racine.scale.setScalar(i.echelle * (1 - e * 0.6)); i.orient.rotation.set(i.tangage, i.lacet - e * Math.PI * 2, 0, "XYZ"); i.anim?.update(dt);
     const cote = Math.max(1, i.max * i.echelle * 4);
     i.ombre.position.set(i.racine.position.x, i.sol + 0.002, i.racine.position.z); i.ombre.scale.set(cote, 1, cote);
   }
@@ -341,10 +320,9 @@ export async function ouvrirAR(racineInterface) {
     try { await s.end(); } catch (x) { /* déjà fermée */ }
     throw e;
   }
-  camera.clearViewOffset(); session = s; enAR = true; mode = "deplacer"; avant = performance.now();
-  avecSurcouche = !!s.domOverlayState;
+  camera.clearViewOffset(); session = s; enAR = true; avant = performance.now();
   // Sans boutons à l’écran (rare), un toucher suffit pour poser l’objet.
-  if (!avecSurcouche) s.addEventListener("select", () => { if (active && !active.place) poserVite = true; });
+  if (!s.domOverlayState) s.addEventListener("select", () => { if (active && !active.place) veutPoser = true; });
   rendu.setAnimationLoop(boucle);
 }
 export function ouvrirApercu() {
@@ -354,11 +332,11 @@ export function ouvrirApercu() {
 export function fermer() {
   if (session) { session.end().catch(() => {}); return; }       // l’événement « end » rappelle cette fonction
   if (!rendu) return;
-  numero++; poussee = 0; enAR = false; sourceSol = null; rendu.setAnimationLoop(null);
-  instances.forEach(retirer); instances = []; active = null; reticule.visible = false; reticule.matrixAutoUpdate = true;
+  numero++; elan = 0; veutPoser = false; surface = null; enAR = false; sourceSol = null; rendu.setAnimationLoop(null);
+  if (active) retirer(active); active = null; reticule.visible = false;
   camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0);
 }
 /** Position de l’objet actif et du téléphone : sert uniquement aux essais automatiques. */
 export function diagnostic() {
-  return { enAR, n: instances.length, place: !!active?.place, objet: active?.racine.position.toArray(), sol: active?.sol, echelle: active?.echelle, lacet: active?.lacet, ancre: !!active?.ancre, cam: camera?.getWorldPosition(new THREE.Vector3()).toArray() };
+  return { enAR, id: active?.def.id, visible: active?.racine.visible, place: !!active?.place, objet: active?.racine.position.toArray(), sol: active?.sol, echelle: active?.echelle, lacet: active?.lacet, ancre: !!active?.ancre, cam: camera?.getWorldPosition(new THREE.Vector3()).toArray() };
 }

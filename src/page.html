@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+  Projet : Eden  ·  Version : 2.1.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -59,12 +59,13 @@
       </div>
     </div>
     <div id="sans-audio" hidden>
-      <p>L’audio n’est pas encore sur cet appareil.</p>
+      <p><b>Ajoute ton fichier MP3.</b> Une seule fois : il reste ensuite sur ce téléphone.</p>
       <button id="b-audio">Choisir le fichier audio</button>
     </div>
     <button class="primaire" id="b-ar" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Lancer la réalité augmentée</span></button>
     <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
     <p class="doux" id="h-note" hidden></p>
+    <section id="h-objets" hidden><h3>À découvrir</h3><div class="defile" id="h-vignettes"></div></section>
     <details class="doux" id="h-sources"><summary>Crédits des modèles 3D</summary><p id="h-credits"></p></details>
   </div>
 </main>
@@ -73,36 +74,23 @@
 <div id="zone3d" hidden></div>
 <div id="ra" hidden>
   <div id="gestes"></div>
-  <div class="ra-haut">
-    <button class="rond" id="r-quitter" aria-label="Quitter la vue 3D"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <p id="r-aide" role="status" aria-live="polite"></p>
-    <button class="rond" id="r-cacher" aria-label="Masquer les commandes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
-  </div>
-  <div id="r-panneau">
-    <button id="r-devant" class="primaire" hidden>Poser devant moi</button>
-    <div id="r-modeles" class="rang-defile" aria-label="Modèles de l’histoire"></div>
-    <div id="r-commandes">
-      <div class="segments" id="r-modes" role="group" aria-label="Effet du doigt">
-        <button data-mode="deplacer">Déplacer</button><button data-mode="tourner">Tourner</button><button data-mode="hauteur">Hauteur</button>
-      </div>
-      <div class="paire">
-        <button id="r-approcher"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Approcher</button>
-        <button id="r-eloigner"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg>Éloigner</button>
-      </div>
-      <div class="taille">
-        <button id="r-petit" aria-label="Rétrécir">−</button><button id="r-reel"><b id="r-echelle">Taille réelle</b><small id="r-metres"></small></button><button id="r-grand" aria-label="Agrandir">+</button>
-        <button id="r-reposer">Reposer</button><button id="r-masquer">Retirer</button>
-      </div>
-    </div>
-    <div id="r-son">
-      <button class="rond" id="r-moins" aria-label="Reculer de 15 secondes"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.6 4"/></svg></button>
+  <button class="rond" id="r-quitter" aria-label="Quitter la vue 3D"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="r-aide" role="status" aria-live="polite"></p>
+  <p id="r-cible" hidden></p>
+  <div id="r-bas">
+    <div id="r-carrousel" hidden></div>
+    <div class="r-barre">
       <button class="rond" id="r-lire" aria-label="Écouter"></button>
-      <div class="fil"><i id="r-fil"></i></div><span id="r-temps">0:00</span>
+      <button class="primaire" id="r-choisir" aria-expanded="false" aria-controls="r-carrousel"></button>
+      <button class="rond" id="r-info" aria-label="Découvrir son histoire"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
     </div>
   </div>
+  <section id="r-fiche" aria-label="Histoire de l’objet" hidden></section>
 </div>
 
 <!-- ===== Fenêtres ===== -->
+<dialog id="d-fiche" aria-label="Histoire de l’objet"></dialog>
+
 <dialog id="d-menu" aria-label="Menu"><div class="liste">
   <button data-menu="ajouter">Ajouter une histoire</button>
   <button data-menu="exporter">Exporter mes histoires</button>
@@ -149,7 +137,7 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Eden lit des histoires audio et fait apparaître leurs objets en 3D chez toi.</p>
-  <p>Version 2.0.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Version 2.1.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
@@ -159,6 +147,7 @@
     <li><a href="https://sketchfab.com/3d-models/ksr-29-sniper-jEosSrePMDJR9GXwpALOOaRkT3E" target="_blank" rel="noopener">KSR 29 Sniper</a> par 3DHaupt, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></li>
     <li><a href="https://sketchfab.com/3d-models/nemesis-sniper-rifle-c68434f1190f48e1902be623971b4031" target="_blank" rel="noopener">Nemesis Sniper Rifle</a> par CaptainToggle, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
   </ul>
+  <p><b>Photos :</b> le crédit et la licence de chaque photo sont écrits dans sa fiche.</p>
   <p>Sauf pour Nemesis, les textures ont été allégées pour le téléphone.</p>
   <p><b>Bibliothèque et polices :</b> three.js (licence MIT), Fraunces et Nunito (licence OFL).</p>
   <p><b>Limites :</b> la réalité augmentée demande Chrome sur un appareil Android compatible ARCore. Ailleurs, la vue 3D sans caméra la remplace.</p>

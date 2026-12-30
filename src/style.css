@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.1.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -71,35 +71,44 @@ dialog ul { padding-left:20px; margin:0 0 12px; }
 #zone3d canvas { display:block; }
 #ra { position:fixed; inset:0; overflow:hidden; }
 #gestes { position:absolute; inset:0; touch-action:none; }
-.ra-haut { position:absolute; inset:calc(12px + var(--haut)) 12px auto; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; pointer-events:none; }
-.ra-haut .rond { background:var(--verre); pointer-events:auto; }
-#r-aide { margin:0; padding:11px 16px; background:var(--verre); border-radius:18px; text-align:center; font-weight:700; line-height:1.3; }
-#r-aide:empty { visibility:hidden; }
-#r-panneau { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(10px + var(--bas)); width:min(480px,calc(100% - 20px)); display:grid; gap:8px; background:var(--verre); border-radius:24px; padding:10px; }
-#r-panneau > *, #r-commandes { min-width:0; }
-#r-commandes { display:grid; gap:8px; }
-#r-panneau button { background:rgba(51,67,106,.75); border-color:transparent; padding:8px 10px; font-size:.9375rem; }
-#r-panneau .primaire { background:var(--sable); }
-.rang-defile { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
-.rang-defile button { flex:none; max-width:75%; }
-#r-panneau button[aria-pressed=true] { background:var(--sable); color:var(--encre); font-weight:800; }
-.rang-defile .visible:not([aria-pressed=true]) { border-color:var(--sable); }
-.segments,.paire { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; }
-#r-approcher,#r-eloigner { touch-action:none; min-height:54px; }
-.taille { display:grid; grid-template-columns:44px minmax(0,1.5fr) 44px minmax(0,1fr) minmax(0,1fr); gap:6px; }
-.taille button { padding:4px !important; }
-#r-petit,#r-grand { font-size:1.4rem !important; }
-#r-reel { flex-direction:column; gap:1px; }
-#r-reel small { font-size:.8rem; }
-#r-son { display:flex; align-items:center; gap:10px; }
+#ra .rond { background:var(--verre); border-color:rgba(179,191,216,.35); }
+#r-quitter { position:absolute; top:calc(12px + var(--haut)); left:12px; }
+#r-aide { position:absolute; top:calc(12px + var(--haut)); left:72px; right:72px; margin:0 auto; width:fit-content; padding:12px 18px; background:var(--verre); border-radius:20px; text-align:center; font-weight:700; line-height:1.3; pointer-events:none; white-space:pre-line; }
+#r-aide:empty { display:none; }
+#r-cible { position:absolute; top:0; left:0; margin:0; padding:12px 20px; border-radius:999px; background:var(--sable); color:var(--encre); font-weight:800; font-size:1.0625rem; white-space:nowrap; pointer-events:none; }
+#r-bas { position:absolute; left:0; right:0; bottom:0; padding:0 14px calc(16px + var(--bas)); display:grid; gap:12px; pointer-events:none; }
+#r-bas > * { pointer-events:auto; min-width:0; }
+.r-barre { display:grid; grid-template-columns:60px minmax(0,300px) 60px; justify-content:center; gap:12px; align-items:center; }
+.r-barre .rond { width:60px; height:60px; }
+.r-barre .rond svg { width:28px; height:28px; }
+#r-choisir { min-height:60px; border-radius:999px; font-size:1.0625rem; }
+/* L’anneau autour du bouton d’écoute montre l’avancement de l’histoire. */
+#r-lire { --part:0; position:relative; }
+#r-lire::before { content:""; position:absolute; inset:-5px; border-radius:50%; background:conic-gradient(var(--sable) calc(var(--part) * 1%),rgba(179,191,216,.3) 0); -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); }
 #r-lire svg { fill:currentColor; }
-.fil { flex:1; height:6px; border-radius:3px; background:rgba(179,191,216,.3); overflow:hidden; }
-.fil i { display:block; height:100%; width:0; background:var(--sable); }
-#r-temps { font-variant-numeric:tabular-nums; min-width:3em; text-align:right; font-size:.9rem; }
-.sans-commandes #r-panneau, .sans-commandes #r-aide { display:none; }
-.apercu #r-modes, .apercu #r-reposer, .apercu #r-masquer { display:none; }
-.apercu .taille { grid-template-columns:52px 1fr 52px; }
-.en-attente #r-commandes { display:none; }
+#r-info { color:var(--sable); }
+.defile,#r-carrousel { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; overscroll-behavior-x:contain; }
+#r-carrousel { margin:0 -14px; padding:4px 14px; justify-content:safe center; }
+.carte-objet { flex:none; width:148px; display:grid; gap:4px; padding:10px; border-radius:20px; background:var(--verre); border:2px solid transparent; scroll-snap-align:center; line-height:1.2; font-size:.9375rem; align-content:start; }
+.carte-objet img { width:100%; aspect-ratio:8/5; object-fit:contain; pointer-events:none; }
+.carte-objet[aria-pressed=true] { border-color:var(--sable); background:rgba(38,53,88,.94); }
+#h-objets { min-width:0; } #h-objets h3 { margin-top:10px; }
+.defile .carte-objet { background:var(--fond2); }
+.sans-place #r-info { visibility:hidden; }
+
+/* ===== SECTION : Fiche d’un objet ===== */
+#r-fiche { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px,100%); max-height:78%; overflow-y:auto; overscroll-behavior:contain; background:var(--fond2); border-radius:26px 26px 0 0; padding:0 20px calc(24px + var(--bas)); }
+.fiche-haut { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--fond2); padding:14px 0 10px; }
+.fiche-haut h2 { font-size:1.6rem; }
+#d-fiche { padding:0 20px 20px; }
+figure { margin:0 0 14px; }
+figure img { width:100%; max-height:44dvh; object-fit:contain; border-radius:16px; display:block; }
+figure img.rendu { background:radial-gradient(#4a5b86,#22304f); padding:14px; }
+figcaption { font-size:.875rem; color:var(--doux); margin-top:6px; line-height:1.35; }
+.sous { color:var(--sable); font-weight:700; }
+.faits { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 14px; }
+.faits li { background:var(--nuit); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.9375rem; }
+.sources { font-size:.875rem; color:var(--doux); }
 
 /* ===== SECTION : Fenêtres ===== */
 dialog { width:min(520px,calc(100% - 24px)); max-height:calc(100dvh - 24px); overflow:auto; border:1px solid var(--trait); border-radius:26px; background:var(--fond2); color:var(--texte); padding:20px; }
@@ -127,5 +136,5 @@ dialog h2 { font-size:1.6rem; }
   #histoire { max-width:1100px; display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:48px; align-items:center; padding:80px 32px 32px; }
   #h-couv { height:min(74dvh,560px); border-radius:28px; -webkit-mask:none; mask:none; } #h-corps { margin:0; padding:0; }
 }
-@media (max-height:480px) and (orientation:landscape) { #r-panneau { left:auto; right:10px; transform:none; width:min(380px,56%); } #ra .ra-haut { right:auto; width:42%; } #r-panneau button { min-height:44px; } }
-@media (prefers-reduced-motion:no-preference) { #histoire:not([hidden]) #h-corps { animation:monte .45s ease-out; } @keyframes monte { from { opacity:0; transform:translateY(14px); } } }
+@media (max-height:480px) and (orientation:landscape) { #r-carrousel { justify-content:safe center; } .carte-objet { width:120px; padding:6px 10px; } #r-fiche { left:auto; right:0; transform:none; width:min(460px,60%); max-height:100%; border-radius:26px 0 0 26px; } }
+@media (prefers-reduced-motion:no-preference) { #histoire:not([hidden]) #h-corps { animation:monte .45s ease-out; } #r-fiche,#r-carrousel { animation:monte-ra .28s ease-out; } #r-info { animation:lueur 2.6s ease-in-out infinite; } @keyframes monte-ra { from { opacity:0; margin-bottom:-24px; } } @keyframes lueur { 50% { box-shadow:0 0 0 7px rgba(227,184,120,.22); } } @keyframes monte { from { opacity:0; transform:translateY(14px); } } }

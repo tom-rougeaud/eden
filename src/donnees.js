@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.1.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : ranger les histoires dans l’appareil (IndexedDB), les exporter et les importer.
@@ -70,7 +70,7 @@ export function exporter(histoires) {
   const ranger = (b) => { if (!b) return null; fichiers.push(b); return { n: fichiers.length - 1, taille: b.size, type: b.type }; };
   const fiche = histoires.map((h) => ({
     id: h.id, titre: h.titre, resume: h.resume, couverture: ranger(h.couverture), audio: ranger(h.audio),
-    modeles: h.modeles.map((m) => ({ id: m.id, nom: m.nom, taille: m.taille, hauteur: m.hauteur, credit: m.credit, fichier: ranger(m.fichier) })),
+    modeles: h.modeles.map((m) => ({ id: m.id, nom: m.nom, taille: m.taille, hauteur: m.hauteur, credit: m.credit, fichier: ranger(m.fichier), vignette: ranger(m.vignette), info: m.info ? { ...m.info, image: ranger(m.info.image) } : null })), choix: h.choix, objet: h.objet,
   }));
   const json = new TextEncoder().encode(JSON.stringify({ version: 2, histoires: fiche }));
   const taille = new DataView(new ArrayBuffer(4)); taille.setUint32(0, json.length);
@@ -88,17 +88,20 @@ export async function lireExport(blob) {
   // Retrouve la position de chaque fichier à partir des tailles annoncées.
   const refs = [];
   const noter = (f) => { if (f) { if (!Number.isInteger(f.n) || !(f.taille >= 0)) throw refus(); refs[f.n] = f; } };
-  for (const h of fiche.histoires) { noter(h.couverture); noter(h.audio); if (!Array.isArray(h.modeles)) throw refus(); h.modeles.forEach((m) => noter(m.fichier)); }
+  for (const h of fiche.histoires) { noter(h.couverture); noter(h.audio); if (!Array.isArray(h.modeles)) throw refus(); h.modeles.forEach((m) => { noter(m.fichier); noter(m.vignette); noter(m.info?.image); }); }
   let pos = 9 + n;
   for (let i = 0; i < refs.length; i++) { if (!refs[i]) throw refus(); refs[i].debut = pos; pos += refs[i].taille; }
   if (pos !== blob.size) throw refus();
   const sortir = (f) => (f ? blob.slice(f.debut, f.debut + f.taille, String(f.type || "")) : null);
   const texte = (v, max) => String(v ?? "").slice(0, max);
+  const liste = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
+  /** Ne garde que les champs attendus de la fiche d’un objet. */
+  const fiche3d = (i) => (i && typeof i === "object" ? { sous: texte(i.sous, 120), faits: liste(i.faits, 6).map((t) => texte(t, 60)), texte: liste(i.texte, 20).map((t) => texte(t, 2000)), legende: texte(i.legende, 300), credit: texte(i.credit, 300), image: sortir(i.image), sources: liste(i.sources, 12).filter(Array.isArray).map(([n, u]) => [texte(n, 120), texte(u, 500)]) } : null);
   return fiche.histoires.map((h) => {
     if (!RE_ID.test(h.id)) throw refus();
     return {
       id: h.id, titre: texte(h.titre, 120) || "Sans titre", resume: texte(h.resume, 1000), couverture: sortir(h.couverture), audio: sortir(h.audio),
-      modeles: h.modeles.slice(0, 30).map((m, i) => ({ id: "m" + i, nom: texte(m.nom, 80) || "Modèle", credit: texte(m.credit, 300), taille: borner(m.taille, 0.01, 100, null), hauteur: borner(m.hauteur, 0, 3, 0), fichier: sortir(m.fichier) })),
+      modeles: h.modeles.slice(0, 30).map((m, i) => ({ id: "m" + i, nom: texte(m.nom, 80) || "Modèle", credit: texte(m.credit, 300), taille: borner(m.taille, 0.01, 100, null), hauteur: borner(m.hauteur, 0, 3, 0), fichier: sortir(m.fichier), vignette: sortir(m.vignette), info: fiche3d(m.info) })), choix: texte(h.choix, 40), objet: texte(h.objet, 40),
     };
   });
 }

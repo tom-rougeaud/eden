@@ -15,49 +15,215 @@
           "fichier": "modeles/lee-enfield.glb",
           "taille": 1.53,
           "hauteur": 0.9,
-          "credit": "« Lee Enfield MKIII » par Giuliano.Sgroi, CC BY 4.0 (textures allégées)"
+          "credit": "« Lee Enfield MKIII » par Giuliano.Sgroi, CC BY 4.0 (textures allégées)",
+          "vignette": "modeles/vignettes/lee-enfield.webp",
+          "info": {
+            "sous": "Le fusil des soldats britanniques",
+            "faits": [
+              "Royaume-Uni",
+              "Adopté en 1907",
+              "1,13 m"
+            ],
+            "image": "histoires/snipers/photos/lee-enfield.jpg",
+            "legende": "Lee-Enfield Mk III, musée de l’Armée de Stockholm",
+            "credit": "Photo : Armémuseum (Suède), domaine public",
+            "texte": [
+              "Ce fusil équipe l’armée britannique pendant les deux guerres mondiales. Des soldats l’utilisent encore pendant la guerre de Corée.",
+              "Vers la fin de la Seconde Guerre mondiale, l’Australie en tire une version pour ses tireurs d’élite. La ville de Lithgow la fabrique, avec un canon plus lourd et une lunette qui grossit trois fois.",
+              "L’armée en commande 2 500. La guerre se termine avant : seulement 1 612 fusils sortent de l’usine.",
+              "Regarde bien : le modèle en 3D porte une baïonnette et n’a pas de lunette. C’est la version des simples soldats."
+            ],
+            "sources": [
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C1106685"
+              ],
+              [
+                "Musée de l’US Navy",
+                "https://history.navy.mil/our-collections/artifacts/arms-and-ordnance/small-arms/long-arms0/british-smle-rifle.html"
+              ],
+              [
+                "American Rifleman",
+                "https://www.americanrifleman.org/content/a-grisly-business-australia-s-lee-enfield-sniper-rifle"
+              ],
+              [
+                "Museums Victoria (longueur)",
+                "https://collections.museumsvictoria.com.au/items/388724"
+              ]
+            ]
+          }
         },
         {
           "id": "fusil-lunette",
-          "nom": "Fusil ancien à lunette",
+          "nom": "Carcano à lunette",
           "fichier": "modeles/fusil-lunette.glb",
           "taille": 1.02,
           "hauteur": 0.9,
-          "credit": "« Sniper Rifle » par Martin Trafas, CC BY 4.0 (textures allégées)"
+          "credit": "« Sniper Rifle » par Martin Trafas, CC BY 4.0 (textures allégées)",
+          "vignette": "modeles/vignettes/fusil-lunette.webp",
+          "info": {
+            "sous": "Le fusil de l’armée italienne",
+            "faits": [
+              "Italie",
+              "Adopté en 1891",
+              "1,02 m"
+            ],
+            "image": "histoires/snipers/photos/carcano.jpg",
+            "legende": "Carcano modèle 91/38, ici avec sa baïonnette",
+            "credit": "Photo : Ricce, domaine public (Wikimedia Commons)",
+            "texte": [
+              "L’armée italienne choisit ce fusil en 1891. Il porte le nom de Salvatore Carcano, l’un de ses créateurs, qui travaille à la manufacture de Turin.",
+              "Il sert pendant les deux guerres mondiales. La Finlande en reçoit aussi, pendant sa guerre contre l’Union soviétique.",
+              "En 1938, l’Italie veut passer à une balle plus grosse. Mais la guerre arrive trop vite : elle revient à l’ancienne.",
+              "Regarde bien : le modèle en 3D a une lunette. Nous n’avons pas trouvé de source sûre sur cette version. C’est peut-être un choix de l’artiste."
+            ],
+            "sources": [
+              [
+                "National Firearms Museum",
+                "https://www.nramuseum.org/guns/the-galleries/world-war-i-and-firearms-innovation/case-32-wwi-america-and-the-allies/italian-model-1891-carcano-bolt-action-rifle.aspx"
+              ],
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C235828"
+              ],
+              [
+                "Wikipédia (longueur)",
+                "https://en.wikipedia.org/wiki/Carcano"
+              ]
+            ]
+          }
         },
         {
           "id": "soldat-camoufle",
-          "nom": "Tireur camouflé (moderne)",
+          "nom": "Tireur camouflé",
           "fichier": "modeles/soldat-camoufle.glb",
           "taille": 1.92,
           "hauteur": 0,
-          "credit": "« Sniper » par tnnv, CC BY 4.0 (textures allégées)"
+          "credit": "« Sniper » par tnnv, CC BY 4.0 (textures allégées)",
+          "vignette": "modeles/vignettes/soldat-camoufle.webp",
+          "info": {
+            "sous": "L’art de devenir invisible",
+            "faits": [
+              "Né en Écosse",
+              "Première unité en 1916"
+            ],
+            "image": "histoires/snipers/photos/tireur-1944.jpg",
+            "legende": "Le sergent H. A. Marshall, tireur d’élite canadien, en Belgique, le 6 octobre 1944",
+            "credit": "Photo : Ken Bell, Bibliothèque et Archives Canada, PA-140408, domaine public au Canada",
+            "texte": [
+              "La tenue couverte de fils s’appelle une « ghillie ». Elle vient des gardes-chasse des montagnes d’Écosse.",
+              "Les Lovat Scouts, des soldats écossais, sont les premiers à la porter à la guerre. En octobre 1916, ils forment la première unité de tireurs d’élite de l’armée britannique.",
+              "Leur grande force, c’est l’observation. Ils repèrent l’ennemi de tout près, sans être vus.",
+              "Regarde bien : le modèle en 3D montre un tireur d’aujourd’hui. Compare avec la photo de 1944."
+            ],
+            "sources": [
+              [
+                "The Highlanders’ Museum",
+                "https://thehighlandersmuseum.com/?p=28606"
+              ],
+              [
+                "Université de Limerick",
+                "https://longwaytotipperary.ul.ie/?p=6774"
+              ],
+              [
+                "We Are The Mighty",
+                "https://www.wearethemighty.com/gear-tech/mythical-origin-ghillie-suit/"
+              ],
+              [
+                "Bibliothèque et Archives Canada (photo)",
+                "https://commons.wikimedia.org/wiki/File:Sergeant_H.A._Marshall_of_the_Sniper_Section,_The_Calgary_Highlanders.jpg"
+              ]
+            ]
+          }
         },
         {
           "id": "hk-g28",
-          "nom": "HK G28 (moderne)",
+          "nom": "HK G28",
           "fichier": "modeles/hk-g28.glb",
           "taille": 1.08,
           "hauteur": 0.9,
-          "credit": "« HK G28 Sniper Rifle » par trolosqlfod, CC BY 4.0 (textures allégées)"
+          "credit": "« HK G28 Sniper Rifle » par trolosqlfod, CC BY 4.0 (textures allégées)",
+          "vignette": "modeles/vignettes/hk-g28.webp",
+          "info": {
+            "sous": "Une arme d’aujourd’hui",
+            "faits": [
+              "Allemagne",
+              "Choisi en 2011",
+              "7,7 kg chargé"
+            ],
+            "image": "histoires/snipers/photos/hk-g28.jpg",
+            "legende": "Un G28 de l’armée allemande, en 2019",
+            "credit": "Photo : Rüdiger Müller, CC BY-SA 4.0 (Wikimedia Commons), image réduite",
+            "texte": [
+              "Ce fusil n’existait pas pendant la Seconde Guerre mondiale. L’armée allemande le choisit en 2011.",
+              "Il comble un vide entre le fusil du soldat et celui du tireur d’élite. Le « G » veut dire « Gewehr » : « fusil » en allemand.",
+              "Compare-le au Lee-Enfield : le bois a disparu, et la lunette grossit jusqu’à 20 fois au lieu de 3."
+            ],
+            "sources": [
+              [
+                "Bundeswehr, l’armée allemande",
+                "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/ausruestung-bewaffnung/gewehr-g28"
+              ],
+              [
+                "Range Reporter (2011)",
+                "https://rangereporter.blogspot.com/2011/09/german-army-new-h-g28-rifle.html"
+              ]
+            ]
+          }
         },
         {
           "id": "ksr-29",
-          "nom": "KSR 29 (moderne)",
+          "nom": "KSR 29",
           "fichier": "modeles/ksr-29.glb",
           "taille": 1.3,
           "hauteur": 0.9,
-          "credit": "« KSR 29 Sniper » par 3DHaupt, CC BY-NC 4.0 (textures allégées)"
+          "credit": "« KSR 29 Sniper » par 3DHaupt, CC BY-NC 4.0 (textures allégées)",
+          "vignette": "modeles/vignettes/ksr-29.webp",
+          "info": {
+            "sous": "Une arme sans histoire connue",
+            "faits": [
+              "Modèle d’artiste"
+            ],
+            "texte": [
+              "Nous n’avons trouvé aucune source fiable sur un vrai fusil de ce nom. Il s’agit sans doute d’une arme imaginée.",
+              "L’artiste 3DHaupt l’a modelée en 3D et la partage sur le site Sketchfab."
+            ],
+            "sources": [
+              [
+                "Sketchfab",
+                "https://sketchfab.com/3d-models/ksr-29-sniper-jEosSrePMDJR9GXwpALOOaRkT3E"
+              ]
+            ]
+          }
         },
         {
           "id": "nemesis",
-          "nom": "Nemesis (science-fiction)",
+          "nom": "Nemesis",
           "fichier": "modeles/nemesis.glb",
           "taille": 1.2,
           "hauteur": 0.9,
-          "credit": "« Nemesis Sniper Rifle » par CaptainToggle, CC BY 4.0"
+          "credit": "« Nemesis Sniper Rifle » par CaptainToggle, CC BY 4.0",
+          "vignette": "modeles/vignettes/nemesis.webp",
+          "info": {
+            "sous": "Une arme de science-fiction",
+            "faits": [
+              "Arme imaginaire"
+            ],
+            "texte": [
+              "Ce fusil n’existe pas. C’est une arme de science-fiction, imaginée par l’artiste CaptainToggle.",
+              "Compare-le aux vrais fusils de 1940 : cherche ce que l’artiste a gardé et ce qu’il a inventé."
+            ],
+            "sources": [
+              [
+                "Sketchfab",
+                "https://sketchfab.com/3d-models/nemesis-sniper-rifle-c68434f1190f48e1902be623971b4031"
+              ]
+            ]
+          }
         }
-      ]
+      ],
+      "choix": "Choisir une arme",
+      "objet": "l’arme"
     }
   ]
 }
