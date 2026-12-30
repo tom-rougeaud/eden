@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "credits": "Auteur : Tom Rougeaud. Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic).",
+  "histoires": [
+    {
+      "id": "snipers",
+      "titre": "Les snipers de la Seconde Guerre mondiale",
+      "resume": "Pourquoi étaient-ils si redoutés ?",
+      "couverture": "histoires/snipers/couverture.jpg",
+      "audio": null,
+      "modeles": [
+        {
+          "id": "lee-enfield",
+          "nom": "Lee-Enfield Mk III",
+          "fichier": "modeles/lee-enfield.glb",
+          "taille": 1.53,
+          "hauteur": 0.9,
+          "credit": "« Lee Enfield MKIII » par Giuliano.Sgroi, CC BY 4.0 (textures allégées)"
+        },
+        {
+          "id": "fusil-lunette",
+          "nom": "Fusil ancien à lunette",
+          "fichier": "modeles/fusil-lunette.glb",
+          "taille": 1.02,
+          "hauteur": 0.9,
+          "credit": "« Sniper Rifle » par Martin Trafas, CC BY 4.0 (textures allégées)"
+        },
+        {
+          "id": "soldat-camoufle",
+          "nom": "Tireur camouflé (moderne)",
+          "fichier": "modeles/soldat-camoufle.glb",
+          "taille": 1.92,
+          "hauteur": 0,
+          "credit": "« Sniper » par tnnv, CC BY 4.0 (textures allégées)"
+        },
+        {
+          "id": "hk-g28",
+          "nom": "HK G28 (moderne)",
+          "fichier": "modeles/hk-g28.glb",
+          "taille": 1.08,
+          "hauteur": 0.9,
+          "credit": "« HK G28 Sniper Rifle » par trolosqlfod, CC BY 4.0 (textures allégées)"
+        },
+        {
+          "id": "ksr-29",
+          "nom": "KSR 29 (moderne)",
+          "fichier": "modeles/ksr-29.glb",
+          "taille": 1.3,
+          "hauteur": 0.9,
+          "credit": "« KSR 29 Sniper » par 3DHaupt, CC BY-NC 4.0 (textures allégées)"
+        },
+        {
+          "id": "nemesis",
+          "nom": "Nemesis (science-fiction)",
+          "fichier": "modeles/nemesis.glb",
+          "taille": 1.2,
+          "hauteur": 0.9,
+          "credit": "« Nemesis Sniper Rifle » par CaptainToggle, CC BY 4.0"
+        }
+      ]
+    }
+  ]
+}

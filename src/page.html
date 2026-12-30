@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
+  Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src %EMPREINTES%; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src data:; connect-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eden — Histoires à écouter en réalité augmentée</title>
+<meta name="description" content="Eden : un lecteur d’histoires audio. Un tag NFC ouvre l’histoire, et ses objets en 3D apparaissent chez toi, en taille réelle, grâce à la réalité augmentée.">
+<meta name="author" content="Tom Rougeaud">
+<link rel="canonical" href="https://tom-rougeaud.github.io/eden/">
+<meta property="og:title" content="Eden — Histoires en réalité augmentée">
+<meta property="og:description" content="Écoute une histoire et fais apparaître ses objets en 3D chez toi.">
+<meta property="og:image" content="https://tom-rougeaud.github.io/eden/images/icone-512.png">
+<meta name="theme-color" content="#101a31">
+<link rel="icon" href="images/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>%STYLE%</style>
+</head>
+<body data-vue="bibliotheque">
+
+<!-- ===== Contenu publié : une fiche par histoire en ligne ===== -->
+<script type="application/json" id="contenu">%CONTENU%</script>
+
+<!-- ===== Bibliothèque ===== -->
+<main id="bibliotheque">
+  <header class="tete">
+    <h1>Eden</h1>
+    <button class="rond" id="b-menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <p class="accroche">Approche ton téléphone d’un tag : son histoire s’ouvre.</p>
+  <button class="nfc" id="b-scan" hidden><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 0 8M10 5.5a10 10 0 0 1 0 13M14 3a14 14 0 0 1 0 18"/></svg><span>Scanner un tag</span></button>
+  <div id="grille"></div>
+</main>
+
+<!-- ===== Lecteur d’une histoire ===== -->
+<main id="histoire" hidden>
+  <div id="h-couv"><img id="h-image" alt=""></div>
+  <div class="barre-haut">
+    <button class="rond" id="b-retour" aria-label="Retour aux histoires"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="rond" id="b-options" aria-label="Options de l’histoire"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button>
+  </div>
+  <div id="h-corps">
+    <h2 id="h-titre"></h2>
+    <p id="h-resume"></p>
+    <div id="lecteur">
+      <input type="range" id="l-barre" min="0" max="1000" value="0" aria-label="Position dans l’histoire" autocomplete="off">
+      <div class="temps"><span id="l-ecoule">0:00</span><span id="l-total">0:00</span></div>
+      <div class="touches">
+        <button class="rond grand" id="l-moins" aria-label="Reculer de 15 secondes"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.6 4"/></svg><small>15</small></button>
+        <button class="rond lire" id="l-lire" aria-label="Écouter"></button>
+        <button class="rond grand" id="l-plus" aria-label="Avancer de 15 secondes"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10a8 8 0 1 0 .6 4"/></svg><small>15</small></button>
+      </div>
+    </div>
+    <div id="sans-audio" hidden>
+      <p>L’audio n’est pas encore sur cet appareil.</p>
+      <button id="b-audio">Choisir le fichier audio</button>
+    </div>
+    <button class="primaire" id="b-ar" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Lancer la réalité augmentée</span></button>
+    <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
+    <p class="doux" id="h-note" hidden></p>
+    <details class="doux" id="h-sources"><summary>Crédits des modèles 3D</summary><p id="h-credits"></p></details>
+  </div>
+</main>
+
+<!-- ===== Vue 3D : l’image est derrière, les commandes sont devant ===== -->
+<div id="zone3d" hidden></div>
+<div id="ra" hidden>
+  <div id="gestes"></div>
+  <div class="ra-haut">
+    <button class="rond" id="r-quitter" aria-label="Quitter la vue 3D"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p id="r-aide" role="status" aria-live="polite"></p>
+    <button class="rond" id="r-cacher" aria-label="Masquer les commandes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+  </div>
+  <div id="r-panneau">
+    <button id="r-devant" class="primaire" hidden>Poser devant moi</button>
+    <div id="r-modeles" class="rang-defile" aria-label="Modèles de l’histoire"></div>
+    <div id="r-commandes">
+      <div class="segments" id="r-modes" role="group" aria-label="Effet du doigt">
+        <button data-mode="deplacer">Déplacer</button><button data-mode="tourner">Tourner</button><button data-mode="hauteur">Hauteur</button>
+      </div>
+      <div class="paire">
+        <button id="r-approcher"><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Approcher</button>
+        <button id="r-eloigner"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg>Éloigner</button>
+      </div>
+      <div class="taille">
+        <button id="r-petit" aria-label="Rétrécir">−</button><button id="r-reel"><b id="r-echelle">Taille réelle</b><small id="r-metres"></small></button><button id="r-grand" aria-label="Agrandir">+</button>
+        <button id="r-reposer">Reposer</button><button id="r-masquer">Retirer</button>
+      </div>
+    </div>
+    <div id="r-son">
+      <button class="rond" id="r-moins" aria-label="Reculer de 15 secondes"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10a8 8 0 1 1-.6 4"/></svg></button>
+      <button class="rond" id="r-lire" aria-label="Écouter"></button>
+      <div class="fil"><i id="r-fil"></i></div><span id="r-temps">0:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Fenêtres ===== -->
+<dialog id="d-menu" aria-label="Menu"><div class="liste">
+  <button data-menu="ajouter">Ajouter une histoire</button>
+  <button data-menu="exporter">Exporter mes histoires</button>
+  <button data-menu="importer">Importer des histoires</button>
+  <button data-menu="effacer">Effacer mes données</button>
+  <button data-menu="installer">Installer l’appli</button>
+  <button data-menu="apropos">À propos</button>
+  <button data-menu="confidentialite">Confidentialité</button>
+  <button data-fermer class="discret">Fermer</button>
+</div></dialog>
+
+<dialog id="d-options" aria-label="Options de l’histoire"><div class="liste">
+  <button data-option="tag">Écrire le tag NFC</button>
+  <button data-option="lien">Copier le lien du tag</button>
+  <button data-option="modifier">Modifier l’histoire</button>
+  <button data-option="exporter">Exporter cette histoire</button>
+  <button data-option="supprimer" id="o-supprimer">Supprimer de cet appareil</button>
+  <button data-fermer class="discret">Fermer</button>
+</div></dialog>
+
+<dialog id="d-edition" aria-labelledby="e-titre-page">
+  <div class="tete-fenetre"><h2 id="e-titre-page">Nouvelle histoire</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <label>Titre<input id="e-titre" maxlength="120" autocomplete="off"></label>
+  <label>Résumé<textarea id="e-resume" rows="3" maxlength="1000" autocomplete="off"></textarea></label>
+  <div class="depot"><img id="e-apercu" alt="" hidden><div><b>Image de couverture</b><small id="e-couv-info">Aucune image</small><button type="button" id="e-couv">Choisir l’image</button></div></div>
+  <div class="depot"><div><b>Audio de l’histoire</b><small id="e-audio-info">Aucun fichier</small><button type="button" id="e-audio">Choisir le MP3</button></div></div>
+  <h3>Modèles 3D</h3>
+  <div id="e-modeles"></div>
+  <button type="button" id="e-ajout">Ajouter un modèle (.glb)</button>
+  <p class="erreur" id="e-erreur" role="alert"></p>
+  <button class="primaire" id="e-ok">Enregistrer</button>
+</dialog>
+
+<dialog id="d-message" aria-labelledby="m-titre"><h2 id="m-titre"></h2><p id="m-texte"></p><div class="paire"><button id="m-non">Annuler</button><button class="primaire" id="m-oui">Continuer</button></div></dialog>
+
+<dialog id="d-installer" aria-labelledby="i-titre">
+  <h2 id="i-titre">Installer Eden</h2>
+  <p>Eden s’ouvre alors comme une appli, depuis ton écran d’accueil. Rien n’est envoyé à un tiers.</p>
+  <ol id="i-ios" hidden><li>Touche <b>Partager</b> <svg class="mini" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg></li><li>Choisis <b>Sur l’écran d’accueil</b></li><li>Touche <b>Ajouter</b></li></ol>
+  <p id="i-autre" hidden>Ouvre le menu de ton navigateur, puis choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</p>
+  <div class="liste"><button class="primaire" id="i-oui">Installer l’appli</button><button id="i-tard">Plus tard</button><button class="discret" id="i-jamais">Ne plus proposer</button></div>
+</dialog>
+
+<dialog id="d-apropos" aria-labelledby="a-titre">
+  <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>Eden lit des histoires audio et fait apparaître leurs objets en 3D chez toi.</p>
+  <p>Version 2.0.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p><b>Modèles 3D (Sketchfab) :</b></p>
+  <ul>
+    <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/sniper-rifle-6fca3919df104af28005084ed98b8ee7" target="_blank" rel="noopener">Sniper Rifle</a> par Martin Trafas, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/sniper-911961c499f04440a1ad9a953df282ff" target="_blank" rel="noopener">Sniper</a> par tnnv, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/hk-g28-sniper-rifle-997840668e1e4c1384c7220563323085" target="_blank" rel="noopener">HK G28 Sniper Rifle</a> par trolosqlfod, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/ksr-29-sniper-jEosSrePMDJR9GXwpALOOaRkT3E" target="_blank" rel="noopener">KSR 29 Sniper</a> par 3DHaupt, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/nemesis-sniper-rifle-c68434f1190f48e1902be623971b4031" target="_blank" rel="noopener">Nemesis Sniper Rifle</a> par CaptainToggle, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+  </ul>
+  <p>Sauf pour Nemesis, les textures ont été allégées pour le téléphone.</p>
+  <p><b>Bibliothèque et polices :</b> three.js (licence MIT), Fraunces et Nunito (licence OFL).</p>
+  <p><b>Limites :</b> la réalité augmentée demande Chrome sur un appareil Android compatible ARCore. Ailleurs, la vue 3D sans caméra la remplace.</p>
+</dialog>
+
+<dialog id="d-confidentialite" aria-labelledby="c-titre">
+  <div class="tete-fenetre"><h2 id="c-titre">Confidentialité</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p><b>Tes histoires restent sur ton appareil.</b> Les audios, images et modèles que tu ajoutes ne sont envoyés nulle part.</p>
+  <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée. Aucune image n’est enregistrée ni transmise.</p>
+  <p><b>NFC :</b> le tag contient seulement l’adresse de l’histoire.</p>
+  <p><b>Pas de compte, pas de publicité, pas de traceur.</b> Le site est hébergé par GitHub Pages, qui peut noter l’adresse IP des visites pour sa sécurité.</p>
+  <p><b>Sauvegarde :</b> le fichier exporté contient tes histoires. Tu le gardes toi-même. « Effacer mes données » supprime tout de cet appareil.</p>
+</dialog>
+
+<input type="file" id="fichier" hidden>
+<div id="bulle" role="status" aria-live="polite" hidden></div>
+<script>%SCRIPT%</script>
+</body>
+</html>

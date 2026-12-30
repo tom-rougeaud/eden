@@ -1,16 +1,18 @@
 {
-  "name": "Télécommande AR",
-  "short_name": "Télécommande AR",
-  "description": "Pilote la scène en réalité augmentée depuis ton téléphone.",
-  "start_url": "telecommande.html",
+  "id": "./",
+  "name": "Eden — Histoires en réalité augmentée",
+  "short_name": "Eden",
+  "description": "Des histoires audio, des tags NFC et des objets 3D en réalité augmentée.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#12203d",
-  "theme_color": "#12203d",
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "background_color": "#101a31",
+  "theme_color": "#101a31",
   "lang": "fr",
   "icons": [
     { "src": "images/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

@@ -1,5 +1,0 @@
-[
-  { "id": "nemesis", "nom": "Fusil Nemesis (essai)", "fichier": "modeles/nemesis.glb", "tailleReelle": 0.9, "credit": "Nemesis Sniper Rifle par CaptainToggle, licence CC BY 4.0" },
-  { "id": "cube", "nom": "Cube d’essai", "forme": "cube", "tailleReelle": 0.3 },
-  { "id": "sphere", "nom": "Sphère d’essai", "forme": "sphere", "tailleReelle": 0.3 }
-]

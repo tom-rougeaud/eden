@@ -1,4 +1,23 @@
-// build.mjs — assemble les deux scripts (three.js et le canal en direct sont embarqués : aucun CDN).
-// Utilisation : node build.mjs   (écrit js/scene.js et js/remote.js). Conçu par Tom Rougeaud ; code écrit avec Claude (Sonnet 5.5).
-import { build } from 'esbuild';
-await build({ entryPoints: { scene: 'src/scene.js', remote: 'src/remote.js' }, outdir: 'js', bundle: true, minify: true, format: 'iife', target: ['chrome90', 'safari15'], legalComments: 'none' });
+/*
+ * Projet : Eden  ·  Version : 2.0.0  ·  Date : 30/12/2026
+ * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+ * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
+ * Rôle : assembler src/ en une seule page index.html (« npm install » puis « npm run build »).
+ */
+import { build } from "esbuild";
+import { readFileSync as lire, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const js = (await build({ entryPoints: ["src/app.js"], bundle: true, minify: true, format: "iife", target: ["chrome100", "safari16"], legalComments: "none", write: false })).outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+const police = (nom, fichier, style, graisses) => `@font-face{font-family:"${nom}";font-style:${style};font-weight:${graisses};font-display:swap;src:url(data:font/woff2;base64,${lire("node_modules/@fontsource-variable/" + fichier).toString("base64")}) format("woff2")}`;
+const css = police("Fraunces", "fraunces/files/fraunces-latin-wght-italic.woff2", "italic", "100 900") + police("Nunito", "nunito/files/nunito-latin-wght-normal.woff2", "normal", "200 1000") + "\n" + lire("src/style.css", "utf8");
+const entete = "\n/* Eden 2.0.0 — Auteur : Tom Rougeaud — Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic) — code lisible et commenté dans src/ — contient three.js (licence MIT) */\n";
+const contenu = JSON.stringify(JSON.parse(lire("src/contenu.json", "utf8")), null, 1).replace(/</g, "\\u003c");
+// Empreinte du script : la politique de sécurité n’autorise que ce code précis.
+const empreinte = (t) => `'sha256-${createHash("sha256").update(t).digest("base64")}'`;
+const remplacer = (page, cle, valeur) => page.split(cle).join(valeur);
+let page = lire("src/page.html", "utf8");
+page = remplacer(page, "%STYLE%", css); page = remplacer(page, "%CONTENU%", contenu);
+page = remplacer(page, "%EMPREINTES%", empreinte(entete + js)); page = remplacer(page, "%SCRIPT%", entete + js);
+writeFileSync("index.html", page);
+console.log("index.html :", Math.round(page.length / 1024), "Ko");

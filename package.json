@@ -1,17 +1,10 @@
 {
-  "name": "histoires-ar",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
-    "esbuild": "^0.28.2",
-    "three": "^0.188.0"
-  }
+  "name": "eden",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lecteur d’histoires audio avec tags NFC et réalité augmentée. Auteur : Tom Rougeaud. Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic).",
+  "scripts": { "build": "node build.mjs" },
+  "license": "CC-BY-NC-4.0",
+  "devDependencies": { "esbuild": "^0.28.2", "three": "^0.188.0", "@fontsource-variable/fraunces": "^5.0.0", "@fontsource-variable/nunito": "^5.0.0" }
 }
