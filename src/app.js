@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.3.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -113,7 +113,8 @@ let iconeAffichee = null;
 function majAudio() {
   const t = audio.currentTime || 0, total = audio.duration || 0, part = total ? t / total : 0;
   if (!glisseBarre) { $("l-barre").value = part * 1000; $("l-ecoule").textContent = duree(t); }
-  $("l-total").textContent = duree(total); $("r-lire").style.setProperty("--part", (part * 100).toFixed(2));
+  $("l-total").textContent = duree(total); if (!cine) $("r-lire").style.setProperty("--part", (part * 100).toFixed(2));
+  if (cine) return;
   if (iconeAffichee !== audio.paused) {
     iconeAffichee = audio.paused;
     for (const id of ["l-lire", "r-lire"]) { $(id).replaceChildren(icone(audio.paused ? LIRE : PAUSE)); $(id).setAttribute("aria-label", audio.paused ? "Écouter" : "Mettre en pause"); }
@@ -123,24 +124,88 @@ for (const e of ["play", "pause", "timeupdate", "loadedmetadata", "ended", "empt
 audio.addEventListener("pause", noterPosition); addEventListener("pagehide", noterPosition); setInterval(() => { if (!audio.paused) noterPosition(); }, 10000);
 $("l-barre").addEventListener("input", () => { glisseBarre = true; $("l-ecoule").textContent = duree(($("l-barre").value / 1000) * (audio.duration || 0)); });
 $("l-barre").addEventListener("change", () => { glisseBarre = false; if (audio.duration) audio.currentTime = ($("l-barre").value / 1000) * audio.duration; });
-clic("l-lire", basculer); clic("r-lire", basculer);
+clic("l-lire", basculer); clic("r-lire", () => { if (!cine) basculer(); else if (video.paused) video.play().catch(() => {}); else video.pause(); });
 clic("l-moins", () => sauter(-15)); clic("l-plus", () => sauter(15));
 try {
   navigator.mediaSession.setActionHandler("play", basculer); navigator.mediaSession.setActionHandler("pause", basculer);
   navigator.mediaSession.setActionHandler("seekbackward", () => sauter(-15)); navigator.mediaSession.setActionHandler("seekforward", () => sauter(15));
 } catch (e) { /* écran verrouillé non géré */ }
 
-/* ===== SECTION : Vidéo ===== */
-const urlsVideo = []; const video = $("v-lecteur");
+/* ===== SECTION : Cinéma (vidéo en plein écran, modèles 3D par-dessus) ===== */
+const video = $("v-lecteur"), urlsVideo = [];
+let cine = false, plein = false, en3d = true, objetCine = null, minuteurRepos = 0, glisseVideo = false;
 /** La vidéo et l’audio racontent la même chose : on passe de l’un à l’autre sans perdre sa place. */
+const memeDuree = () => Math.abs((video.duration || 0) - (audio.duration || -99)) < 3;
+/** Demande le plein écran et l’écran couché ; l’appli reste utilisable si le téléphone refuse. */
+async function pleinEcran() {
+  const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen;
+  try { await f?.call(r); plein = !!(document.fullscreenElement || document.webkitFullscreenElement); if (plein) await screen.orientation?.lock?.("landscape"); } catch (e) { /* plein écran ou rotation refusés */ }
+}
+document.addEventListener("fullscreenchange", () => { if (plein && !document.fullscreenElement) { plein = false; if (cine) quitterVue(); } });
 clic("b-video", () => {
   const depart = audio.duration ? audio.currentTime : 0; audio.pause(); liberer(urlsVideo);
+  cine = true; en3d = true; objetCine = null; $("r-3d").setAttribute("aria-pressed", "true");
   video.poster = $("h-image").src; video.src = adresse(courante.video, urlsVideo);
-  video.addEventListener("loadedmetadata", () => { if (memeDuree() && depart > 3) video.currentTime = depart; }, { once: true });
-  $("d-video").showModal(); video.play().catch(() => {});
+  video.addEventListener("loadedmetadata", () => { cadrerCine(); if (memeDuree() && depart > 3 && depart < video.duration - 5) video.currentTime = depart; }, { once: true });
+  $("cine").hidden = false; $("zone3d").classList.add("sur-video"); $("ra").classList.add("cine"); $("ra").classList.remove("avec-3d");
+  const minutes = courante.modeles.some((m) => m.debut !== undefined);
+  montrerVue(false); $("r-ligne").hidden = false; $("r-3d").hidden = !minutes; $("r-lire").style.visibility = ""; $("r-choisir").style.visibility = minutes ? "" : "hidden";
+  RA.ouvrirApercu(); cadrerCine(); video.play().catch(() => {}); pleinEcran(); reveiller();
 });
-const memeDuree = () => Math.abs((video.duration || 0) - (audio.duration || -99)) < 3;
-$("d-video").addEventListener("close", () => { video.pause(); if (video.currentTime > 3 && memeDuree()) { audio.currentTime = video.currentTime; majAudio(); noterPosition(); } video.removeAttribute("src"); video.load(); liberer(urlsVideo); });
+/** Calcule la place exacte de la vidéo à l’écran, pour y poser le cache et l’objet. */
+function cadrerCine() {
+  if (!cine) return;
+  const L = innerWidth, H = innerHeight, r = (video.videoWidth || 16) / (video.videoHeight || 9), l = Math.min(L, H * r), h = l / r, c = $("v-cache").style;
+  c.left = (L - l) / 2 + "px"; c.top = (H - h) / 2 + "px"; c.width = l + "px"; c.height = h + "px"; c.setProperty("--l", l + "px"); RA.cadrerVideo({ l, h });
+}
+addEventListener("resize", cadrerCine);
+const palette = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+/** Donne au cache la couleur du fond de la vidéo : la plus claire de quatre petites zones du bord. */
+function teinterCache() {
+  if (!video.videoWidth) return; let mieux = null;
+  for (const [x, y] of [[0.12, 0.97], [0.5, 0.97], [0.02, 0.97], [0.8, 0.03]]) {
+    palette.drawImage(video, x * video.videoWidth, y * video.videoHeight, 8, 8, 0, 0, 1, 1); const p = palette.getImageData(0, 0, 1, 1).data;
+    if (!mieux || p[0] + p[1] + p[2] > mieux[0] + mieux[1] + mieux[2]) mieux = p;
+  }
+  $("v-cache").style.background = "rgb(" + mieux[0] + "," + mieux[1] + "," + mieux[2] + ")";
+}
+/** À chaque instant : montre le modèle dont parle la vidéo, ou laisse voir la vidéo seule. */
+function suivreVideo() {
+  if (!cine) return;
+  const t = video.currentTime, p = en3d ? passage(t) : null;
+  if (!glisseVideo) { $("v-barre").value = video.duration ? (t / video.duration) * 1000 : 0; $("v-temps").textContent = duree(t); }
+  $("r-lire").style.setProperty("--part", video.duration ? ((t / video.duration) * 100).toFixed(2) : 0);
+  if (p !== objetCine) { objetCine = p; RA.montrer(!!p && p.id === actif); if (p && p.id !== actif) RA.afficher(p); }
+  majCache();
+}
+/** Le cache n’apparaît que lorsque le modèle est prêt : l’image se change alors en objet 3D. */
+function majCache() {
+  const pret = !!objetCine && actif === objetCine.id; $("ra").classList.toggle("avec-3d", pret); if (pret) teinterCache();
+  $("v-cache").classList.toggle("visible", pret && !!courante?.remplaceImage);
+}
+for (const e of ["timeupdate", "seeked", "play", "pause"]) video.addEventListener(e, suivreVideo);
+/** Bouton d’écoute : il montre l’état de la vidéo au cinéma, celui de l’audio ailleurs. */
+function majLireVideo() { if (!cine) return; $("r-lire").replaceChildren(icone(video.paused ? LIRE : PAUSE)); $("r-lire").setAttribute("aria-label", video.paused ? "Lire la vidéo" : "Mettre en pause"); reveiller(); }
+video.addEventListener("play", majLireVideo); video.addEventListener("pause", majLireVideo);
+video.addEventListener("error", () => { if (cine && video.getAttribute("src")) aide("Cette vidéo ne se lit pas. Vérifie ta connexion."); });
+/** Montre les commandes, puis les efface après quelques secondes de lecture. */
+function reveiller() {
+  $("ra").classList.remove("repos"); clearTimeout(minuteurRepos);
+  minuteurRepos = setTimeout(() => { if (cine && !video.paused && $("r-carrousel").hidden && $("r-fiche").hidden) $("ra").classList.add("repos"); }, 3500);
+}
+$("r-bas").addEventListener("pointerdown", () => { if (cine) reveiller(); });
+clic("r-3d", () => { en3d = !en3d; $("r-3d").setAttribute("aria-pressed", String(en3d)); suivreVideo(); reveiller(); });
+$("v-barre").addEventListener("input", () => { glisseVideo = true; $("v-temps").textContent = duree(($("v-barre").value / 1000) * (video.duration || 0)); reveiller(); });
+$("v-barre").addEventListener("change", () => { glisseVideo = false; if (video.duration) video.currentTime = ($("v-barre").value / 1000) * video.duration; });
+function fermerCine() {
+  if (!cine) return;
+  cine = false; objetCine = null; clearTimeout(minuteurRepos); video.pause();
+  if (video.currentTime > 3 && memeDuree()) { audio.currentTime = video.currentTime; noterPosition(); }
+  video.removeAttribute("src"); video.load(); liberer(urlsVideo); RA.cadrerVideo(null);
+  $("cine").hidden = $("r-ligne").hidden = $("r-3d").hidden = true; $("v-cache").classList.remove("visible"); $("zone3d").classList.remove("sur-video"); $("ra").classList.remove("cine", "repos", "avec-3d");
+  if (plein) { plein = false; try { screen.orientation?.unlock?.(); (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {}); } catch (e) { /* déjà sorti */ } }
+  iconeAffichee = null; majAudio();
+}
 
 const AUDIO_ACCEPTE = "audio/*,.mp3,.m4a,.wav,.ogg";
 /** Enregistre une histoire en gérant le manque de place. */
@@ -164,6 +229,7 @@ function passage(t = audio.currentTime) { let r = null; for (const m of courante
 let suivre = true, dernierPassage = null;
 /** Pendant l’écoute, l’objet change avec le récit. Un choix à la main suspend ce suivi ; une étiquette permet d’y revenir. */
 function suivreHistoire() {
+  if (cine) return;
   if ($("ra").hidden || !actif) return;
   const p = passage(), change = p !== dernierPassage; dernierPassage = p;
   if (p && change && suivre && !audio.paused && p.id !== actif) RA.afficher(p);
@@ -175,9 +241,9 @@ clic("r-suivi", () => { const p = passage(); suivre = true; $("r-suivi").hidden 
 let arPossible = null, enPlace = false, actif = null, astuceVue = false, minuteurAide = 0;
 function aide(texte, ms = 0) { clearTimeout(minuteurAide); $("r-aide").textContent = texte; if (ms) minuteurAide = setTimeout(() => { $("r-aide").textContent = ""; }, ms); }
 RA.preparer({ zone: $("zone3d"), gestes: $("gestes"), prevenir(m) {
-  if (m.type === "charge") { marquer(m.def.id); aide("Chargement…"); }
+  if (m.type === "charge") { marquer(m.def.id); if (!cine) aide("Chargement…"); }
   if (m.type === "erreur") { aide(m.texte, 6000); marquer(actif); }
-  if (m.type === "appui") ouvrirCarrousel(false);
+  if (m.type === "appui") { const ouvert = !$("r-carrousel").hidden; ouvrirCarrousel(false); if (cine && !ouvert && !$("ra").classList.contains("repos") && !video.paused) $("ra").classList.add("repos"); else if (cine) reveiller(); }
   if (m.type === "taille") aide(Math.abs(m.echelle - 1) < 0.02 ? "Taille réelle" : "Taille × " + m.echelle.toLocaleString("fr-FR", { maximumFractionDigits: 1 }), 1200);
   if (m.type === "cible") montrerCible(m);
   if (m.type === "fin") fermerVue();
@@ -193,10 +259,10 @@ function montrerCible(m) {
   c.style.transform = "translate(" + x + "px," + y + "px) translateX(-50%)";
 }
 function majRA(m) {
-  const vientDePoser = m.place && !enPlace; enPlace = m.place; actif = m.actif; if (m.place) precharger(); suivreHistoire(); marquer(actif);
+  const vientDePoser = m.place && !enPlace; enPlace = m.place; actif = m.actif; if (m.place) precharger(); suivreHistoire(); if (cine) { RA.montrer(actif === objetCine?.id); majCache(); } marquer(actif);
   $("ra").classList.toggle("sans-place", !m.place);
   if (m.place) { $("r-cible").hidden = true; aide(""); }
-  if (vientDePoser && !astuceVue) { astuceVue = true; aide("Un doigt : tourner\nTouche la main pour voir tous les gestes", 6000); }
+  if (vientDePoser && !astuceVue && !cine) { astuceVue = true; aide("Un doigt : tourner\nTouche la main pour voir tous les gestes", 6000); }
 }
 /** Télécharge à l’avance les deux modèles suivants, pour qu’ils s’affichent tout de suite sans vider le forfait. */
 const precharges = new Set();
@@ -249,12 +315,14 @@ function remplirFiche(boite, def, fermer, liens) {
 }
 /** Va au moment où l’histoire parle de cet objet, puis lance la lecture. */
 function ecouterPassage(def, fermer) {
+  if (cine) { video.currentTime = def.debut; fermer(); return; }
   const aller = () => { audio.currentTime = def.debut; majAudio(); };
   if (audio.duration) aller(); else audio.addEventListener("loadedmetadata", aller, { once: true });
   suivre = true; audio.play().catch(() => bulle("Ce fichier audio ne se lit pas sur cet appareil.")); fermer();
 }
-function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; }
-clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; });
+let reprendre = false;                      // la vidéo se met en pause pendant la lecture d’une fiche
+function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; if (cine && reprendre) video.play().catch(() => {}); reprendre = false; }
+clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; if (cine) { reprendre = !video.paused; video.pause(); } });
 function dessinerObjets() {
   $("h-objets").hidden = !courante.modeles.length;
   $("h-vignettes").replaceChildren(...courante.modeles.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
@@ -262,14 +330,14 @@ function dessinerObjets() {
 function montrerVue(ar) {
   suivre = true; dernierPassage = passage(); $("r-suivi").hidden = true;
   enPlace = false; actif = null; $("ra").hidden = false; $("zone3d").hidden = ar; $("ra").classList.add("sans-place"); fermerFiche(); $("r-cible").hidden = true;
-  $("r-carrousel").replaceChildren(...courante.modeles.map((d) => carte(d, () => { suivre = passage() === d; RA.afficher(d); suivreHistoire(); })));
+  $("r-carrousel").replaceChildren(...courante.modeles.filter((d) => !cine || d.debut !== undefined).map((d) => carte(d, () => { if (cine) { video.currentTime = d.debut; en3d = true; $("r-3d").setAttribute("aria-pressed", "true"); ouvrirCarrousel(false); reveiller(); return; } suivre = passage() === d; RA.afficher(d); suivreHistoire(); })));
   $("r-carrousel").hidden = false; ouvrirCarrousel(false); ouvrirTuto(false); $("r-choisir").style.visibility = courante.modeles.length > 1 ? "" : "hidden";
   $("r-lire").style.visibility = courante.audio ? "" : "hidden";
   history.pushState({ depuisAppli: true, vue: true }, "");                  // le bouton « retour » ferme la vue, pas l’histoire
 }
 function fermerVue() {
   if ($("ra").hidden) return;
-  $("ra").hidden = $("zone3d").hidden = true; aide("");
+  $("ra").hidden = $("zone3d").hidden = true; aide(""); fermerCine();
   if (history.state?.vue) { ignorerRetour = true; history.back(); }
 }
 let ignorerRetour = false;

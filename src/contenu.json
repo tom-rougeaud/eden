@@ -232,6 +232,7 @@
       "couverture": "histoires/armes-allemandes/couverture.jpg",
       "audio": "histoires/armes-allemandes/audio.mp3",
       "video": "histoires/armes-allemandes/video.mp4",
+      "remplaceImage": true,
       "choix": "Choisir une arme",
       "objet": "l’arme",
       "modeles": [

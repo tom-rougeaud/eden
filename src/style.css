@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.3.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -114,8 +114,22 @@ dialog ul { padding-left:20px; margin:0 0 12px; }
 .zoomer i:nth-of-type(1) { transform:translate(-40px,14px); } .zoomer i:nth-of-type(2) { transform:translate(40px,-14px); }
 .deplacer i:nth-of-type(1) { transform:translate(-13px,16px); } .deplacer i:nth-of-type(2) { transform:translate(13px,16px); }
 
-#d-video { width:min(960px,calc(100% - 24px)); }
-#v-lecteur { width:100%; max-height:calc(100dvh - 130px); border-radius:16px; background:#000; display:block; }
+/* ===== SECTION : Cinéma (vidéo en plein écran et modèle 3D par-dessus) ===== */
+#cine { position:fixed; inset:0; background:#000; }
+#v-lecteur { width:100%; height:100%; object-fit:contain; display:block; }
+/* Le cache masque l’image de l’arme, mais laisse voir son nom (en haut à gauche) et le logo de la vidéo (en bas à droite). */
+#v-cache { --l:100px; position:absolute; opacity:0; transition:opacity .35s; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 96.6% 93.6%,transparent calc(var(--l)*.03),#000 calc(var(--l)*.038)),linear-gradient(to bottom,transparent 8.5%,#000 10.5%),linear-gradient(to right,transparent 47%,#000 52%); -webkit-mask-composite:source-in,source-over;
+  mask-image:radial-gradient(circle at 96.6% 93.6%,transparent calc(var(--l)*.03),#000 calc(var(--l)*.038)),linear-gradient(to bottom,transparent 8.5%,#000 10.5%),linear-gradient(to right,transparent 47%,#000 52%); mask-composite:intersect,add; }
+#v-cache.visible { opacity:1; }
+.sur-video#zone3d { background:none; }
+#r-3d { position:absolute; top:calc(12px + var(--haut)); right:12px; min-width:60px; border-radius:999px; background:var(--verre); border-color:rgba(179,191,216,.35); font-weight:800; }
+#r-3d[aria-pressed=true] { background:var(--sable); color:var(--encre); }
+#r-ligne { width:min(520px,100%); justify-self:center; display:flex; align-items:center; gap:12px; background:var(--verre); border-radius:999px; padding:4px 18px; }
+#v-temps { font-variant-numeric:tabular-nums; font-size:.9rem; min-width:3em; text-align:right; }
+#ra.cine .pile { visibility:visible; } #ra.cine #r-main { display:none; } #ra.cine:not(.avec-3d) #r-info { visibility:hidden; }
+#ra.cine #r-bas, #ra.cine #r-quitter, #ra.cine #r-3d { transition:opacity .3s; }
+#ra.cine.repos #r-bas, #ra.cine.repos #r-quitter, #ra.cine.repos #r-3d { opacity:0; pointer-events:none; } #ra.cine.repos #r-bas > * { pointer-events:none; }
 
 /* ===== SECTION : Fiche d’un objet ===== */
 #r-fiche { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px,100%); max-height:78%; overflow-y:auto; overscroll-behavior:contain; background:var(--fond2); border-radius:26px 26px 0 0; padding:0 20px calc(24px + var(--bas)); }

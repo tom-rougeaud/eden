@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.3.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.4.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : afficher les modèles 3D, en réalité augmentée (WebXR) ou en simple aperçu, et les piloter au doigt.
@@ -18,6 +18,7 @@ const DUREE_ENTREE = 0.9;        // s : tour de présentation quand l’objet ap
 /* ===== SECTION : État ===== */
 let rendu = null, scene, camera, soleil, reticule, zone, gestes, prevenir = () => {};
 let active = null, enAR = false, session = null, sourceSol = null, demande = 0;
+let ecranVideo = null;          // rectangle de la vidéo { l, h } en mode cinéma, sinon null
 let orbite = 2.5, tAttente = 0, surface = null, socle = null, veutPoser = false, elan = 0, numero = 0, avant = 0;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
@@ -57,7 +58,7 @@ function dimensionner() {
   const l = zone.clientWidth, h = zone.clientHeight, couche = h <= 480 && l > h;
   camera.aspect = l / h;
   // Décale l’image pour que l’objet reste visible à côté (écran couché) ou au-dessus du panneau.
-  camera.setViewOffset(l, h, couche ? l * 0.25 : 0, couche ? 0 : h * 0.13, l, h);
+  if (ecranVideo) { camera.clearViewOffset(); camera.updateProjectionMatrix(); } else camera.setViewOffset(l, h, couche ? l * 0.25 : 0, couche ? 0 : h * 0.13, l, h);
 }
 
 /* ===== SECTION : Chargement d’un modèle ===== */
@@ -301,8 +302,10 @@ function boucle(temps, frame) {
     const t = active.max * active.echelle;
     if (!enAR) {
       // Aperçu : la caméra recule selon la taille et la forme de l’écran, pour que l’objet tienne toujours.
-      const recul = (t / Math.min(1, innerHeight <= 480 ? camera.aspect * 0.4 : camera.aspect)) * 0.55 * orbite; centre(active, v1);
-      camera.near = recul / 100; camera.far = recul * 10 + t * 4; camera.position.set(v1.x, v1.y + recul * 0.22, v1.z + recul); camera.lookAt(v1); camera.updateProjectionMatrix();
+      const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2, haut = zone.clientHeight, large = Math.max(active.dims.x, active.dims.z) * active.echelle;
+      // Cinéma : l’objet occupe les trois quarts de la vidéo, comme l’image qu’il remplace.
+      const recul = ecranVideo ? Math.max((large * haut) / (0.96 * ecranVideo.l * tan), (active.dims.y * active.echelle * haut) / (0.82 * ecranVideo.h * tan)) * (orbite / 2.5) + active.max / 2 : (t / Math.min(1, innerHeight <= 480 ? camera.aspect * 0.4 : camera.aspect)) * 0.55 * orbite; centre(active, v1);
+      camera.near = recul / 100; camera.far = recul * 10 + t * 4; camera.position.set(v1.x, v1.y + recul * (ecranVideo ? 0.06 : 0.22), v1.z + recul); camera.lookAt(v1); camera.updateProjectionMatrix();
     }
     const portee = Math.max(0.6, t * 1.2);
     soleil.target.position.copy(active.racine.position); soleil.position.copy(active.racine.position).add(v2.set(0.5, 2.4, 0.7).multiplyScalar(portee));
@@ -332,6 +335,10 @@ export async function ouvrirAR(racineInterface) {
   if (!s.domOverlayState) s.addEventListener("select", () => { if (active && !active.place) veutPoser = true; });
   rendu.setAnimationLoop(boucle);
 }
+/** Affiche ou cache l’objet en cours (cinéma : la vidéo parle d’autre chose). */
+export function montrer(oui) { if (active) active.racine.visible = active.ombre.visible = oui && active.place; }
+/** Indique la taille de la vidéo à l’écran, ou null hors du cinéma. */
+export function cadrerVideo(rect) { ecranVideo = rect; dimensionner(); }
 export function ouvrirApercu() {
   creerRendu(); numero++; enAR = false; avant = performance.now(); dimensionner(); rendu.setAnimationLoop(boucle);
 }

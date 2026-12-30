@@ -9,7 +9,7 @@ Eden est un lecteur d’histoires. Un tag NFC ouvre une histoire ; ses objets en
 - Carrousel de miniatures pour changer d’objet pendant l’écoute.
 - Fiche de chaque objet : photo, histoire et sources.
 - Les objets suivent le récit : l’arme affichée change avec l’histoire.
-- Vidéo facultative, reprise au même endroit que l’audio.
+- Vidéo facultative en plein écran : les modèles 3D s’affichent par-dessus, au bon moment, et se tournent au doigt.
 - Création d’histoires sur l’appareil (MP3, image, modèles `.glb`), écriture du tag NFC, export et import.
 - Aucun compte, aucun traceur : les fichiers ajoutés restent sur l’appareil.
 
