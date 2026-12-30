@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -45,7 +45,7 @@ addEventListener("error", () => bulle("Un problème est survenu. Recommence."));
 addEventListener("unhandledrejection", () => bulle("Un problème est survenu. Recommence."));
 
 /* ===== SECTION : Histoires (publiées + ajoutées sur l’appareil) ===== */
-const publiees = JSON.parse($("contenu").textContent).histoires;
+const contenu = JSON.parse($("contenu").textContent), publiees = contenu.histoires, arsenal = contenu.arsenal || [];      // arsenal : armes qui n’appartiennent qu’aux jeux
 let locales = [], courante = null;
 /** Une histoire modifiée sur l’appareil remplace celle du site qui porte le même identifiant. */
 function liste() { return [...locales, ...publiees.filter((p) => !locales.some((l) => l.id === p.id))]; }
@@ -96,14 +96,14 @@ function ouvrirHistoire(h) {
     }
   }
   $("h-titre").textContent = h.titre; $("h-resume").textContent = h.resume || ""; $("h-resume").hidden = !h.resume;
-  const jeu = h.type === "jeu"; $("b-jouer").hidden = !jeu || !arPossible; $("b-virtuel").hidden = $("h-regles").hidden = !jeu; $("b-virtuel").className = arPossible ? "" : "primaire";
+  const jeu = h.type === "jeu", chezMoi = jeu && h.lieu !== "terrain"; $("b-jouer").hidden = !chezMoi || !arPossible; $("b-virtuel").textContent = chezMoi ? "Jouer sans caméra" : "Jouer"; $("h-regles").textContent = h.regles || ""; $("b-virtuel").hidden = $("h-regles").hidden = !jeu; $("b-virtuel").className = arPossible && chezMoi ? "" : "primaire";
   for (const b of document.querySelectorAll("[data-option=modifier],[data-option=exporter]")) b.hidden = jeu;      // un jeu ne se modifie pas dans l’appli
   $("lecteur").hidden = !h.audio; $("sans-audio").hidden = !!h.audio || jeu;
   $("h-credits").textContent = h.modeles.filter((m) => m.credit).map((m) => "3D : " + m.credit).join("\n"); $("h-sources").hidden = !$("h-credits").textContent; dessinerObjets();
   $("b-ar").hidden = !(h.modeles.length && arPossible); $("b-3d").hidden = !h.modeles.length;
   $("b-video").hidden = !h.video;
   $("b-3d").className = arPossible ? "" : "primaire"; $("b-3d").textContent = arPossible ? "Voir en 3D, sans caméra" : "Voir en 3D";
-  $("h-note").hidden = !(h.modeles.length || jeu) || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
+  $("h-note").hidden = !(jeu ? chezMoi : h.modeles.length) || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
   $("o-supprimer").hidden = !locales.includes(h); document.title = h.titre + " — Le QG d’Eden";
   try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.titre, artist: "Le QG d’Eden", artwork: h.couverture ? [{ src: new URL($("h-image").src, location.href).href }] : [] }); } catch (e) { /* facultatif */ }
   majAudio();
@@ -301,17 +301,27 @@ clic("r-main", () => ouvrirTuto(true));
 
 /* ===== SECTION : Fiche d’un objet (photo, histoire, sources) ===== */
 const urlsFiche = [];
+/** Lit un texte avec la voix française de l’appareil. Un second appui arrête la lecture. */
+let voixEnCours = null;
+function taire() { voixEnCours = null; try { speechSynthesis.cancel(); } catch (e) { /* voix absente */ } document.querySelectorAll(".voix").forEach((b) => { b.lastChild.textContent = "Lire à voix haute"; }); }
+function lireTexte(b, texte) {
+  if (voixEnCours === b) { taire(); return; } taire(); voixEnCours = b; b.lastChild.textContent = "Arrêter la lecture"; audio.pause();
+  // Une phrase à la fois : certains téléphones coupent les longs textes.
+  const v = speechSynthesis.getVoices().filter((x) => /^fr/i.test(x.lang)), voix = v.find((x) => x.localService) || v[0], phrases = texte.match(/[^.!?]+[.!?]*/g) || [];
+  phrases.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "fr-FR"; if (voix) u.voice = voix; u.rate = 0.98; if (i === phrases.length - 1) u.onend = () => { if (voixEnCours === b) taire(); }; speechSynthesis.speak(u); });
+}
 /** Remplit la fiche. En RA, les sources sont en texte seul : ouvrir un lien couperait la caméra. */
 function remplirFiche(boite, def, fermer, liens) {
-  liberer(urlsFiche); const i = def.info || {}, photo = i.image || def.vignette;
+  taire(); liberer(urlsFiche); const i = def.info || {}, photo = i.image || def.vignette;
   const f = el("figure"); if (photo) f.append(el("img", { src: adresse(photo, urlsFiche), alt: def.nom, className: i.image ? "" : "rendu" }), el("figcaption", { textContent: i.image ? [i.legende, i.credit].filter(Boolean).join(". ") : "Image du modèle en 3D" }));
-  const croix = el("button", { className: "rond", onclick: fermer }, icone("M6 6l12 12M18 6L6 18")); croix.setAttribute("aria-label", "Fermer");
+  const croix = el("button", { className: "rond", onclick: () => { taire(); fermer(); } }, icone("M6 6l12 12M18 6L6 18")); croix.setAttribute("aria-label", "Fermer");
   const sources = el("p", { className: "sources" }, "Sources : ");
   (i.sources || []).forEach(([nom, url], n) => { if (n) sources.append(", "); sources.append(liens && /^https:/.test(url) ? el("a", { href: url, target: "_blank", rel: "noopener", textContent: nom }) : nom); });
   boite.replaceChildren(el("div", { className: "fiche-haut" }, el("h2", { textContent: def.nom }), croix), f,
     ...(i.sous ? [el("p", { className: "sous", textContent: i.sous })] : []),
     ...(i.faits?.length ? [el("ul", { className: "faits" }, ...i.faits.map((t) => el("li", { textContent: t })))] : []),
     ...(def.debut !== undefined && courante.audio ? [el("button", { className: "primaire passage", onclick: () => ecouterPassage(def, fermer) }, icone(LIRE), "Écouter ce passage (" + duree(def.debut) + ")")] : []),
+    ...(i.texte?.length && "speechSynthesis" in window ? [el("button", { className: "voix", onclick: (e) => lireTexte(e.currentTarget, def.nom + ". " + i.texte.join(" ")) }, icone("M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"), "Lire à voix haute")] : []),
     ...(i.texte?.length ? i.texte : ["Pas encore d’histoire pour cet objet. Ajoute-la avec « Modifier l’histoire »."]).map((t) => el("p", { textContent: t })),
     ...(i.sources?.length ? [sources] : []), ...(def.credit ? [el("p", { className: "sources", textContent: "Modèle 3D : " + def.credit })] : []));
   boite.scrollTop = 0;
@@ -327,8 +337,8 @@ let reprendre = false;                      // la vidéo se met en pause pendant
 function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; if (cine && reprendre) video.play().catch(() => {}); reprendre = false; }
 clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; if (cine) { reprendre = !video.paused; video.pause(); } });
 function dessinerObjets() {
-  $("h-objets").hidden = !courante.modeles.length;
-  $("h-vignettes").replaceChildren(...courante.modeles.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
+  const objets = courante.type === "jeu" ? armesDe(courante).map((a) => a.modele) : courante.modeles; $("h-objets").hidden = !objets.length; $("h-objets").querySelector("h3").textContent = courante.type === "jeu" ? "Les armes du jeu" : "À découvrir";
+  $("h-vignettes").replaceChildren(...objets.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
 }
 function montrerVue(ar) {
   suivre = true; dernierPassage = passage(); $("r-suivi").hidden = true;
@@ -369,12 +379,13 @@ clic("r-quitter", quitterVue);
 $("ra").addEventListener("beforexrselect", (e) => e.preventDefault());
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ra").hidden) { if ($("r-fiche").hidden) $("r-quitter").click(); else fermerFiche(); } });
 
-/* ===== SECTION : Jeu « Eden’s War » ===== */
+$("d-fiche").addEventListener("close", taire);
+/* ===== SECTION : Jeux « Eden’s War » et « Taupe Gun » ===== */
 JEU.brancherJeu();
 /** Réunit les réglages du jeu et les modèles déjà présents dans les histoires. */
+const armesDe = (h) => { const modeles = [...arsenal, ...publiees.flatMap((x) => x.modeles)]; return h.armes.map((a) => ({ ...a, modele: modeles.find((m) => m.id === a.id) })).filter((a) => a.modele); };
 function optionsJeu() {
-  const modeles = publiees.flatMap((h) => h.modeles);
-  return { armes: courante.armes.map((a) => ({ ...a, modele: modeles.find((m) => m.id === a.id) })).filter((a) => a.modele), carte, lire: D.lire, ecrire: D.ecrire, surFin() { if (history.state?.vue) { ignorerRetour = true; history.back(); } } };
+  return { armes: armesDe(courante), titre: courante.titre, logo: courante.logo, carte, lire: D.lire, ecrire: D.ecrire, taire, fiche: (boite, def, fermer) => remplirFiche(boite, def, fermer, false), surFin() { taire(); if (history.state?.vue) { ignorerRetour = true; history.back(); } } };
 }
 clic("b-jouer", async () => {
   $("b-jouer").disabled = true;
@@ -383,7 +394,7 @@ clic("b-jouer", async () => {
     await demander("Le jeu ne s’est pas lancé", refus ? "Autorise la caméra pour ce site, puis recommence." : "Vérifie que « Services Google Play pour la RA » est installé et à jour, puis recommence.\nDétail : " + (e?.message || e), "J’ai compris", "");
   } finally { $("b-jouer").disabled = false; }
 });
-clic("b-virtuel", () => { JEU.jouerVirtuel(optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); });
+clic("b-virtuel", () => { JEU[courante.lieu === "terrain" ? "jouerTaupe" : "jouerVirtuel"](optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); });
 
 /* ===== SECTION : Tags NFC ===== */
 const nfcPossible = "NDEFReader" in window; let ecoute = false, ecritEnCours = false;

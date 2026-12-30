@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : dessiner la mire de chaque arme. Le point visé est toujours le centre (0,0) du dessin.
@@ -29,6 +29,12 @@ const DESSINS = {
   croix: [...cercle(97, 5), ...double("M-96 0H-5M5 0H96M0 -96V-5M0 5V96", 1.2), point(1.6)],
   // Lunette moderne à repères réguliers, qui aident à estimer la distance.
   reperes: [...cercle(97, 4), ...double("M-96 0H-58M58 0H96M0 96V58M0 -96V-58", 5), ...double("M-58 0H58M0 -58V58", 1), ...[-48, -36, -24, -12, 12, 24, 36, 48].flatMap((x) => [["circle", { cx: x, r: 2.3, fill: S, stroke: C, "stroke-width": 0.7 }], ["circle", { cy: x, r: 2.3, fill: S, stroke: C, "stroke-width": 0.7 }]]), point(1.5)],
+  // Point rouge dans un cercle : viseurs électroniques modernes.
+  rouge: [...double("M-62 -50H62V44H-62z", 5), ["circle", { r: 26, fill: "none", stroke: R, "stroke-width": 2.4 }], ...[0, 90, 180, 270].map((a) => ["path", { d: "M0 -26V-33", stroke: R, "stroke-width": 3, transform: "rotate(" + a + ")" }]), point(2.8)],
+  // Trois points blancs : pistolets modernes.
+  points: [plein("M-7 0H7V60H-7z"), plein("M-66 78V20H-17V62H17V20H66V78z"), ["circle", { cy: 9, r: 4.2, fill: C }], ["circle", { cx: -34, cy: 34, r: 5, fill: C }], ["circle", { cx: 34, cy: 34, r: 5, fill: C }]],
+  // Œilleton rond et guidon protégé : Garand, FAMAS.
+  oeilleton: [...cercle(50, 9), ...double("M-27 -8C-24 8 -24 22 -25 43M27 -8C24 8 24 22 25 43", 4), plein("M-4 0H4V44H-4z")],
   // Viseur de science-fiction.
   futur: [...double("M-52 -30A60 60 0 0 1 -30 -52M30 -52A60 60 0 0 1 52 -30M52 30A60 60 0 0 1 30 52M-30 52A60 60 0 0 1 -52 30", 4), ...double("M-86 0H-66M66 0H86M0 66V86", 3), ...double("M-9 14L0 4L9 14", 2), point(2.6)],
   // Repérage des murs.

@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : jouer les sons du jeu et la musique, et les placer dans l’espace. Les tirs, le bois et la musique sont de vrais
@@ -94,12 +94,14 @@ function note(vers, { freq, fin = freq, duree, vol, onde = "sine", retard = 0, r
 const TIRS = { pistolet: [0.17, 5200, 0.62, 170], fusil: [0.34, 4200, 0.95, 120], semi: [0.26, 4600, 0.8, 135], auto: [0.12, 4800, 0.5, 160], mitrailleuse: [0.1, 3900, 0.52, 125], lunette: [0.42, 3600, 1, 105] };
 /* Enregistrement de chaque arme, choisi pour son calibre, puis vitesse (plus lent = plus grave) et durée gardée en rafale. */
 const VOIX = {
+  "glock-mains": ["9mm", 1], g17: ["9mm", 1.03], fiveseven: ["petit", 1.12], silencieux: ["petit", 0.8, 0, 750], kriss: ["pm", 0.92, 0.18], bizon: ["pm", 1.1, 0.22], m4a4: ["ak", 1.12, 0.3], ak47: ["ak", 0.97, 0.42], famas: ["ak", 1.17, 0.24], garand: ["sks", 0.88],
   p08: ["9mm", 1.04], p38: ["9mm", 0.97], ppk: ["petit", 1.06], c96: ["9mm", 1.12], mp40: ["pm", 0.97, 0.3], mp18: ["pm", 0.9, 0.32], mp28: ["pm", 0.94, 0.3], mp3008: ["pm", 1.05, 0.28], "mp3008-bois": ["pm", 1.02, 0.28],
   stg44: ["ak", 0.96, 0.35], kar98k: ["mosin", 1], "lee-enfield": ["arisaka", 1], g43: ["sks", 0.93], mg34: ["mg", 1, 0.16], mg42: ["mg", 1.1, 0.13], mg81: ["mg", 1.2, 0.11], "fusil-lunette": ["arisaka", 1.08], "hk-g28": ["tikka", 1.06], "ksr-29": ["tikka", 0.84],
 };
 export function tir(arme) {
   if (!ctx) return; const genre = arme.genre, v = VOIX[arme.id], hasard = 0.97 + Math.random() * 0.06;
   // Un coup grave est ajouté sous l’enregistrement : il donne la sensation de puissance.
+  if (v?.[3]) { const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = v[3]; f.connect(sortie); if (jouer(v[0], { vol: 1.1, vitesse: v[1] * hasard, vers: f })) { jouer("clic", { vol: 0.4, retard: 0.03 }); return; } }      // silencieux : les aigus sont étouffés
   if (v && jouer(v[0], { vol: genre === "mitrailleuse" ? 0.62 : genre === "auto" ? 0.75 : 0.95, vitesse: v[1] * hasard, duree: v[2] || 0, reverb: v[2] ? 0.35 : 0.8 })) { note(sortie, { freq: 130 * hasard, fin: 36, duree: v[2] ? 0.09 : 0.2, vol: v[2] ? 0.35 : 0.6 }); return; }
   if (genre === "roquette") { souffle(sortie, { duree: 0.5, freq: 900, fin: 3800, vol: 0.8, type: "bandpass", reverb: true }); note(sortie, { freq: 140, fin: 40, duree: 0.3, vol: 0.7 }); return; }
   if (genre === "futur") { note(sortie, { freq: 1300, fin: 90, duree: 0.3, vol: 0.34, onde: "sawtooth", reverb: true }); souffle(sortie, { duree: 0.2, freq: 7000, fin: 500, vol: 0.3, reverb: true }); return; }
@@ -141,3 +143,11 @@ export function centre() { if (ctx) { note(sortie, { freq: 1568, duree: 0.35, vo
 /** Cuivres synthétiques : l’accord monte à chaque palier. */
 export function combo(n) { if (!ctx) return; const base = 196 * Math.pow(2, (n - 2) / 6); [1, 1.25, 1.5, 2].forEach((k, i) => { note(sortie, { freq: base * k, duree: 0.5, vol: 0.11, onde: "sawtooth", retard: i * 0.05, reverb: true }); }); souffle(sortie, { duree: 0.5, freq: 400, fin: 6000, vol: 0.18, type: "bandpass" }); }
 export function comboPerdu() { if (ctx) note(sortie, { freq: 220, fin: 98, duree: 0.35, vol: 0.2, onde: "sawtooth" }); }
+/* ----- Taupe Gun ----- */
+export function boum(p, k = 1) { if (!ctx) return; const l = lieu(p); jouer("mosin", { vitesse: 0.5 / Math.sqrt(k), vol: 1.1 * k, vers: l, reverb: 0.7 }); souffle(l, { duree: 0.5 * k, freq: 2400, fin: 70, vol: 1.7, reverb: true }); note(l, { freq: 110, fin: 28, duree: 0.45 * k, vol: 1.5 }); }
+export function surgit(p) { if (!ctx) return; const l = lieu(p); souffle(l, { duree: 0.16, freq: 500, fin: 1500, vol: 0.9 }); note(l, { freq: 170, fin: 520, duree: 0.13, vol: 0.4, onde: "triangle" }); }
+export function perdu() { if (ctx) { note(sortie, { freq: 196, fin: 130, duree: 0.2, vol: 0.22, onde: "square" }); note(sortie, { freq: 139, fin: 92, duree: 0.26, vol: 0.2, onde: "square", retard: 0.1 }); } }
+export function grogne() { if (!ctx) return; const k = 0.8 + Math.random() * 0.5; note(sortie, { freq: 150 * k, fin: 62, duree: 0.28, vol: 0.4, onde: "sawtooth" }); souffle(sortie, { duree: 0.25, freq: 700 * k, fin: 220, vol: 0.5, type: "bandpass", q: 3 }); }
+/** Arrivée du boss : la terre gronde, puis il rugit. */
+export function boss() { if (!ctx) return; note(sortie, { freq: 44, fin: 60, duree: 1.3, vol: 0.9 }); souffle(sortie, { duree: 1.3, freq: 160, fin: 420, vol: 1 }); for (const [r, f] of [[1.15, 98], [1.17, 104], [1.2, 146]]) note(sortie, { freq: f * 1.6, fin: f * 0.6, duree: 1, vol: 0.4, onde: "sawtooth", retard: r, reverb: true }); }
+export function ping() { if (ctx) for (const f of [2637, 3951, 5274]) note(sortie, { freq: f, duree: 0.5, vol: 0.1, retard: 0.12, reverb: true }); }

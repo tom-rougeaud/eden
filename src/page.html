@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
+  Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -64,7 +64,7 @@
     </div>
     <button class="primaire" id="b-jouer" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg><span>Jouer chez moi</span></button>
     <button id="b-virtuel" hidden>Jouer sans caméra</button>
-    <p class="doux" id="h-regles" hidden>Vise avec ton téléphone, touche pour tirer. Plus la cible est petite et loin, plus elle rapporte. Enchaîne sans rater : la jauge de combo multiplie tes points jusqu’à 5.<br>Regarde où tu marches. Dehors, joue loin de la route.</p>
+    <p class="doux" id="h-regles" hidden></p>
     <button class="primaire" id="b-ar" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Lancer la réalité augmentée</span></button>
     <button id="b-video" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Voir la vidéo</span></button>
     <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
@@ -113,10 +113,12 @@
   <button class="rond" id="j-musique" aria-label="Couper la musique" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="barre" d="M4 4l16 17"/></svg></button>
   <svg id="j-touche" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-14 -14L-6 -6M14 -14L6 -6M-14 14L-6 6M14 14L6 6"/></svg>
   <header id="j-tete" hidden><img src="images/edens-war.svg" alt="Eden’s War"><div class="j-compte"><b id="j-score">0</b><small>points</small></div><div class="j-compte"><b id="j-chrono">30</b><small>secondes</small></div><div id="j-combo" data-n="1"><span><i id="j-jauge"></i></span><b id="j-multi">×1</b></div></header>
+  <div id="j-boss" hidden><b>Général Taupe</b><span><i id="j-pv"></i></span></div>
   <p id="j-message" role="status" aria-live="assertive"></p>
   <section id="j-repere" class="j-panneau" aria-label="Repérage des murs"><p class="j-chiffre"><b id="j-distance">– m</b><span id="j-murs"></span></p><p id="j-consigne" role="status" aria-live="polite"></p><details><summary>Comment ça marche ?</summary><ol><li>Fais un pas de côté : le téléphone compare les images et calcule la distance.</li><li>Vise un mur, à hauteur des yeux. Le cercle se remplit.</li><li>Le mur se couvre d’un quadrillage doré : il est reconnu.</li><li>Tourne-toi vers le mur suivant.</li></ol></details><button class="primaire" id="j-suite" hidden>Choisir une arme</button><button id="j-dehors">Jouer sans mur, ou dehors</button></section>
-  <section id="j-choix" class="j-panneau" aria-label="Choix de l’arme" hidden><h2 id="j-nom"></h2><div id="j-armes"></div><div id="j-durees" role="group" aria-label="Durée"><button data-s="30">30 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button></div><button class="primaire" id="j-go">Commencer</button></section>
+  <section id="j-choix" class="j-panneau" aria-label="Choix de l’arme" hidden><div class="j-titre"><h2 id="j-nom"></h2><button class="rond" id="j-info" aria-label="Découvrir cette arme"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div><div id="j-armes"></div><div id="j-durees" role="group" aria-label="Durée"><button data-s="30">30 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button></div><button class="primaire" id="j-go">Commencer</button></section>
   <div id="j-bas" hidden><button id="j-recharger" aria-label="Recharger"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10a8 8 0 1 0 .6 4"/></svg><span id="j-balles"></span></button><button class="primaire" id="j-feu">Tirer</button></div>
+  <section id="j-fiche" class="fiche-jeu" aria-label="Histoire de l’arme" hidden></section>
   <section id="j-fin" aria-label="Résultat" hidden><img src="images/edens-war.svg" alt="Eden’s War"><h2 id="f-titre"></h2><p id="f-score"></p><dl><div><dt>Cibles</dt><dd id="f-touches"></dd></div><div><dt>Précision</dt><dd id="f-precision"></dd></div><div><dt>Tir le plus loin</dt><dd id="f-loin"></dd></div><div><dt>Meilleur combo</dt><dd id="f-combo"></dd></div><div><dt>Record</dt><dd id="f-record"></dd></div></dl><button class="primaire" id="f-rejouer">Rejouer</button><button id="f-arme">Changer d’arme</button><button class="discret" id="f-quitter">Quitter</button></section>
 </div>
 
@@ -170,8 +172,9 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Le QG d’Eden réunit des histoires audio et des jeux. Les objets apparaissent en 3D chez toi.</p>
+  <p><b>Taupe Gun :</b> le général Taupe et le champ de bataille ont été dessinés pour l’appli.</p>
   <p><b>Eden’s War :</b> les cibles sont en bois. Les distances sont mesurées par le téléphone, à quelques centimètres près sur un bon mur. Les mires sont inspirées des vraies.</p>
-  <p>Version 2.6.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Version 2.7.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
@@ -199,6 +202,25 @@
     <li><a href="https://sketchfab.com/3d-models/stielhandgranate-ww2-german-grenade-2408cf6f9ce7495e9ec7aea83774e8c2" target="_blank" rel="noopener">Stielhandgranate WW2 german grenade</a> par den4ik4irik, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
     <li><a href="https://sketchfab.com/3d-models/escape-germany-eihandgranate-083a9bbbb6af4e8d84de4c93ed521156" target="_blank" rel="noopener">Escape Germany - Eihandgranate</a> par GRIP420, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
   </ul>
+  <p><b>Armes et soldats des jeux (Sketchfab) :</b> modèles allégés. Les insignes de deux uniformes ont été effacés, et les bras de quatre soldats ont été repliés.</p>
+  <ul>
+    <li><a href="https://sketchfab.com/3d-models/glock-scp-containment-breach-2-6517073cacc6457f9e2353974a51164d" target="_blank" rel="noopener">Glock из SCP: Containment Breach 2</a> par mmr1mosvarka, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/fiveseven-from-scp-containment-breach-2-d2013afc9dd445e7b4894abf60c330d7" target="_blank" rel="noopener">FiveSeven From SCP: Containment Breach 2</a> par mmr1mosvarka, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/kriss-vector-from-scp-containment-breach-2-70db35ee773c4720a6ebf45b548f2028" target="_blank" rel="noopener">KRISS Vector From SCP: Containment Breach 2</a> par mmr1mosvarka, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/m4a4-from-scp-containment-breach-2-d62082f1440a4138b8775130230d139c" target="_blank" rel="noopener">M4A4 From SCP: Containment Breach 2</a> par mmr1mosvarka, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/ak-47-06262bdca3b44bd8b432ee4c69317f8c" target="_blank" rel="noopener">AK 47</a> par Aleksei Vlasov, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/realistic-m1-garand-8d639aed01a94c8bb6e8cb58070a71f3" target="_blank" rel="noopener">Realistic M1 Garand</a> par Raymond, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/famas-7d35e14ad8874d148ce9cc46e5765a6b" target="_blank" rel="noopener">FAMAS</a> par Frostoise, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/pp-19-bizon-3bf7d112c26a4f56880df4017e714c84" target="_blank" rel="noopener">PP-19 Bizon</a> par leoxx300, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/g17-gen-5-handgun-olight-nsw-police-force-0200c248eba14385ad2bee8d4dc4e586" target="_blank" rel="noopener">G17 Gen 5 Handgun + Olight - NSW Police Force</a> par 8sianDude, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/realistic-4k-pistol-weapon-with-attachments-3ff7ed4582d741798628e5c530f7f9bd" target="_blank" rel="noopener">Realistic 4K Pistol | Weapon with attachments</a> par GAMICO, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/abc-soldier-low-poly-813f1b7ea16b41b79c8b9378516e5dc6" target="_blank" rel="noopener">A.B.C. Soldier (low poly)</a> par Götz von Berlichingen, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff" target="_blank" rel="noopener">WW2 German Wehrmacht Soldier</a> par Tactical_Gamer, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/ww2-soldier-cfaa6e4bae134662988ac7190b8b3e5d" target="_blank" rel="noopener">WW2 -Soldier</a> par Pixel, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/soldier-full-tactical-gear-850593a8c7114c188395ba1849a66eb9" target="_blank" rel="noopener">Soldier Full Tactical Gear</a> par DanlyVostok, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665" target="_blank" rel="noopener">SWAT with M4</a> par Jiaxing, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/realistic-swat-police-officer-3d-model-1d942be40a0d431789387524e8d62272" target="_blank" rel="noopener">Realistic Swat police officer 3d model</a> par BlenderMaster, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+  </ul>
   <p><b>Photos :</b> le crédit et la licence de chaque photo sont écrits dans sa fiche.</p>
   <p>Sauf Nemesis, les modèles ont été allégés pour le téléphone. Les modèles MG 08 et MG 81 ont été dessinés pour l’appli.</p>
   <p><b>Sons et musique d’Eden’s War (OpenGameArt, licence <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) :</b></p>
@@ -215,6 +237,7 @@
   <div class="tete-fenetre"><h2 id="c-titre">Confidentialité</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p><b>Tes histoires restent sur ton appareil.</b> Les audios, images et modèles que tu ajoutes ne sont envoyés nulle part.</p>
   <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée et le jeu. Aucune image n’est enregistrée ni transmise. Dans le jeu, le téléphone mesure aussi la distance des murs : ces mesures disparaissent à la fin de la partie. Seul ton record reste sur l’appareil.</p>
+  <p><b>Voix :</b> « Lire à voix haute » utilise la voix de ton appareil. Certains navigateurs font préparer cette voix par leur fabricant : seul le texte de la fiche est alors transmis.</p>
   <p><b>NFC :</b> le tag contient seulement l’adresse de l’histoire.</p>
   <p><b>Pas de compte, pas de publicité, pas de traceur.</b> Le site est hébergé par GitHub Pages, qui peut noter l’adresse IP des visites pour sa sécurité.</p>
   <p><b>Sauvegarde :</b> le fichier exporté contient tes histoires. Tu le gardes toi-même. « Effacer mes données » supprime tout de cet appareil.</p>

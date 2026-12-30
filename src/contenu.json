@@ -948,6 +948,77 @@
    "modeles": [],
    "armes": [
     {
+     "id": "glock-mains",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 17
+    },
+    {
+     "id": "m4a4",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 30,
+     "cadence": 0.08
+    },
+    {
+     "id": "kriss",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 25,
+     "cadence": 0.055
+    },
+    {
+     "id": "fiveseven",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 20
+    },
+    {
+     "id": "ak47",
+     "genre": "auto",
+     "mire": "capuchon",
+     "chargeur": 30,
+     "cadence": 0.1,
+     "sens": -1
+    },
+    {
+     "id": "famas",
+     "genre": "auto",
+     "mire": "oeilleton",
+     "chargeur": 25,
+     "cadence": 0.06,
+     "sens": 1
+    },
+    {
+     "id": "garand",
+     "genre": "semi",
+     "mire": "oeilleton",
+     "chargeur": 8,
+     "sens": -1
+    },
+    {
+     "id": "bizon",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 64,
+     "cadence": 0.088,
+     "sens": 1
+    },
+    {
+     "id": "g17",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 17,
+     "sens": 1
+    },
+    {
+     "id": "silencieux",
+     "genre": "pistolet",
+     "mire": "rouge",
+     "chargeur": 15,
+     "sens": 1
+    },
+    {
      "id": "p08",
      "genre": "pistolet",
      "mire": "triangle",
@@ -1118,7 +1189,426 @@
      "chargeur": 1,
      "sens": 1
     }
+   ],
+   "logo": "images/edens-war.svg",
+   "regles": "Vise avec ton téléphone, touche pour tirer. Plus la cible est petite et loin, plus elle rapporte. Enchaîne sans rater : la jauge de combo multiplie tes points jusqu’à 5.\nRegarde où tu marches. Dehors, joue loin de la route."
+  },
+  {
+   "id": "taupe-gun",
+   "type": "jeu",
+   "lieu": "terrain",
+   "titre": "Taupe Gun",
+   "resume": "Des soldats jaillissent des trous d’obus. Tire avant qu’ils ne replongent, et prépare-toi : le général Taupe arrive.",
+   "couverture": "histoires/taupe-gun/couverture.jpg",
+   "logo": "images/taupe-gun.svg",
+   "regles": "Touche un soldat dès que son buste sort du trou. La tête rapporte le double.\nSi tu tires dans le vide, tu perds des points et ta jauge de combo baisse.\nPour le général Taupe, tire encore et encore : il a une barre de vie.",
+   "modeles": [],
+   "armes": [
+    {
+     "id": "glock-mains",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 17
+    },
+    {
+     "id": "m4a4",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 30,
+     "cadence": 0.08
+    },
+    {
+     "id": "kriss",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 25,
+     "cadence": 0.055
+    },
+    {
+     "id": "fiveseven",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 20
+    },
+    {
+     "id": "ak47",
+     "genre": "auto",
+     "mire": "capuchon",
+     "chargeur": 30,
+     "cadence": 0.1,
+     "sens": -1
+    },
+    {
+     "id": "famas",
+     "genre": "auto",
+     "mire": "oeilleton",
+     "chargeur": 25,
+     "cadence": 0.06,
+     "sens": 1
+    },
+    {
+     "id": "garand",
+     "genre": "semi",
+     "mire": "oeilleton",
+     "chargeur": 8,
+     "sens": -1
+    },
+    {
+     "id": "bizon",
+     "genre": "auto",
+     "mire": "rouge",
+     "chargeur": 64,
+     "cadence": 0.088,
+     "sens": 1
+    },
+    {
+     "id": "g17",
+     "genre": "pistolet",
+     "mire": "points",
+     "chargeur": 17,
+     "sens": 1
+    },
+    {
+     "id": "silencieux",
+     "genre": "pistolet",
+     "mire": "rouge",
+     "chargeur": 15,
+     "sens": 1
+    }
    ]
+  }
+ ],
+ "arsenal": [
+  {
+   "id": "glock-mains",
+   "nom": "Glock 17",
+   "fichier": "modeles/glock-mains.glb",
+   "vignette": "modeles/vignettes/glock-mains.webp",
+   "taille": 0.2,
+   "credit": "Glock из SCP: Containment Breach 2 par mmr1mosvarka (Sketchfab), CC BY 4.0",
+   "mains": {
+    "tir": "Shoot",
+    "recharge": "Reload",
+    "sortie": "Draw",
+    "repos": "Idle"
+   },
+   "info": {
+    "sous": "Pistolet autrichien, 1982",
+    "faits": [
+     "Calibre : 9 × 19 mm",
+     "Chargeur : 17 cartouches",
+     "Masse à vide : 625 g",
+     "Longueur : 20 cm"
+    ],
+    "texte": [
+     "Quand l’armée autrichienne cherche à remplacer ses vieux Walther P38, l’ingénieur Gaston Glock n’a encore jamais fabriqué d’arme à feu. Il propose pourtant son pistolet, et il gagne les essais en 1982.",
+     "Son idée surprend : la carcasse est en plastique très résistant. L’arme devient plus légère. Une rumeur affirme alors qu’elle échappe aux détecteurs de métaux. C’est faux : le canon et la culasse sont en acier.",
+     "En 2020, l’armée française choisit à son tour le Glock 17 pour remplacer ses anciens pistolets."
+    ],
+    "sources": [
+     [
+      "Glock (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/Glock"
+     ],
+     [
+      "Histoire du P80 (Glock)",
+      "https://eu.glock.com/en/GLOCK-P80-History"
+     ],
+     [
+      "Glock 17 FR (Theatrum Belli)",
+      "https://theatrum-belli.com/glock-17-fr-le-nouveau-pistolet-semi-automatique-de-larmee-psa/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fiveseven",
+   "nom": "FN Five-seveN",
+   "fichier": "modeles/fiveseven.glb",
+   "vignette": "modeles/vignettes/fiveseven.webp",
+   "taille": 0.208,
+   "credit": "FiveSeven From SCP: Containment Breach 2 par mmr1mosvarka (Sketchfab), CC BY 4.0",
+   "mains": {
+    "tir": "Shoot1",
+    "recharge": "Reload",
+    "sortie": "Draw",
+    "repos": "Idle"
+   },
+   "info": {
+    "sous": "Pistolet belge, 1998",
+    "faits": [
+     "Calibre : 5,7 × 28 mm",
+     "Chargeur : 20 cartouches",
+     "Masse chargé : 744 g",
+     "Longueur : 20,8 cm"
+    ],
+    "texte": [
+     "À la fin des années 1980, l’OTAN cherche une munition plus efficace que le 9 mm contre les gilets pare-balles. L’entreprise belge FN Herstal répond avec une petite cartouche rapide, le pistolet-mitrailleur P90, puis ce pistolet.",
+     "Son nom est un jeu d’écriture. « Five-seven » veut dire « cinq-sept », comme le calibre 5,7. Les deux majuscules, au début et à la fin, forment « FN ».",
+     "L’OTAN n’adopte officiellement cette cartouche comme norme qu’en 2021."
+    ],
+    "sources": [
+     [
+      "FN Five-seven (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/FN_Five-seven"
+     ],
+     [
+      "Guns.com",
+      "https://www.guns.com/news/reviews/fn-five-seven-57-pistol-review"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kriss",
+   "nom": "KRISS Vector",
+   "fichier": "modeles/kriss.glb",
+   "vignette": "modeles/vignettes/kriss.webp",
+   "taille": 0.617,
+   "credit": "KRISS Vector From SCP: Containment Breach 2 par mmr1mosvarka (Sketchfab), CC BY 4.0",
+   "mains": {
+    "tir": "Shoot",
+    "recharge": "Reload",
+    "sortie": "Draw",
+    "repos": "Idle"
+   },
+   "info": {
+    "sous": "Pistolet-mitrailleur américain, fin des années 2000",
+    "faits": [
+     "Calibre : .45 ACP",
+     "Cadence : 1 200 coups par minute",
+     "Masse à vide : 2,7 kg",
+     "Longueur : 62 cm, crosse ouverte"
+    ],
+    "texte": [
+     "Sa forme étrange cache une invention du Français Renaud Kerbrat. Au moment du tir, une pièce du mécanisme part vers le bas au lieu de partir vers l’arrière.",
+     "Le canon se relève donc moins, et l’arme reste plus facile à tenir, malgré une grosse cartouche et une cadence très élevée. Le premier prototype montait à 1 500 coups par minute.",
+     "Son nom vient du kriss, un poignard d’Asie du Sud-Est à la lame ondulée."
+    ],
+    "sources": [
+     [
+      "KRISS Vector (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/KRISS_Vector"
+     ],
+     [
+      "Police Magazine",
+      "https://www.policemag.com/articles/kriss-tdi-super-v-vector"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m4a4",
+   "nom": "Carabine M4",
+   "fichier": "modeles/m4a4.glb",
+   "vignette": "modeles/vignettes/m4a4.webp",
+   "taille": 0.84,
+   "credit": "M4A4 From SCP: Containment Breach 2 par mmr1mosvarka (Sketchfab), CC BY 4.0",
+   "mains": {
+    "tir": "Shoot",
+    "recharge": "Reload",
+    "sortie": "Draw",
+    "repos": "Idle"
+   },
+   "info": {
+    "sous": "Carabine américaine, 1994",
+    "faits": [
+     "Calibre : 5,56 × 45 mm",
+     "Cadence : 700 à 950 coups par minute",
+     "Chargeur : 30 cartouches",
+     "Masse à vide : 2,9 kg environ"
+    ],
+    "texte": [
+     "La M4 est une version courte du fusil M16. Son canon mesure 37 cm et sa crosse se règle. Elle est donc plus pratique dans un véhicule ou un bâtiment.",
+     "L’armée américaine l’adopte en 1994. Elle finit par remplacer le M16 dans la plupart des unités. La M4 tire par rafales de trois coups ; la M4A1 tire en continu.",
+     "L’auteur du modèle 3D l’appelle « M4A4 ». L’armée américaine, elle, parle surtout de M4 et de M4A1."
+    ],
+    "sources": [
+     [
+      "M4 carbine (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/M4_carbine"
+     ],
+     [
+      "FN America",
+      "https://fnamerica.com/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ak47",
+   "nom": "AK-47",
+   "fichier": "modeles/ak47.glb",
+   "vignette": "modeles/vignettes/ak47.webp",
+   "taille": 0.87,
+   "credit": "AK 47 par Aleksei Vlasov (Sketchfab), CC BY 4.0",
+   "animation": "ak47|shooting",
+   "info": {
+    "sous": "Fusil d’assaut soviétique, 1949",
+    "faits": [
+     "Calibre : 7,62 × 39 mm",
+     "Cadence : 600 coups par minute environ",
+     "Chargeur : 30 cartouches",
+     "Masse : 4,3 kg pour les premiers modèles"
+    ],
+    "texte": [
+     "Mikhaïl Kalachnikov est sergent dans les chars quand il est blessé pendant la guerre. À l’hôpital, il commence à dessiner des armes. Son fusil est adopté par l’armée soviétique en 1949.",
+     "Simple et solide, il se répand dans le monde entier. On estime la production de toute la famille entre 70 et 110 millions d’exemplaires.",
+     "L’arme apparaît même sur le drapeau du Mozambique, depuis 1983."
+    ],
+    "sources": [
+     [
+      "AK-47 (Wikipédia)",
+      "https://fr.wikipedia.org/wiki/AK-47"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "garand",
+   "nom": "M1 Garand",
+   "fichier": "modeles/garand.glb",
+   "vignette": "modeles/vignettes/garand.webp",
+   "taille": 1.103,
+   "credit": "Realistic M1 Garand par Raymond (Sketchfab), CC BY 4.0",
+   "info": {
+    "sous": "Fusil semi-automatique américain, 1936",
+    "faits": [
+     "Calibre : 7,62 mm (.30-06)",
+     "Clip : 8 cartouches",
+     "Masse à vide : 4,4 kg",
+     "Fabriqués : plus de 5 millions"
+    ],
+    "texte": [
+     "Pendant la Seconde Guerre mondiale, beaucoup de soldats manœuvrent encore leur culasse à la main après chaque tir. L’Américain, lui, appuie simplement à nouveau : son Garand recharge tout seul.",
+     "Après la huitième balle, le clip vide saute avec un « ping » célèbre. Tu l’entends dans le jeu.",
+     "Son inventeur, John Garand, est né au Canada. Il a cédé ses droits à l’État américain et n’a touché aucune somme sur les ventes."
+    ],
+    "sources": [
+     [
+      "M1 Garand (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/M1_Garand"
+     ],
+     [
+      "John C. Garand (National Park Service)",
+      "https://www.nps.gov/spar/learn/historyculture/john-c-garand.htm"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "famas",
+   "nom": "FAMAS",
+   "fichier": "modeles/famas.glb",
+   "vignette": "modeles/vignettes/famas.webp",
+   "taille": 0.757,
+   "credit": "FAMAS par Frostoise (Sketchfab), CC BY 4.0",
+   "info": {
+    "sous": "Fusil d’assaut français, 1978",
+    "faits": [
+     "Calibre : 5,56 mm",
+     "Cadence : 1 000 coups par minute environ",
+     "Chargeur : 25 cartouches",
+     "Longueur : 76 cm"
+    ],
+    "texte": [
+     "FAMAS veut dire « fusil d’assaut de la manufacture d’armes de Saint-Étienne ». Son chargeur est placé derrière la détente. Le fusil reste donc court, avec un canon long.",
+     "Sa grande poignée lui donne une silhouette de trompette. Des soldats l’ont surnommé « le clairon ».",
+     "La manufacture a fermé au début des années 2000. Depuis 2017, l’armée française remplace le FAMAS par le HK416 F, un fusil allemand."
+    ],
+    "sources": [
+     [
+      "FAMAS (ministère des Armées)",
+      "https://www.defense.gouv.fr/terre/nos-materiels/nos-equipements-terre/nos-armes/famas"
+     ],
+     [
+      "FAMAS (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/FAMAS"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bizon",
+   "nom": "PP-19 Bizon",
+   "fichier": "modeles/bizon.glb",
+   "vignette": "modeles/vignettes/bizon.webp",
+   "taille": 0.66,
+   "credit": "PP-19 Bizon par leoxx300 (Sketchfab), CC BY 4.0",
+   "info": {
+    "sous": "Pistolet-mitrailleur russe, années 1990",
+    "faits": [
+     "Calibre : 9 × 18 mm",
+     "Cadence : 650 à 700 coups par minute",
+     "Chargeur : 64 cartouches",
+     "Longueur : 66 cm"
+    ],
+    "texte": [
+     "Le tube sous le canon n’est pas un lance-grenades : c’est le chargeur. Les cartouches y sont rangées en spirale, comme les marches d’un escalier tournant.",
+     "Pourquoi 64 cartouches ? Parce qu’elles sont vendues par boîtes de 16. Quatre boîtes remplissent exactement le chargeur.",
+     "L’équipe réunit deux héritiers célèbres : Viktor Kalachnikov, fils du créateur de l’AK-47, et Alexeï Dragounov, fils du créateur d’un fusil de précision soviétique."
+    ],
+    "sources": [
+     [
+      "PP-19 Bizon (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/PP-19_Bizon"
+     ],
+     [
+      "IMFDB",
+      "https://www.imfdb.org/wiki/Izhmash_PP-19_Bizon"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "g17",
+   "nom": "Glock 17, 5e génération",
+   "fichier": "modeles/g17.glb",
+   "vignette": "modeles/vignettes/g17.webp",
+   "taille": 0.21,
+   "credit": "G17 Gen 5 Handgun + Olight - NSW Police Force par 8sianDude (Sketchfab), CC BY 4.0",
+   "info": {
+    "sous": "Pistolet autrichien moderne",
+    "faits": [
+     "Calibre : 9 × 19 mm",
+     "Chargeur : 17 cartouches",
+     "Accessoire : une lampe sous le canon"
+    ],
+    "texte": [
+     "C’est le descendant du premier Glock 17 de 1982. La forme change peu, mais les pièces ont été améliorées au fil de cinq générations.",
+     "Le pistolet choisi par l’armée française en 2020 vient de cette génération. Il a reçu quelques changements, comme un anneau pour l’attacher.",
+     "La lampe fixée sous le canon sert à éclairer sans occuper une main."
+    ],
+    "sources": [
+     [
+      "Glock (Wikipédia, en anglais)",
+      "https://en.wikipedia.org/wiki/Glock"
+     ],
+     [
+      "Glock 17 FR (Theatrum Belli)",
+      "https://theatrum-belli.com/glock-17-fr-le-nouveau-pistolet-semi-automatique-de-larmee-psa/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "silencieux",
+   "nom": "Pistolet à silencieux",
+   "fichier": "modeles/silencieux.glb",
+   "vignette": "modeles/vignettes/silencieux.webp",
+   "taille": 0.4,
+   "credit": "Realistic 4K Pistol | Weapon with attachments par GAMICO (Sketchfab), CC BY 4.0",
+   "info": {
+    "sous": "Modèle imaginaire",
+    "faits": [
+     "Accessoires : silencieux, viseur, lampe"
+    ],
+    "texte": [
+     "L’auteur de ce modèle 3D ne cite aucune arme réelle. Nous n’avons donc pas de fiche historique à te proposer.",
+     "Le long tube au bout du canon est un silencieux. Il ralentit et refroidit les gaz qui sortent avec la balle. Le bruit diminue, mais il ne disparaît pas : le tir discret des films est très exagéré."
+    ],
+    "sources": []
+   }
   }
  ]
 }

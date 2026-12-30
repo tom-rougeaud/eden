@@ -1,12 +1,15 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
- * Rôle : le jeu « Eden’s War ». Il repère les murs (ou joue dehors, sans mur), place des cibles en bois, et compte les points.
+ * Rôle : le moteur commun aux deux jeux de tir. « Taupe Gun » : on tire au doigt sur des soldats qui jaillissent de trous.
+ *        « Eden’s War » : Il repère les murs (ou joue dehors, sans mur), place des cibles en bois, et compte les points.
  * Étapes : reperage des murs -> choix de l’arme -> compte à rebours -> partie -> résultat.
  */
 import * as THREE from "three";
-import { moteur, lireGlb, liberer } from "./ra.js";
+import { moteur, liberer } from "./ra.js";
+import { chargerArme } from "./arme.js";
+import { creerChamp } from "./taupe.js";
 import { dessinerMire, LUNETTES } from "./mires.js";
 import * as Son from "./sons.js";
 import { construirePiece } from "./piece.js";
@@ -41,9 +44,10 @@ let etat = "", murs = [], cibles = [], debris = [], trous = [], arme = null, arm
 let restant = 0, dureePartie = 30, prochaine = 0, dernierTir = 0, appuie = false, balles = 0, rechargeFin = 0, reculY = 0, reculX = 0, compte = 0, dernierTic = 0;
 let combo = 1, jauge = 0, comboMax = 1, secousse = 0, decor = null, pans = [], plans = new Map(), tPlans = 0;
 let sol = null, dehors = false, tPortee = 0;
+let champ = null, pointe = { x: 0, y: -0.05 };      // terrain de Taupe Gun, et point visé au doigt (de -1 à 1)
 let serie = 0;
 let score = 0, tirs = 0, touches = 0, plusLoin = 0, stable = null, tRepere = 0, regard = { x: 0, y: 0 };
-const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), q2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), HAUT = new THREE.Vector3(0, 1, 0);
+const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), q2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), q4 = new THREE.Quaternion(), HAUT = new THREE.Vector3(0, 1, 0);
 const metres = (d) => d.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " m";
 
 /* ===== SECTION : Matières et formes partagées ===== */
@@ -126,7 +130,7 @@ export function jouerVirtuel(o) {
   sol = y0; demarrer(); allerChoix();
 }
 function demarrer() {
-  ouvert = true; avant = performance.now(); $("jeu").hidden = false; $("jeu").classList.toggle("virtuel", virtuel);
+  ouvert = true; avant = performance.now(); $("jeu").hidden = false; $("jeu").classList.toggle("virtuel", virtuel); $("jeu").classList.toggle("taupe", !!champ); for (const i of document.querySelectorAll("#j-tete img,#j-fin img")) { i.src = options.logo; i.alt = options.titre; }
   if (virtuel) { M.zone.hidden = false; dimensionner(); }
   $("j-fin").hidden = $("j-choix").hidden = $("j-bas").hidden = true; $("j-tete").hidden = false; $("j-tete").classList.add("seul"); dessinerArmes(); majCombo(); Son.charger(); Son.musique("menu");
   etat = "reperage"; $("j-mire").style.visibility = ""; $("jeu").classList.remove("lunette"); dessinerMire($("j-mire"), "repere"); $("j-repere").hidden = virtuel; $("j-suite").hidden = true; majRepere();
@@ -137,9 +141,9 @@ export function quitter() { if (session) session.end().catch(() => {}); else ter
 function terminer() {
   if (!ouvert) return;
   ouvert = false; etat = ""; appuie = false; sourceMur = null; chargementArme++; M.rendu.setAnimationLoop(null); if (arme) liberer(arme.groupe);
-  scene.clear(); Son.musique(null); $("jeu").classList.remove("feu", "presse"); murs = []; cibles = []; debris = []; trous = []; arme = null; M.zone.hidden = true; $("jeu").hidden = true; $("j-pops").replaceChildren(); options.surFin();
+  champ?.fermer(); champ = null; scene.background = null; scene.clear(); Son.musique(null); $("j-boss").hidden = true; $("j-fiche").hidden = true; options.taire?.(); $("jeu").classList.remove("feu", "presse", "perdu", "taupe"); murs = []; cibles = []; debris = []; trous = []; arme = null; M.zone.hidden = true; $("jeu").hidden = true; $("j-pops").replaceChildren(); options.surFin();
 }
-function dimensionner() { if (!ouvert || !virtuel) return; M.rendu.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth > innerHeight ? 50 : 68; camera.updateProjectionMatrix(); }
+function dimensionner() { if (!ouvert || !virtuel) return; M.rendu.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; if (champ) champ.ajuster(camera.aspect); else camera.fov = innerWidth > innerHeight ? 50 : 68; camera.updateProjectionMatrix(); }
 addEventListener("resize", dimensionner);
 
 /* ===== SECTION : Repérage des murs ===== */
@@ -259,43 +263,39 @@ function dessinerArmes() {
 async function prendreArme(a) {
   const jeton = ++chargementArme; armeDef = a; for (const b of $("j-armes").children) b.setAttribute("aria-pressed", String(b.dataset.id === a.modele.id));
   $("j-nom").textContent = a.modele.nom; dessinerMire($("j-mire"), a.mire); $("jeu").classList.toggle("lunette", LUNETTES.includes(a.mire)); $("j-go").disabled = true;
-  let g; try { g = (await lireGlb(a.modele.fichier)).scene; } catch (e) { if (jeton === chargementArme) message("Cette arme ne s’ouvre pas. Vérifie ta connexion.", 4000); return; }
-  if (jeton !== chargementArme || !ouvert) { liberer(g); return; }
-  const b = new THREE.Box3().setFromObject(g), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), brut = Math.max(t.x, t.y, t.z), long = a.modele.taille;
-  g.position.sub(c); // L’arme occupe la tranche de profondeur la plus proche : elle ne s’enfonce jamais dans un mur.
-  g.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; o.onBeforeRender = (r) => r.getContext().depthRange(0, 0.02); o.onAfterRender = (r) => r.getContext().depthRange(0, 1); } });
-  const taille = new THREE.Group(), profil = new THREE.Group(), droit = new THREE.Group(), pointe = new THREE.Group(), tenue = new THREE.Group(), groupe = new THREE.Group();
-  taille.add(g); taille.scale.setScalar(long / brut); profil.add(taille); profil.rotation.y = t.z > t.x * 1.3 ? Math.PI / 2 : 0; droit.add(profil); droit.rotation.z = THREE.MathUtils.degToRad(a.incline || 0); pointe.add(droit); pointe.rotation.y = (a.sens * Math.PI) / 2;
-  // Bas à droite de l’écran, canon légèrement tourné vers le point visé.
-  tenue.add(pointe); tenue.position.set(0.085 + long * 0.02, -0.12 - long * 0.035, -(0.3 + long * 0.4)); tenue.rotation.set(0.03, 0.07, 0); groupe.add(tenue);
-  if (a.decale) tenue.position.add(v1.fromArray(a.decale));      // arme encombrante : un peu plus loin du regard
-  const flamme = new THREE.Sprite(formes.flamme); flamme.position.set(0, (t.y / brut) * long * 0.22, -long / 2 - 0.03); flamme.visible = false; flamme.renderOrder = 101; tenue.add(flamme);
-  const lueur = new THREE.PointLight(0xffc27a, 0, 3); flamme.add(lueur);
+  let x; try { x = await chargerArme(a, formes.flamme); if (champ) await champ.pret; } catch (e) { if (jeton === chargementArme) message("Cette arme ne s’ouvre pas. Vérifie ta connexion.", 4000); return; }
+  if (jeton !== chargementArme || !ouvert) { liberer(x.groupe); return; }
   if (arme) { scene.remove(arme.groupe); liberer(arme.groupe); }
-  arme = { groupe, tenue, flamme, lueur, base: tenue.position.clone(), genre: GENRES[a.genre], q: null, coup: 0 }; scene.add(groupe);
+  arme = Object.assign(x, { genre: GENRES[a.genre] }); scene.add(arme.groupe); arme.jouer("sortie", 0.8);
   balles = a.chargeur; rechargeFin = 0; majBalles(); $("j-go").disabled = false;
 }
 /** L’arme suit le téléphone avec un très léger retard, borné : on ne peut pas la déplacer à la main. */
 function tenirArme(dt, t) {
   if (!arme) return;
   camera.getWorldQuaternion(q1); arme.q ??= q1.clone(); arme.q.slerp(q1, 1 - Math.exp(-dt * 20)); const a = arme.q.angleTo(q1); if (a > 0.07) arme.q.slerp(q1, 1 - 0.07 / a);
+  if (champ && etat !== "choix") { q3.setFromUnitVectors(v1.set(0, 0, -1), v2.set(pointe.x * camera.aspect * Math.tan(camera.fov * Math.PI / 360), pointe.y * Math.tan(camera.fov * Math.PI / 360) , -1).normalize()); q3.slerp(q4.identity(), 0.72); arme.vise ??= q3.clone(); arme.vise.slerp(q3, 1 - Math.exp(-dt * 26)); arme.q.copy(q1).multiply(arme.vise); }      // l’arme se tourne vers le doigt
   arme.groupe.quaternion.copy(arme.q); camera.getWorldPosition(arme.groupe.position); if (etat === "choix") arme.groupe.rotateX(virtuel && innerWidth > innerHeight ? 0.2 : 0.36);      // au-dessus du panneau pendant le choix
   arme.groupe.visible = etat !== "reperage" && etat !== "fin";
-  arme.coup *= Math.exp(-dt * 14); const r = rechargeFin > t ? Math.sin(Math.PI * Math.min(1, (rechargeFin - t) / (arme.genre.recharge * 1000))) : 0;
-  arme.tenue.position.set(arme.base.x, arme.base.y - r * 0.12 + Math.sin(t / 900) * 0.0015, arme.base.z + arme.coup * 0.05); arme.tenue.rotation.set(0.03 + arme.coup * 0.13 - r * 0.5, 0.07, r * 0.25);
+  arme.coup *= Math.exp(-dt * 14); arme.animer(dt); const doux = arme.mains ? 0.3 : 1, r = rechargeFin > t && !arme.mains ? Math.sin(Math.PI * Math.min(1, (rechargeFin - t) / (arme.genre.recharge * 1000))) : 0;
+  arme.tenue.position.set(arme.base.x + (champ && etat !== "choix" ? (arme.mains ? 0.02 : 0.04) + (camera.aspect > 1 ? 0.13 : 0) : 0), arme.base.y - (champ && etat !== "choix" ? (arme.mains ? 0.065 : 0.07) : 0) - r * 0.12 + Math.sin(t / 900) * 0.0015, arme.base.z + arme.coup * 0.05 * doux); arme.tenue.rotation.set((arme.mains ? 0 : 0.03) + arme.coup * 0.13 * doux - r * 0.5, arme.mains ? 0 : 0.07, r * 0.25);
   if (arme.flamme.visible && t - dernierTir > 45) { arme.flamme.visible = false; arme.lueur.intensity = 0; }
 }
 
 /* ===== SECTION : Tir ===== */
 /** Direction réelle du tir : le centre de l’écran, décalé par le recul. */
-function viseur(ecart) { return v2.set(reculX + (Math.random() - 0.5) * 2 * ecart, reculY + (Math.random() - 0.5) * 2 * ecart, -1).normalize().applyQuaternion(camera.getWorldQuaternion(q1)); }
+function viseur(ecart) {
+  if (champ) return v2.set(pointe.x + (Math.random() - 0.5) * ecart * 2, pointe.y + (Math.random() - 0.5) * ecart * 2, 0.5).unproject(camera).sub(camera.getWorldPosition(v1)).normalize();
+  return v2.set(reculX + (Math.random() - 0.5) * 2 * ecart, reculY + (Math.random() - 0.5) * 2 * ecart, -1).normalize().applyQuaternion(camera.getWorldQuaternion(q1));
+}
 function tirer(t) {
   const a = arme?.genre; if (!a || etat !== "partie" || rechargeFin > t || t - dernierTir < (armeDef.cadence || a.cadence) * 1000) return;
   if (!balles) { recharger(t); return; }
   dernierTir = t; balles--; tirs++; majBalles(); Son.tir(armeDef); if (a.culasse && balles) Son.culasse(); try { navigator.vibrate?.(a.rafale ? 12 : 28); } catch (e) { /* facultatif */ }
+  arme.jouer("tir", a.rafale ? Math.max(0.16, (armeDef.cadence || a.cadence) * 2) : 0.6); if (!balles && armeDef.id === "garand") Son.ping();
   arme.coup = 1; arme.flamme.visible = true; arme.flamme.material.rotation = Math.random() * 6; arme.flamme.scale.setScalar(0.1 + Math.random() * 0.07); arme.lueur.intensity = 1.6; if (!a.souffle) ejecter(); secousse = Math.max(secousse, a.recul * 14); fumer(arme.flamme.getWorldPosition(new THREE.Vector3()), a.rafale ? 0.1 : 0.16);
   const o = camera.getWorldPosition(new THREE.Vector3()), dir = viseur(a.ecart).clone();
   reculY = Math.min(0.12, reculY + a.recul); reculX += (Math.random() - 0.5) * a.recul * 0.5;
+  if (champ) { tirerTaupe(o, dir, t); return; }
   const vu = chercher(o, dir); tracer(arme.flamme.getWorldPosition(new THREE.Vector3()), o.clone().addScaledVector(dir, vu ? vu.d : 12)); if (!vu?.c && !a.souffle) rater();
   if (vu && a.souffle) exploser(o.clone().addScaledVector(dir, vu.d), vu, a.souffle);
   else if (vu?.c) toucher(vu.c, vu.r, vu.d, o.clone().addScaledVector(dir, vu.d), dir);
@@ -320,12 +320,42 @@ function exploser(p, vu, rayon) {
   for (const c of [...cibles]) { const e = c.groupe.position.distanceTo(p); if (!c.tombe && e < rayon + c.rayon && ++combien) toucher(c, Math.min(0.95, e / rayon), vu.d, p, v2.subVectors(c.groupe.position, p).normalize().clone()); }
   if (!vu.c) percer(p, vu.n, 0.3); if (!combien) rater();
 }
-function recharger(t) { if (!arme || rechargeFin > t || balles === armeDef.chargeur) return; rechargeFin = t + arme.genre.recharge * 1000; Son.recharger(arme.genre.recharge, armeDef.genre); $("j-balles").textContent = "Recharge…"; }
+function recharger(t) { if (!arme || rechargeFin > t || balles === armeDef.chargeur) return; rechargeFin = t + arme.genre.recharge * 1000; Son.recharger(arme.genre.recharge, armeDef.genre); arme.jouer("recharge", arme.genre.recharge); $("j-balles").textContent = "Recharge…"; }
 function majBalles() { $("j-balles").textContent = balles + " / " + armeDef.chargeur; }
 function percer(p, n, taille = 0.035) {
   const m = new THREE.Mesh(formes.plan, formes.trou); m.scale.setScalar(taille); m.position.copy(p).addScaledVector(n, 0.004); m.quaternion.setFromUnitVectors(v1.set(0, 0, 1), n); scene.add(m); trous.push(m);
   if (trous.length > 40) scene.remove(trous.shift()); Son.impactMur(p); eclater(p, n, 4, formes.poussiere, 0.6); fumer(p.clone().addScaledVector(n, 0.05), 0.12); if (Math.random() < 0.5) etinceler(p, n, 5, 1.8);
 }
+/* ----- Taupe Gun ----- */
+/** Un tir au doigt : soldat touché, boss blessé, ou raté avec perte de points. */
+function tirerTaupe(o, dir, t) {
+  const vu = champ.chercher(o, dir), p = o.clone().addScaledVector(dir, vu.d); tracer(arme.flamme.getWorldPosition(new THREE.Vector3()), p);
+  if (vu.p || vu.boss) {
+    const x = champ.toucher(vu, arme.genre.points, dir), gain = Math.max(5, Math.round((x.points * arme.genre.points * combo) / 5) * 5); touches++; serie++; plusLoin = Math.max(plusLoin, vu.d); score += gain; $("j-score").textContent = score; relancer($("j-score"), "bond"); relancer($("j-touche"), "vu"); etinceler(p, v3.copy(dir).negate().clone(), 10, 2.2);
+    afficherGain(x.centre, "+" + gain, x.tete ? "En pleine tête" : x.fin ? "Général éliminé" : "", x.tete || x.fin); if (x.tete) Son.centre(); gagnerCombo(x.fin ? 1 : x.tete ? COMBO.centre : vu.boss ? 0.12 : COMBO.touche); if (x.fin) { message("Victoire !", 1500); Son.combo(5); }
+  } else {
+    if (vu.n) percer(p, vu.n, 0.09); const perte = Math.min(score, arme.genre.rafale ? 10 : 30); score -= perte; $("j-score").textContent = score; afficherGain(p, "−" + (arme.genre.rafale ? 10 : 30), vu.parti ? "Trop tard !" : "Raté !", false, "perte"); relancer($("jeu"), "perdu"); Son.perdu(); rater();
+  }
+  if (!balles) recharger(t);
+}
+/** Écrit un gain ou une perte à l’endroit visé. */
+function afficherGain(point, texte, detail, fort, classe = "") {
+  v1.copy(point).project(camera); const p = document.createElement("p"); if (classe) $("j-pops").querySelectorAll("." + classe).forEach((x) => x.remove());      // une seule perte affichée à la fois
+  p.className = (fort ? "fort " : "") + classe; p.append(texte, Object.assign(document.createElement("small"), { textContent: detail })); p.style.left = Math.min(84, Math.max(16, ((v1.x + 1) / 2) * 100)) + "%"; p.style.top = Math.min(80, Math.max(24, ((1 - v1.y) / 2) * 100)) + "%"; $("j-pops").append(p); setTimeout(() => p.remove(), 950); while ($("j-pops").children.length > 8) $("j-pops").firstChild.remove();
+}
+/** Explosion : feu, fumée, terre, étincelles, et un casque qui s’envole. */
+function boum(c, k) {
+  Son.boum(c, k); secousse = Math.max(secousse, 1.1 * k); const boule = new THREE.Sprite(formes.flamme); boule.position.copy(c); boule.scale.setScalar(0.95 * k); scene.add(boule); debris.push({ m: boule, v: new THREE.Vector3(), r: 0, vie: 0.2, fixe: true });
+  for (let i = 0; i < 6; i++) fumer(c.clone().add(v1.set(Math.random() - 0.5, Math.random() - 0.4, Math.random() - 0.5).multiplyScalar(0.8 * k)), 0.5 * k); etinceler(c, HAUT, Math.round(20 * k), 3.6); eclater(c, HAUT, Math.round(14 * k), formes.poussiere, 1.7 * k); onduler(c.clone().setY(0.05), HAUT, 0.5 * k, true);
+  formes.casque ??= new THREE.SphereGeometry(0.16, 18, 10, 0, 7, 0, Math.PI / 2); formes.acier ??= new THREE.MeshStandardMaterial({ color: 0x4a543d, roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }); const m = new THREE.Mesh(formes.casque, formes.acier); m.position.copy(c); scene.add(m); debris.push({ m, v: new THREE.Vector3((Math.random() - 0.5) * 3, 6, (Math.random() - 0.5) * 2 + 1), r: 11, vie: 1.6, k: 1 });
+}
+/** Lance Taupe Gun. À appeler depuis un toucher. */
+export function jouerTaupe(o) {
+  options = o; Son.reveillerSons(); preparerScene(); virtuel = true; sol = 0; pointe = { x: 0, y: -0.05 };
+  champ = creerChamp(scene, camera, { boum, fumer, message, son: Son, secouer: (x) => { secousse = Math.max(secousse, x); }, terre: (p, n) => eclater(p, HAUT, n, formes.poussiere, 1.3), vie: (x) => { $("j-boss").hidden = x === null; if (x !== null) $("j-pv").style.transform = "scaleX(" + x + ")"; }, filou: () => { jauge -= 0.1; baisser(); }, longue: () => dureePartie >= 60, bossParti: () => { if (etat === "partie") { message("Il s’est enfui !", 1200); rater(); } } });
+  demarrer(); allerChoix();
+}
+
 /* ----- Effets ----- */
 /** Nuage de fumée qui grossit et monte. */
 function fumer(p, taille) { const m = new THREE.Sprite(formes.fumee.clone()); m.position.copy(p); m.scale.setScalar(taille); m.material.rotation = Math.random() * 6; scene.add(m); debris.push({ m, v: new THREE.Vector3(0, 0.25, 0), vie: 0.8, duree: 0.8, fumee: true }); }
@@ -424,19 +454,19 @@ function allerChoix() {
 function majDuree() { for (const b of $("j-durees").children) b.setAttribute("aria-pressed", String(+b.dataset.s === dureePartie)); }
 function lancer() {
   Son.reveillerSons(); $("j-mire").style.visibility = ""; $("jeu").classList.toggle("lunette", LUNETTES.includes(armeDef.mire)); etat = "compte"; compte = 3.999; dernierTic = 4; score = tirs = touches = plusLoin = 0; restant = dureePartie; balles = armeDef.chargeur; rechargeFin = 0; dernierTir = 0; reculX = reculY = 0; appuie = false;
-  [...cibles].forEach(oter); trous.forEach((m) => scene.remove(m)); cibles = []; trous = []; murs.forEach((m) => { m.occupe = false; });
+  [...cibles].forEach(oter); trous.forEach((m) => scene.remove(m)); champ?.vider(); cibles = []; trous = []; murs.forEach((m) => { m.occupe = false; });
   $("j-choix").hidden = $("j-fin").hidden = true; $("j-tete").hidden = false; $("j-tete").classList.remove("seul"); combo = comboMax = 1; jauge = serie = 0; secousse = 0; majCombo(); Son.musique("jeu"); $("j-bas").hidden = false; $("j-score").textContent = 0; majBalles(); majChrono();
 }
 function majChrono() { $("j-chrono").textContent = Math.ceil(restant); $("j-chrono").classList.toggle("urgent", restant <= 5 && etat === "partie"); $("jeu").classList.toggle("presse", restant <= 5 && restant > 0 && etat === "partie"); }
 function conclure() {
   etat = "fin"; appuie = false; cibles.forEach((c) => { c.vie = c.tombe ? c.vie : Math.min(c.vie, c.age + 0.2); });
-  const cle = "record.tir2." + dureePartie, ancien = parseInt(options.lire(cle), 10) || 0, record = score > ancien; if (record) options.ecrire(cle, score);
+  const cle = (champ ? "record.taupe." : "record.tir2.") + dureePartie, ancien = parseInt(options.lire(cle), 10) || 0, record = score > ancien; if (record) options.ecrire(cle, score);
   Son.fin(record); Son.musique("menu"); $("jeu").classList.remove("feu", "presse"); $("j-tete").hidden = true; $("f-combo").textContent = "×" + comboMax; $("j-bas").hidden = true; $("j-fin").hidden = false; $("jeu").classList.remove("lunette"); $("j-mire").style.visibility = "hidden";
   $("f-titre").textContent = record ? "Nouveau record !" : "Temps écoulé"; $("f-score").textContent = score; $("f-touches").textContent = touches; $("f-precision").textContent = tirs ? Math.round((touches / tirs) * 100) + " %" : "–"; $("f-loin").textContent = touches ? metres(plusLoin) : "–"; $("f-record").textContent = Math.max(score, ancien);
 }
 function boucle(temps, frame) {
   const reel = Math.min(0.5, Math.max(0, (temps - avant) / 1000)), dt = Math.min(0.1, reel), t = performance.now(); avant = temps;
-  if (frame && !virtuel) { M.rendu.xr.updateCamera(camera); const ref = M.rendu.xr.getReferenceSpace(); if (ref) { if (!dehors && (etat === "reperage" || etat === "choix")) lirePlans(frame, ref, dt); if (etat === "reperage" || (etat === "choix" && !dehors)) reperer(frame, ref, dt); suivreAncres(frame, ref); montrerMurs(); } } else if (virtuel) { const k = calme.matches ? 0 : secousse * 0.006; camera.rotation.set(regard.y + Math.sin(t * 0.09) * k, regard.x + Math.sin(t * 0.073) * k, Math.sin(t * 0.06) * k, "YXZ"); camera.updateMatrixWorld(); }
+  if (champ) { const k = calme.matches ? 0 : secousse * 0.007; camera.lookAt(0, 0.72, -4.6); camera.rotateX(Math.sin(t * 0.09) * k); camera.rotateY(Math.sin(t * 0.073) * k); camera.rotateZ(Math.sin(t * 0.06) * k); camera.updateMatrixWorld(); } else if (frame && !virtuel) { M.rendu.xr.updateCamera(camera); const ref = M.rendu.xr.getReferenceSpace(); if (ref) { if (!dehors && (etat === "reperage" || etat === "choix")) lirePlans(frame, ref, dt); if (etat === "reperage" || (etat === "choix" && !dehors)) reperer(frame, ref, dt); suivreAncres(frame, ref); montrerMurs(); } } else if (virtuel) { const k = calme.matches ? 0 : secousse * 0.006; camera.rotation.set(regard.y + Math.sin(t * 0.09) * k, regard.x + Math.sin(t * 0.073) * k, Math.sin(t * 0.06) * k, "YXZ"); camera.updateMatrixWorld(); }
   if (etat === "compte") { compte -= dt; const n = Math.floor(compte); if (n < dernierTic) { dernierTic = n; if (n > 0) { message(String(n)); Son.bip(false); } else { message("Feu !", 700); Son.bip(true); etat = "partie"; prochaine = 0.1; dernierTic = 99; } } }
   if (etat === "partie") {
     if (jauge > 0 || combo > 1) { jauge -= COMBO.chute * (1 + combo * 0.45) * reel; baisser(); }      // la jauge redescend : il faut enchaîner
@@ -444,18 +474,19 @@ function boucle(temps, frame) {
  majChrono();
     if (restant <= 5 && Math.ceil(restant) !== dernierTic && restant > 0) { dernierTic = Math.ceil(restant); Son.tic(); }
     const avancement = 1 - restant / dureePartie, vivantes = cibles.filter((c) => !c.tombe).length;
-    if ((prochaine <= 0 && vivantes < 2 + Math.floor(avancement * 2.5)) || !vivantes) { faireCible(); prochaine = 1.15 - avancement * 0.55; }
+    if (!champ && ((prochaine <= 0 && vivantes < 2 + Math.floor(avancement * 2.5)) || !vivantes)) { faireCible(); prochaine = 1.15 - avancement * 0.55; }
     if (rechargeFin && t >= rechargeFin) { rechargeFin = 0; balles = armeDef.chargeur; majBalles(); }
     if (appuie && arme?.genre.rafale) tirer(t);
     if (restant <= 0) conclure();
   }
+  champ?.vivre(dt, etat === "partie", 1 - restant / dureePartie);
   secousse *= Math.exp(-dt * 9); reculY *= Math.exp(-dt * 7); reculX *= Math.exp(-dt * 7);
   // La mire suit le point réellement visé.
-  v1.set(reculX, reculY, -1).multiplyScalar(5).applyMatrix4(camera.matrixWorld).project(camera); const mx = ((v1.x + 1) / 2) * innerWidth, my = etat === "choix" ? innerHeight * 0.25 : ((1 - v1.y) / 2) * innerHeight;
+  v1.set(reculX, reculY, -1).multiplyScalar(5).applyMatrix4(camera.matrixWorld).project(camera); if (champ) v1.set(pointe.x, pointe.y, 0); const mx = (((etat === "choix" ? 0 : v1.x) + 1) / 2) * innerWidth, my = etat === "choix" ? innerHeight * 0.25 : ((1 - v1.y) / 2) * innerHeight;
   $("j-touche").style.transform = "translate(" + mx.toFixed(1) + "px," + my.toFixed(1) + "px) translate(-50%,-50%)"; $("j-mire").style.transform = "translate(" + mx.toFixed(1) + "px," + my.toFixed(1) + "px) translate(-50%,-50%)"; $("jeu").style.setProperty("--mx", mx + "px"); $("jeu").style.setProperty("--my", my + "px");
   Son.ecouter(camera.getWorldPosition(v1), camera.getWorldDirection(v2), v3.copy(HAUT).applyQuaternion(camera.getWorldQuaternion(q1)));
   // Distance de ce qui est visé, mise à jour dix fois par seconde.
-  tPortee += dt; if (etat === "partie" && tPortee > 0.1) { tPortee = 0; const vu = chercher(camera.getWorldPosition(new THREE.Vector3()), camera.getWorldDirection(new THREE.Vector3())); $("j-portee").textContent = vu ? metres(vu.d) : ""; } else if (etat !== "partie") $("j-portee").textContent = "";
+  tPortee += dt; if (etat === "partie" && !champ && tPortee > 0.1) { tPortee = 0; const vu = chercher(camera.getWorldPosition(new THREE.Vector3()), camera.getWorldDirection(new THREE.Vector3())); $("j-portee").textContent = vu ? metres(vu.d) : ""; } else if (etat !== "partie" || champ) $("j-portee").textContent = "";
   tenirArme(dt, t); animer(dt); flecher(); M.rendu.render(scene, camera);
 }
 
@@ -465,6 +496,8 @@ export function brancherJeu() {
   const clic = (id, f) => $(id).addEventListener("click", f);
   clic("j-quitter", quitter); clic("f-quitter", quitter); clic("j-suite", allerChoix); clic("j-dehors", jouerDehors); clic("j-go", lancer); clic("f-rejouer", lancer); clic("f-arme", allerChoix); clic("j-recharger", () => recharger(performance.now()));
   for (const b of $("j-durees").children) b.addEventListener("click", () => { dureePartie = +b.dataset.s; majDuree(); });
+  // Fiche de l’arme choisie : histoire, chiffres, sources.
+  const fermerFiche = () => { $("j-fiche").hidden = true; options.taire(); }; clic("j-info", () => { if (armeDef) { options.fiche($("j-fiche"), armeDef.modele, fermerFiche); $("j-fiche").hidden = false; } });
   clic("j-son", () => { const m = $("j-son").getAttribute("aria-pressed") !== "true"; $("j-son").setAttribute("aria-pressed", String(m)); Son.couperSon(m); });
   clic("j-musique", () => { const m = $("j-musique").getAttribute("aria-pressed") !== "true"; $("j-musique").setAttribute("aria-pressed", String(m)); Son.couperMusique(m); });
   document.addEventListener("visibilitychange", () => { if (ouvert) Son.pauser(document.hidden); });
@@ -472,14 +505,18 @@ export function brancherJeu() {
   const presser = (e) => { e.preventDefault(); appuie = true; tirer(performance.now()); }, relacher = () => { appuie = false; };
   $("j-feu").addEventListener("pointerdown", presser); for (const f of ["pointerup", "pointercancel", "lostpointercapture"]) $("j-feu").addEventListener(f, relacher); $("j-feu").addEventListener("contextmenu", (e) => e.preventDefault());
   // Chez soi : toucher l’écran tire aussi. Sans caméra : glisser vise, toucher tire.
+  const viserDoigt = (e) => { pointe = { x: (e.clientX / innerWidth) * 2 - 1, y: 1 - (e.clientY / innerHeight) * 2 }; };
   let doigt = null; const z = $("j-zone");
-  z.addEventListener("pointerdown", (e) => { try { z.setPointerCapture(e.pointerId); } catch (x) { /* pointeur relâché */ } doigt = { id: e.pointerId, x: e.clientX, y: e.clientY, parcours: 0 }; if (!virtuel) presser(e); });
-  z.addEventListener("pointermove", (e) => { if (!virtuel || !doigt || e.pointerId !== doigt.id) return; const dx = e.clientX - doigt.x, dy = e.clientY - doigt.y; doigt.x = e.clientX; doigt.y = e.clientY; doigt.parcours += Math.abs(dx) + Math.abs(dy); regard.x += dx * 0.0032; regard.y = Math.max(-0.9, Math.min(0.9, regard.y + dy * 0.0032)); });
-  const lever = (e) => { if (!doigt || e.pointerId !== doigt.id) return; if (virtuel && e.type === "pointerup" && doigt.parcours < 8) tirer(performance.now()); doigt = null; relacher(); };
+  z.addEventListener("pointerdown", (e) => { try { z.setPointerCapture(e.pointerId); } catch (x) { /* pointeur relâché */ } doigt = { id: e.pointerId, x: e.clientX, y: e.clientY, parcours: 0 }; if (champ) { viserDoigt(e); presser(e); } else if (!virtuel) presser(e); });
+  z.addEventListener("pointermove", (e) => { if (champ && (doigt?.id === e.pointerId || e.pointerType === "mouse")) { viserDoigt(e); return; } if (!virtuel || !doigt || e.pointerId !== doigt.id) return; const dx = e.clientX - doigt.x, dy = e.clientY - doigt.y; doigt.x = e.clientX; doigt.y = e.clientY; doigt.parcours += Math.abs(dx) + Math.abs(dy); regard.x += dx * 0.0032; regard.y = Math.max(-0.9, Math.min(0.9, regard.y + dy * 0.0032)); });
+  const lever = (e) => { if (!doigt || e.pointerId !== doigt.id) return; if (virtuel && !champ && e.type === "pointerup" && doigt.parcours < 8) tirer(performance.now()); doigt = null; relacher(); };
   z.addEventListener("pointerup", lever); z.addEventListener("pointercancel", lever);
   addEventListener("keydown", (e) => { if (!ouvert) return; if (e.key === "Escape") quitter(); if (e.code === "Space" && etat === "partie") { e.preventDefault(); if (!e.repeat) { appuie = true; tirer(performance.now()); } } }); addEventListener("keyup", (e) => { if (e.code === "Space") relacher(); });
 }
 export const enJeu = () => ouvert;
 /** Sert uniquement aux essais automatiques. */
-export function diagnostic() { return { etat, combo, comboMax, jauge, plans: plans.size, pans: pans.length, sons: Son.etatSons(), sol, debris: debris.length, tailles: cibles.map((c) => +c.rayon.toFixed(3)), murs: murs.map((m) => [...m.p.toArray(), ...m.n.toArray()].map((x) => +x.toFixed(2))), cibles: cibles.filter((c) => !c.tombe).map((c) => c.groupe.position.toArray().map((x) => +x.toFixed(3))), score, tirs, touches, balles, restant, cam: camera.getWorldPosition(new THREE.Vector3()).toArray(), regard, arme: armeDef?.modele.id }; }
+export function diagnostic() { return { etat, champ: champ?.etat(), pointe, combo, comboMax, jauge, plans: plans.size, pans: pans.length, sons: Son.etatSons(), sol, debris: debris.length, tailles: cibles.map((c) => +c.rayon.toFixed(3)), murs: murs.map((m) => [...m.p.toArray(), ...m.n.toArray()].map((x) => +x.toFixed(2))), cibles: cibles.filter((c) => !c.tombe).map((c) => c.groupe.position.toArray().map((x) => +x.toFixed(3))), score, tirs, touches, balles, restant, cam: camera.getWorldPosition(new THREE.Vector3()).toArray(), regard, arme: armeDef?.modele.id }; }
 export function viserPour(p) { const o = camera.getWorldPosition(new THREE.Vector3()), d = new THREE.Vector3(...p).sub(o); regard.x = Math.atan2(-d.x, -d.z); regard.y = Math.atan2(d.y, Math.hypot(d.x, d.z)); }
+/** Vise un point du terrain de Taupe Gun (essais automatiques). */
+export function pointerVers(p) { const q = new THREE.Vector3(...p).project(camera); pointe = { x: q.x, y: q.y }; return [((q.x + 1) / 2) * innerWidth, ((1 - q.y) / 2) * innerHeight]; }
+export function boss() { champ?.appelerBoss(); }
