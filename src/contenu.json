@@ -223,7 +223,8 @@
     }
    ],
    "choix": "Choisir une arme",
-   "objet": "l’arme"
+   "objet": "l’arme",
+   "video": "histoires/snipers/video.mp4"
   },
   {
    "id": "armes-allemandes",
@@ -979,35 +980,40 @@
      "genre": "auto",
      "mire": "capuchon",
      "chargeur": 32,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.12
     },
     {
      "id": "mp18",
      "genre": "auto",
      "mire": "triangle",
      "chargeur": 32,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.13
     },
     {
      "id": "mp28",
      "genre": "auto",
      "mire": "triangle",
      "chargeur": 32,
-     "sens": 1
+     "sens": 1,
+     "cadence": 0.115
     },
     {
      "id": "mp3008",
      "genre": "auto",
      "mire": "droit",
      "chargeur": 32,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.12
     },
     {
      "id": "mp3008-bois",
      "genre": "auto",
      "mire": "droit",
      "chargeur": 32,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.12
     },
     {
      "id": "stg44",
@@ -1015,7 +1021,8 @@
      "mire": "capuchon",
      "chargeur": 30,
      "sens": -1,
-     "incline": 8
+     "incline": 8,
+     "cadence": 0.11
     },
     {
      "id": "kar98k",
@@ -1045,21 +1052,24 @@
      "genre": "mitrailleuse",
      "mire": "grille",
      "chargeur": 50,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.07
     },
     {
      "id": "mg42",
      "genre": "mitrailleuse",
      "mire": "grille",
      "chargeur": 50,
-     "sens": -1
+     "sens": -1,
+     "cadence": 0.05
     },
     {
      "id": "mg81",
      "genre": "mitrailleuse",
      "mire": "grille",
      "chargeur": 50,
-     "sens": 1
+     "sens": 1,
+     "cadence": 0.04
     },
     {
      "id": "fusil-lunette",

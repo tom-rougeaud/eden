@@ -1,10 +1,10 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : faire marcher l’appli hors ligne. La page vient du réseau en priorité (toujours à jour), puis du cache.
  */
-const CACHE = "eden-2.5.0";                 // à changer à chaque publication
+const CACHE = "eden-2.6.0";                 // à changer à chaque publication
 const BASE = ["./", "manifest.webmanifest", "images/icone-192.png", "images/favicon-32.png", "histoires/snipers/couverture.jpg", "histoires/armes-allemandes/couverture.jpg", "histoires/edens-war/couverture.jpg", "images/edens-war.svg", "modeles/p08.glb", "modeles/vignettes/p08.webp", "modeles/lee-enfield.glb", "images/icone.svg"].concat(["lee-enfield", "fusil-lunette", "soldat-camoufle", "hk-g28", "ksr-29", "nemesis"].map((n) => "modeles/vignettes/" + n + ".webp"), ["lee-enfield", "carcano", "tireur-1944", "hk-g28"].map((n) => "histoires/snipers/photos/" + n + ".jpg"));
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.headers.has("range")) return;                   // lecture audio par morceaux : laissée au navigateur
   // Les modèles et les images sont gardés après leur première ouverture, pour la fois suivante sans réseau.
   e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((n) => {
-    if (n.ok && /\/(modeles|histoires)\//.test(u.pathname) && !/\.mp[34]$/.test(u.pathname)) { const copie = n.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copie))); }
+    if (n.ok && /\/(modeles|histoires)\//.test(u.pathname) && !/(audio\.mp3|video\.mp4)$/.test(u.pathname)) { const copie = n.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copie))); }
     return n;
   })));
 });

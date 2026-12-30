@@ -10,7 +10,7 @@ Le QG d’Eden réunit des histoires et des jeux. Un tag NFC ouvre une histoire 
 - Fiche de chaque objet : photo, histoire et sources.
 - Les objets suivent le récit : l’arme affichée change avec l’histoire.
 - Vidéo facultative en plein écran : les modèles 3D s’affichent par-dessus, au bon moment, et se tournent au doigt.
-- **Eden’s War**, jeu de tir en réalité augmentée : murs repérés par le téléphone, cibles en bois qui se cassent, distances mesurées, 22 armes, chrono et record. Il se joue aussi dehors, sans mur.
+- **Eden’s War**, jeu de tir en réalité augmentée : murs repérés par le téléphone, cibles en bois qui se cassent, distances mesurées, 22 armes, combo, chrono et record. Les murs reconnus se couvrent d’un quadrillage. Il se joue aussi dehors, sans mur.
 - Création d’histoires sur l’appareil (MP3, image, modèles `.glb`), écriture du tag NFC, export et import.
 - Aucun compte, aucun traceur : les fichiers ajoutés restent sur l’appareil.
 
@@ -52,5 +52,7 @@ Histoire « Les armes allemandes » (Sketchfab), modèles allégés :
 - MG 08 et MG 81 : modèles simplifiés dessinés pour l’appli (CC BY-NC 4.0)
 
 Photos des fiches : Armémuseum (domaine public), Ricce (domaine public), Ken Bell / Bibliothèque et Archives Canada PA-140408 (domaine public au Canada), Rüdiger Müller (CC BY-SA 4.0, réduite) ; via Wikimedia Commons. Pour les armes allemandes, le crédit de chaque photo est écrit dans sa fiche.
+
+Sons et musique d’Eden’s War (OpenGameArt, CC0) : The Free Firearm Sound Library (Ben Jaszczak et son équipe), Some Militaristic Tune (Spring Spring), Horde War Drums (William Hector), 35 wooden cracks, bruits de rechargement.
 
 three.js (MIT). Polices Fraunces, Nunito et Black Ops One (OFL). Logo et couverture d’Eden’s War : `outils/logo-edens-war.py`.

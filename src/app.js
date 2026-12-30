@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -152,7 +152,7 @@ clic("b-video", () => {
   video.addEventListener("loadedmetadata", () => { cadrerCine(); if (memeDuree() && depart > 3 && depart < video.duration - 5) video.currentTime = depart; }, { once: true });
   $("cine").hidden = false; $("zone3d").classList.add("sur-video"); $("ra").classList.add("cine"); $("ra").classList.remove("avec-3d");
   const minutes = courante.modeles.some((m) => m.debut !== undefined);
-  montrerVue(false); $("r-ligne").hidden = false; $("r-3d").hidden = !minutes; $("r-lire").style.visibility = ""; $("r-choisir").style.visibility = minutes ? "" : "hidden";
+  montrerVue(false); $("r-ligne").hidden = false; $("r-3d").hidden = !minutes; $("r-lire").style.visibility = ""; $("r-choisir").style.visibility = minutes ? "" : "hidden"; $("r-info").style.visibility = minutes ? "" : "hidden";
   RA.ouvrirApercu(); cadrerCine(); video.play().catch(() => {}); pleinEcran(); reveiller();
 });
 /** Calcule la place exacte de la vidéo à l’écran, pour y poser le cache et l’objet. */
@@ -207,7 +207,7 @@ function fermerCine() {
   video.removeAttribute("src"); video.load(); liberer(urlsVideo); RA.cadrerVideo(null);
   $("cine").hidden = $("r-ligne").hidden = $("r-3d").hidden = true; $("v-cache").classList.remove("visible"); $("zone3d").classList.remove("sur-video"); $("ra").classList.remove("cine", "repos", "avec-3d");
   if (plein) { plein = false; try { screen.orientation?.unlock?.(); (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {}); } catch (e) { /* déjà sorti */ } }
-  iconeAffichee = null; majAudio();
+  $("r-info").style.visibility = ""; iconeAffichee = null; majAudio();
 }
 
 const AUDIO_ACCEPTE = "audio/*,.mp3,.m4a,.wav,.ogg";

@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.5.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.6.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : dessiner la mire de chaque arme. Le point visé est toujours le centre (0,0) du dessin.
@@ -32,7 +32,7 @@ const DESSINS = {
   // Viseur de science-fiction.
   futur: [...double("M-52 -30A60 60 0 0 1 -30 -52M30 -52A60 60 0 0 1 52 -30M52 30A60 60 0 0 1 30 52M-30 52A60 60 0 0 1 -52 30", 4), ...double("M-86 0H-66M66 0H86M0 66V86", 3), ...double("M-9 14L0 4L9 14", 2), point(2.6)],
   // Repérage des murs.
-  repere: [...double("M-40 -24V-40H-24M24 -40H40V-24M40 24V40H24M-24 40H-40V24", 4), point(4, "#e3b878")],
+  repere: [...double("M-40 -24V-40H-24M24 -40H40V-24M40 24V40H24M-24 40H-40V24", 4), ["circle", { r: 58, fill: "none", stroke: S, "stroke-opacity": 0.35, "stroke-width": 7 }], ["circle", { r: 58, fill: "none", stroke: "#e3b878", "stroke-width": 7, pathLength: 100, class: "progres" }], point(4, "#e3b878")],
 };
 export const LUNETTES = ["poteaux", "croix", "reperes"];
 export function dessinerMire(svg, nom) {
