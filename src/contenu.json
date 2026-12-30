@@ -7,7 +7,7 @@
       "titre": "Les snipers de la Seconde Guerre mondiale",
       "resume": "Pourquoi étaient-ils si redoutés ?",
       "couverture": "histoires/snipers/couverture.jpg",
-      "audio": null,
+      "audio": "histoires/snipers/audio.mp3",
       "modeles": [
         {
           "id": "lee-enfield",
