@@ -8,6 +8,8 @@ Eden est un lecteur d’histoires. Un tag NFC ouvre une histoire ; ses objets en
 - Réalité augmentée dans la page, pilotée au doigt : tourner, pincer pour zoomer, deux doigts pour déplacer, taille réelle.
 - Carrousel de miniatures pour changer d’objet pendant l’écoute.
 - Fiche de chaque objet : photo, histoire et sources.
+- Les objets suivent le récit : l’arme affichée change avec l’histoire.
+- Vidéo facultative, reprise au même endroit que l’audio.
 - Création d’histoires sur l’appareil (MP3, image, modèles `.glb`), écriture du tag NFC, export et import.
 - Aucun compte, aucun traceur : les fichiers ajoutés restent sur l’appareil.
 
@@ -27,6 +29,27 @@ Modèles 3D (Sketchfab), textures allégées sauf Nemesis :
 - « KSR 29 Sniper » par 3DHaupt (CC BY-NC 4.0)
 - « Nemesis Sniper Rifle » par CaptainToggle (CC BY 4.0)
 
-Photos des fiches : Armémuseum (domaine public), Ricce (domaine public), Ken Bell / Bibliothèque et Archives Canada PA-140408 (domaine public au Canada), Rüdiger Müller (CC BY-SA 4.0, réduite) ; via Wikimedia Commons.
+Histoire « Les armes allemandes » (Sketchfab), modèles allégés :
+- « P08 Luger Stsndard » par ARIA (CC BY 4.0)
+- « Walther P38 » par Kasra Homayoni Afshar (CC BY 4.0)
+- « Walther PPK » par Foxx Assets (CC BY 4.0)
+- « Mauser C96 » par gauvain_boiche (CC BY 4.0)
+- « Mauser karabıner 98K » par Ekbercg (CC BY 4.0)
+- « Gewehr 43 » par Losss (CC BY-SA 4.0)
+- « STG - 44 | Sturmgewehr » par ELIZION (CC BY 4.0)
+- « MP-18 Submachine Gun » par Szymon Kardaczynski (CC BY 4.0)
+- « MP-28 » par BrendanStakenburg (CC BY 4.0)
+- « MP 40 » par Pepego (CC BY 4.0)
+- « MP 3008 SubD » par oxxxxxygen (CC BY 4.0)
+- « Gerät Neumünster MP-3008 (low poly) » par Götz von Berlichingen (CC BY 4.0)
+- « MG34 » par Losss (CC BY-SA 4.0)
+- « MG42 » par ToLoss (CC BY-SA 4.0)
+- « Panzerschreck » par Tactical_Beard (CC BY 4.0)
+- « WW2 German Panzerfaust » par Tactical_Beard (CC BY 4.0)
+- « Stielhandgranate WW2 german grenade » par den4ik4irik (CC BY 4.0)
+- « Escape Germany - Eihandgranate » par GRIP420 (CC BY 4.0)
+- MG 08 et MG 81 : modèles simplifiés dessinés pour Eden (CC BY-NC 4.0)
+
+Photos des fiches : Armémuseum (domaine public), Ricce (domaine public), Ken Bell / Bibliothèque et Archives Canada PA-140408 (domaine public au Canada), Rüdiger Müller (CC BY-SA 4.0, réduite) ; via Wikimedia Commons. Pour les armes allemandes, le crédit de chaque photo est écrit dans sa fiche.
 
 three.js (MIT). Polices Fraunces et Nunito (OFL).

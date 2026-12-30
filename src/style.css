@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.3.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -75,6 +75,7 @@ dialog ul { padding-left:20px; margin:0 0 12px; }
 #r-quitter { position:absolute; top:calc(12px + var(--haut)); left:12px; }
 #r-aide { position:absolute; top:calc(12px + var(--haut)); left:72px; right:72px; margin:0 auto; width:fit-content; padding:12px 18px; background:var(--verre); border-radius:20px; text-align:center; font-weight:700; line-height:1.3; pointer-events:none; white-space:pre-line; }
 #r-aide:empty { display:none; }
+#r-suivi { position:absolute; top:calc(12px + var(--haut)); left:72px; right:14px; margin:0 auto; width:fit-content; max-width:calc(100% - 86px); background:var(--texte); color:var(--nuit); border:0; border-radius:20px; line-height:1.25; z-index:2; }
 #r-cible { position:absolute; top:0; left:0; margin:0; padding:12px 20px; border-radius:999px; background:var(--sable); color:var(--encre); font-weight:800; font-size:1.0625rem; white-space:nowrap; pointer-events:none; }
 #r-bas { position:absolute; left:0; right:0; bottom:0; padding:0 14px calc(16px + var(--bas)); display:grid; gap:12px; pointer-events:none; }
 #r-bas > * { pointer-events:auto; min-width:0; }
@@ -113,6 +114,9 @@ dialog ul { padding-left:20px; margin:0 0 12px; }
 .zoomer i:nth-of-type(1) { transform:translate(-40px,14px); } .zoomer i:nth-of-type(2) { transform:translate(40px,-14px); }
 .deplacer i:nth-of-type(1) { transform:translate(-13px,16px); } .deplacer i:nth-of-type(2) { transform:translate(13px,16px); }
 
+#d-video { width:min(960px,calc(100% - 24px)); }
+#v-lecteur { width:100%; max-height:calc(100dvh - 130px); border-radius:16px; background:#000; display:block; }
+
 /* ===== SECTION : Fiche d’un objet ===== */
 #r-fiche { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px,100%); max-height:78%; overflow-y:auto; overscroll-behavior:contain; background:var(--fond2); border-radius:26px 26px 0 0; padding:0 20px calc(24px + var(--bas)); }
 .fiche-haut { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--fond2); padding:14px 0 10px; }
@@ -125,6 +129,7 @@ figcaption { font-size:.875rem; color:var(--doux); margin-top:6px; line-height:1
 .sous { color:var(--sable); font-weight:700; }
 .faits { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:0 0 14px; }
 .faits li { background:var(--nuit); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.9375rem; }
+.passage { width:100%; margin:0 0 14px; }
 .sources { font-size:.875rem; color:var(--doux); }
 
 /* ===== SECTION : Fenêtres ===== */

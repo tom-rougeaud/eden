@@ -224,6 +224,700 @@
       ],
       "choix": "Choisir une arme",
       "objet": "l’arme"
+    },
+    {
+      "id": "armes-allemandes",
+      "titre": "Les armes allemandes de la Seconde Guerre mondiale",
+      "resume": "De la grenade à la mitrailleuse : les armes de l’Allemagne nazie, le pays qui a déclenché la guerre en 1939.",
+      "couverture": "histoires/armes-allemandes/couverture.jpg",
+      "audio": "histoires/armes-allemandes/audio.mp3",
+      "video": "histoires/armes-allemandes/video.mp4",
+      "choix": "Choisir une arme",
+      "objet": "l’arme",
+      "modeles": [
+        {
+          "id": "p08",
+          "nom": "Luger P08",
+          "fichier": "modeles/p08.glb",
+          "vignette": "modeles/vignettes/p08.webp",
+          "taille": 0.22,
+          "hauteur": 1.0,
+          "credit": "« P08 Luger Stsndard » par ARIA, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le pistolet des deux guerres",
+            "faits": [
+              "Adopté en 1908",
+              "21 cm"
+            ],
+            "texte": [
+              "En 1908, l’armée allemande remplace ses vieux revolvers par ce pistolet. Il sert pendant les deux guerres mondiales.",
+              "Il coûte cher à fabriquer. À partir de 1938, un pistolet plus simple commence à le remplacer : le Walther P38."
+            ],
+            "sources": [
+              [
+                "Louisiana National Guard Museums",
+                "https://geauxguardmuseums.com/~geauxguard/virtualexhibit/vex1/6EC59D41-3DCC-4377-9A6D-618660153052.htm"
+              ],
+              [
+                "Royal Museums Greenwich (longueur)",
+                "https://www.rmg.co.uk/collections/objects/rmgc-object-3097"
+              ],
+              [
+                "RealClearDefense",
+                "https://www.realcleardefense.com/military-history/articles/the-luger-p08-the-nazis-handgun-2015-03-08"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/p08.jpg",
+            "legende": "Un Luger P08",
+            "credit": "Photo : Rama, CC BY-SA 2.0 FR (Wikimedia Commons), image réduite"
+          },
+          "debut": 19,
+          "fin": 41
+        },
+        {
+          "id": "p38",
+          "nom": "Walther P38",
+          "fichier": "modeles/p38.glb",
+          "vignette": "modeles/vignettes/p38.webp",
+          "taille": 0.216,
+          "hauteur": 1.0,
+          "credit": "« Walther P38 » par Kasra Homayoni Afshar, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le remplaçant du Luger",
+            "faits": [
+              "Adopté en 1938",
+              "1,2 million fabriqués"
+            ],
+            "texte": [
+              "Dans les années 1930, l’armée allemande manque d’argent. Elle cherche un pistolet moins cher que le Luger.",
+              "Elle choisit celui de l’entreprise Walther en 1938. La grande production commence deux ans plus tard."
+            ],
+            "sources": [
+              [
+                "HistoryNet",
+                "https://www.historynet.com/?p=13740034"
+              ],
+              [
+                "Rock Island Auction Company",
+                "https://live.rockislandauction.com/riac-blog/german-pistol-innovations-20th-century"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/p38.jpg",
+            "legende": "Un Walther P38",
+            "credit": "Photo : Askild Antonsen, CC BY 2.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 41,
+          "fin": 62
+        },
+        {
+          "id": "ppk",
+          "nom": "Walther PPK",
+          "fichier": "modeles/ppk.glb",
+          "vignette": "modeles/vignettes/ppk.webp",
+          "taille": 0.155,
+          "hauteur": 1.0,
+          "credit": "« Walther PPK » par Foxx Assets, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Petit, facile à cacher",
+            "faits": [
+              "Créé en 1931"
+            ],
+            "texte": [
+              "Le PPK est la version courte d’un pistolet de 1929, le Walther PP.",
+              "Pendant le nazisme, l’entreprise le vend moins cher aux cadres du parti.",
+              "Il devient célèbre bien plus tard, au cinéma : c’est le pistolet de James Bond."
+            ],
+            "sources": [
+              [
+                "Rock Island Auction Company",
+                "https://live.rockislandauction.com/riac-blog/german-pistol-innovations-20th-century"
+              ],
+              [
+                "Bodmin Keep, musée de l’armée",
+                "https://bodminkeep.org.uk/the-gun-that-saved-the-world"
+              ]
+            ]
+          },
+          "debut": 62,
+          "fin": 87
+        },
+        {
+          "id": "c96",
+          "nom": "Mauser C96",
+          "fichier": "modeles/c96.glb",
+          "vignette": "modeles/vignettes/c96.webp",
+          "taille": 0.31,
+          "hauteur": 1.0,
+          "credit": "« Mauser C96 » par gauvain_boiche, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le pistolet à manche de balai",
+            "faits": [
+              "Fabriqué dès 1896",
+              "Environ 1 million"
+            ],
+            "texte": [
+              "Sa poignée ronde ressemble à un manche de balai. Son étui en bois se fixe derrière et devient une crosse.",
+              "Winston Churchill l’utilise quand il est jeune soldat, bien avant de diriger le Royaume-Uni contre Hitler."
+            ],
+            "sources": [
+              [
+                "Museum of Technology",
+                "https://museumoftechnology.org.uk/objects/_expand.php?key=457"
+              ],
+              [
+                "Google Arts & Culture",
+                "https://artsandculture.google.com/asset/mauser-c96-pistol-wafenfabrik-mauser/KgE3pqvtR4xmjg?hl=en"
+              ],
+              [
+                "Wikipédia (production)",
+                "https://en.wikipedia.org/wiki/Mauser_C96"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/c96.jpg",
+            "legende": "Un Mauser C96",
+            "credit": "Photo : Askild Antonsen, CC BY 2.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 87,
+          "fin": 102
+        },
+        {
+          "id": "kar98k",
+          "nom": "Karabiner 98k",
+          "fichier": "modeles/kar98k.glb",
+          "vignette": "modeles/vignettes/kar98k.webp",
+          "taille": 1.11,
+          "hauteur": 1.0,
+          "credit": "« Mauser karabıner 98K » par Ekbercg, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le fusil du soldat allemand",
+            "faits": [
+              "Adopté en 1935"
+            ],
+            "texte": [
+              "C’est le fusil le plus courant de l’armée allemande. Il reprend un modèle bien plus ancien, le Mauser de 1898, en plus court.",
+              "Le tireur recharge à la main après chaque coup, comme avec le Lee-Enfield britannique."
+            ],
+            "sources": [
+              [
+                "Rifle Magazine",
+                "https://riflemagazine.com/down-range-17"
+              ],
+              [
+                "Wikipédia",
+                "https://en.wikipedia.org/wiki/Karabiner_98k"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/kar98k.jpg",
+            "legende": "Karabiner 98k, vu des deux côtés",
+            "credit": "Photo : Armémuseum, Stockholm, CC BY-SA 3.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 122,
+          "fin": 146
+        },
+        {
+          "id": "g43",
+          "nom": "Gewehr 43",
+          "fichier": "modeles/g43.glb",
+          "vignette": "modeles/vignettes/g43.webp",
+          "taille": 1.11,
+          "hauteur": 1.0,
+          "credit": "« Gewehr 43 » par Losss, CC BY-SA 4.0 (allégé)",
+          "info": {
+            "sous": "Une idée venue de l’ennemi",
+            "faits": [
+              "Adopté en 1943",
+              "1,11 m"
+            ],
+            "texte": [
+              "En 1941, les soldats allemands affrontent des soldats soviétiques mieux équipés. Leur fusil se recharge tout seul après chaque tir.",
+              "Les ingénieurs allemands étudient les fusils capturés. Ils en reprennent le mécanisme dans le Gewehr 43."
+            ],
+            "sources": [
+              [
+                "National Firearms Museum",
+                "https://www.nramuseum.org/the-museum/the-galleries/wwii,-korea,-vietnam-and-beyond/case-62-world-war-ii-axis-germany-and-italy/walther-k43-semi-automatic-rifle.aspx"
+              ],
+              [
+                "War History Online (longueur)",
+                "https://warhistoryonline.com/msn-slideshow/the-german-gewehr-43-semi-automatic-rifle-was-inspired-by-the-soviet-svt-40.html/amp"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/g43.jpg",
+            "legende": "Gewehr 43, vu des deux côtés",
+            "credit": "Photo : Armémuseum, Stockholm, CC BY-SA 4.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 169,
+          "fin": 189
+        },
+        {
+          "id": "stg44",
+          "nom": "Sturmgewehr 44",
+          "fichier": "modeles/stg44.glb",
+          "vignette": "modeles/vignettes/stg44.webp",
+          "taille": 0.94,
+          "hauteur": 1.0,
+          "credit": "« STG - 44 | Sturmgewehr » par ELIZION, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le premier fusil d’assaut",
+            "faits": [
+              "1944",
+              "Environ 426 000 fabriqués"
+            ],
+            "texte": [
+              "C’est le premier fusil d’assaut fabriqué en grande quantité. Il inspire beaucoup d’armes après la guerre.",
+              "Hitler s’y oppose d’abord. En 1944, l’arme reçoit un nom choisi pour impressionner : « Sturmgewehr », le fusil d’assaut.",
+              "Elle arrive trop tard et en trop petit nombre pour changer la fin de la guerre."
+            ],
+            "sources": [
+              [
+                "Université de Toronto",
+                "https://sites.utm.utoronto.ca/historyinternships/node/156"
+              ],
+              [
+                "Military Times",
+                "https://www.militarytimes.com/off-duty/gearscout/tacticool/2019/12/12/tbt-the-real-story-behind-the-legendary-stg-44-sturmgewehr-rifle/"
+              ],
+              [
+                "The National Interest",
+                "https://nationalinterest.org/blog/buzz/nazi-germanys-sturmgewehr-44-assault-rifle-started-everything-88011"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/stg44.jpg",
+            "legende": "Sturmgewehr 44, vu des deux côtés",
+            "credit": "Photo : Armémuseum, Stockholm, CC BY-SA 4.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 214,
+          "fin": 243
+        },
+        {
+          "id": "mp18",
+          "nom": "MP 18",
+          "fichier": "modeles/mp18.glb",
+          "vignette": "modeles/vignettes/mp18.webp",
+          "taille": 0.82,
+          "hauteur": 1.0,
+          "credit": "« MP-18 Submachine Gun » par Szymon Kardaczynski, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Née dans les tranchées",
+            "faits": [
+              "1918"
+            ],
+            "texte": [
+              "Hugo Schmeisser et l’entreprise Bergmann la conçoivent pour la guerre des tranchées, à la fin de la Première Guerre mondiale.",
+              "C’est l’un des tout premiers pistolets-mitrailleurs : une arme courte qui tire en rafales.",
+              "Regarde bien : le chargeur rond, sur le côté, s’enroule comme une coquille d’escargot."
+            ],
+            "sources": [
+              [
+                "Smithsonian, musée d’histoire américaine",
+                "https://www.si.edu/object/nmah_415986"
+              ],
+              [
+                "Iron Cross Magazine",
+                "https://www.pressreader.com/uk/iron-cross/20200930/283059827099402"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/mp18.jpg",
+            "legende": "Une MP 18, sans son chargeur",
+            "credit": "Photo : MathKnight, retouche Mikla-Dror, CC BY-SA 3.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 266,
+          "fin": 285
+        },
+        {
+          "id": "mp28",
+          "nom": "MP 28",
+          "fichier": "modeles/mp28.glb",
+          "vignette": "modeles/vignettes/mp28.webp",
+          "taille": 0.82,
+          "hauteur": 1.0,
+          "credit": "« MP-28 » par BrendanStakenburg, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Copiée par les Britanniques",
+            "faits": [
+              "Allemagne",
+              "Version améliorée de la MP 18"
+            ],
+            "texte": [
+              "Hugo Schmeisser améliore ici son arme de 1918.",
+              "Drôle d’histoire : en 1941, les Britanniques la copient pour leur marine. Leur version s’appelle la Lanchester."
+            ],
+            "sources": [
+              [
+                "Royal Museums Greenwich",
+                "https://rmg.co.uk/collections/objects/rmgc-object-3131"
+              ],
+              [
+                "Forgotten Weapons",
+                "https://www.forgottenweapons.com/mp-28-hugo-schmeisser-improves-the-mp18/"
+              ]
+            ]
+          },
+          "debut": 285,
+          "fin": 303
+        },
+        {
+          "id": "mp40",
+          "nom": "MP 40",
+          "fichier": "modeles/mp40.glb",
+          "vignette": "modeles/vignettes/mp40.webp",
+          "taille": 0.63,
+          "hauteur": 1.0,
+          "credit": "« MP 40 » par Pepego, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Celle que l’on voit dans les films",
+            "faits": [
+              "1940",
+              "Plus d’un million fabriquées"
+            ],
+            "texte": [
+              "Sa crosse en métal se replie. C’est pratique pour les parachutistes et les équipages de chars.",
+              "Les Alliés la surnomment « Schmeisser ». C’est une erreur : cet ingénieur ne l’a pas dessinée.",
+              "Regarde bien : ici, la crosse est repliée sous l’arme."
+            ],
+            "sources": [
+              [
+                "Smithsonian, musée d’histoire américaine",
+                "https://americanhistory.si.edu/collections/object/nmah_415106"
+              ],
+              [
+                "Wikipédia",
+                "https://en.wikipedia.org/wiki/MP_40"
+              ]
+            ],
+            "image": "histoires/armes-allemandes/photos/mp40.jpg",
+            "legende": "Une MP 40, crosse dépliée",
+            "credit": "Photo : Quickload, CC BY-SA 3.0 (Wikimedia Commons), image réduite"
+          },
+          "debut": 326,
+          "fin": 351
+        },
+        {
+          "id": "mp3008",
+          "nom": "MP 3008",
+          "fichier": "modeles/mp3008.glb",
+          "vignette": "modeles/vignettes/mp3008.webp",
+          "taille": 0.8,
+          "hauteur": 1.0,
+          "credit": "« MP 3008 SubD » par oxxxxxygen, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "L’arme de la dernière chance",
+            "faits": [
+              "1945"
+            ],
+            "texte": [
+              "En 1945, l’Allemagne perd la guerre. Elle manque de tout. Elle copie alors une arme britannique très simple, la Sten.",
+              "Le résultat est grossier, mais rapide à fabriquer.",
+              "Une différence permet de la reconnaître : son chargeur est en dessous. Celui de la Sten est sur le côté."
+            ],
+            "sources": [
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C236746"
+              ],
+              [
+                "American Rifleman",
+                "https://www.americanrifleman.org/content/nazi-germany-s-last-ditch-smgs-of-world-war-ii"
+              ]
+            ]
+          },
+          "debut": 372,
+          "fin": 392
+        },
+        {
+          "id": "mp3008-bois",
+          "nom": "MP 3008 à crosse en bois",
+          "fichier": "modeles/mp3008-bois.glb",
+          "vignette": "modeles/vignettes/mp3008-bois.webp",
+          "taille": 0.8,
+          "hauteur": 1.0,
+          "credit": "« Gerät Neumünster MP-3008 (low poly) » par Götz von Berlichingen, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "La même, avec du bois",
+            "faits": [
+              "1945"
+            ],
+            "texte": [
+              "Cette MP 3008 a une crosse en bois, et non en métal.",
+              "Compare les deux modèles : l’avant est presque le même. L’Allemagne fabrique alors avec ce qu’elle a."
+            ],
+            "sources": [
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C236746"
+              ],
+              [
+                "American Rifleman",
+                "https://www.americanrifleman.org/content/nazi-germany-s-last-ditch-smgs-of-world-war-ii"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "mg08",
+          "nom": "MG 08",
+          "fichier": "modeles/mg08.glb",
+          "vignette": "modeles/vignettes/mg08.webp",
+          "taille": 1.5,
+          "hauteur": 0,
+          "credit": "modèle simplifié, dessiné pour Eden (Tom Rougeaud, avec Claude Opus 5.6), CC BY-NC 4.0",
+          "info": {
+            "sous": "Une ancienne de 14-18",
+            "faits": [
+              "Adoptée en 1908"
+            ],
+            "texte": [
+              "C’est la grosse mitrailleuse allemande de la Première Guerre mondiale. Elle vient d’une invention de Hiram Maxim.",
+              "Le gros tube vert contient de l’eau, pour refroidir le canon.",
+              "En 1939, elle est dépassée. Elle sert encore, surtout dans des positions fixes comme le mur de l’Atlantique."
+            ],
+            "sources": [
+              [
+                "Musée des Blindés de Munster",
+                "https://daspanzermuseum.de/en/objekt-of-the-month-02-2022/"
+              ],
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C331083"
+              ],
+              [
+                "D-Day Overlord",
+                "https://www.dday-overlord.com/?p=133983"
+              ]
+            ]
+          },
+          "debut": 395,
+          "fin": 414
+        },
+        {
+          "id": "mg34",
+          "nom": "MG 34",
+          "fichier": "modeles/mg34.glb",
+          "vignette": "modeles/vignettes/mg34.webp",
+          "taille": 1.22,
+          "hauteur": 1.0,
+          "credit": "« MG34 » par Losss, CC BY-SA 4.0 (allégé)",
+          "info": {
+            "sous": "Une mitrailleuse à tout faire",
+            "faits": [
+              "Allemagne",
+              "900 coups par minute"
+            ],
+            "texte": [
+              "Avant elle, il fallait deux armes : une mitrailleuse légère et une lourde. La MG 34 fait les deux.",
+              "L’armée allemande l’utilise en grand nombre dès septembre 1939, quand elle envahit la Pologne."
+            ],
+            "sources": [
+              [
+                "Musée historique allemand, Berlin",
+                "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/mg-34"
+              ],
+              [
+                "SSAA, Australie",
+                "https://www.ssaa.org.au/?p=20651"
+              ]
+            ]
+          },
+          "debut": 414,
+          "fin": 444
+        },
+        {
+          "id": "mg42",
+          "nom": "MG 42",
+          "fichier": "modeles/mg42.glb",
+          "vignette": "modeles/vignettes/mg42.webp",
+          "taille": 1.22,
+          "hauteur": 1.0,
+          "credit": "« MG42 » par ToLoss, CC BY-SA 4.0 (allégé)",
+          "info": {
+            "sous": "Plus rapide, plus simple",
+            "faits": [
+              "1942",
+              "1 200 coups par minute"
+            ],
+            "texte": [
+              "Elle tire si vite que l’oreille ne sépare plus les coups.",
+              "Ses pièces en tôle pliée sont plus faciles à fabriquer que celles de la MG 34.",
+              "Fais le calcul : 1 200 coups par minute, combien cela fait-il par seconde ?"
+            ],
+            "sources": [
+              [
+                "National Firearms Museum",
+                "https://www.nramuseum.org/the-museum/the-galleries/wwii,-korea,-vietnam-and-beyond/case-65-world-war-ii-diorama/mg42-machine-gun.aspx"
+              ],
+              [
+                "SSAA, Australie",
+                "https://www.ssaa.org.au/?p=20651"
+              ],
+              [
+                "WW2DB",
+                "https://ww2db.com/weapon.php?q=10"
+              ]
+            ]
+          },
+          "debut": 444,
+          "fin": 475
+        },
+        {
+          "id": "mg81",
+          "nom": "MG 81",
+          "fichier": "modeles/mg81.glb",
+          "vignette": "modeles/vignettes/mg81.webp",
+          "taille": 0.965,
+          "hauteur": 1.0,
+          "credit": "modèle simplifié, dessiné pour Eden (Tom Rougeaud, avec Claude Opus 5.6), CC BY-NC 4.0",
+          "info": {
+            "sous": "La mitrailleuse des avions",
+            "faits": [
+              "Produite dès 1940",
+              "96 cm",
+              "6,5 kg"
+            ],
+            "texte": [
+              "Elle équipe les avions allemands. Les équipages s’en servent pour se défendre contre les chasseurs ennemis.",
+              "Il existe une version double, avec deux armes côte à côte.",
+              "À la fin de la guerre, des soldats à pied l’utilisent aussi."
+            ],
+            "sources": [
+              [
+                "Smithsonian, musée de l’air et de l’espace",
+                "https://artsandculture.google.com/asset/mg-81-belt-fed-7-92-mm-machine-gun/OwEw70EfmrA3og"
+              ],
+              [
+                "Luftwaffe Resource Center",
+                "https://warbirdsresourcegroup.org/LRG/mg81.html"
+              ],
+              [
+                "IMFDb (production)",
+                "https://www.imfdb.org/wiki/MG_81Z"
+              ]
+            ]
+          },
+          "debut": 495,
+          "fin": 513
+        },
+        {
+          "id": "panzerschreck",
+          "nom": "Panzerschreck",
+          "fichier": "modeles/panzerschreck.glb",
+          "vignette": "modeles/vignettes/panzerschreck.webp",
+          "taille": 1.64,
+          "hauteur": 1.0,
+          "credit": "« Panzerschreck » par Tactical_Beard, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "La « terreur des chars »",
+            "faits": [
+              "1943"
+            ],
+            "texte": [
+              "Son surnom veut dire « terreur des chars ». L’arme lance une fusée contre les blindés.",
+              "L’idée vient des Américains. En 1943, les Allemands capturent des bazookas en Afrique du Nord. Ils en font une copie plus grosse."
+            ],
+            "sources": [
+              [
+                "Smithsonian",
+                "https://si.edu/object/rocket-anti-tank-88mm-raketenpanzerbuechse-54-panzerschreck%3Anasm_A19890575000"
+              ]
+            ]
+          },
+          "debut": 544,
+          "fin": 571
+        },
+        {
+          "id": "panzerfaust",
+          "nom": "Panzerfaust",
+          "fichier": "modeles/panzerfaust.glb",
+          "vignette": "modeles/vignettes/panzerfaust.webp",
+          "taille": 1.05,
+          "hauteur": 1.0,
+          "credit": "« WW2 German Panzerfaust » par Tactical_Beard, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Une arme jetable",
+            "faits": [
+              "Dès 1943",
+              "Environ 6,7 millions"
+            ],
+            "texte": [
+              "Son nom veut dire « poing contre les chars ». L’arme sert une seule fois : après le tir, le soldat jette le tube.",
+              "Dans les derniers mois, le régime la distribue à des hommes âgés et à des adolescents : le Volkssturm. Ils n’ont presque aucune formation."
+            ],
+            "sources": [
+              [
+                "Musée national d’histoire militaire, Afrique du Sud",
+                "https://ditsong.org.za/en/german-anti-tank-weapons-the-development-and-science-of-hand-held-weapons-panzerfaust-30m/"
+              ]
+            ]
+          },
+          "debut": 571,
+          "fin": 595
+        },
+        {
+          "id": "stielhandgranate",
+          "nom": "Grenade à manche",
+          "fichier": "modeles/stielhandgranate.glb",
+          "vignette": "modeles/vignettes/stielhandgranate.webp",
+          "taille": 0.356,
+          "hauteur": 1.0,
+          "credit": "« Stielhandgranate WW2 german grenade » par den4ik4irik, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Le « presse-purée »",
+            "faits": [
+              "Modèle 1924",
+              "36 cm",
+              "595 g"
+            ],
+            "texte": [
+              "Le long manche en bois aide à la lancer plus loin.",
+              "À cause de sa forme, les Britanniques l’appellent « potato masher » : le presse-purée."
+            ],
+            "sources": [
+              [
+                "Australian War Memorial",
+                "https://www.awm.gov.au/collection/C302032"
+              ],
+              [
+                "Wikipédia",
+                "https://en.wikipedia.org/wiki/Stielhandgranate_24"
+              ]
+            ]
+          },
+          "debut": 598,
+          "fin": 624
+        },
+        {
+          "id": "eihandgranate",
+          "nom": "Grenade œuf",
+          "fichier": "modeles/eihandgranate.glb",
+          "vignette": "modeles/vignettes/eihandgranate.webp",
+          "taille": 0.1,
+          "hauteur": 1.0,
+          "credit": "« Escape Germany - Eihandgranate » par GRIP420, CC BY 4.0 (allégé)",
+          "info": {
+            "sous": "Petite comme un œuf",
+            "faits": [
+              "1939",
+              "7,6 cm"
+            ],
+            "texte": [
+              "En allemand, « Ei » veut dire « œuf ». Son nom vient de sa forme.",
+              "Elle prend moins de place que la grenade à manche. Un soldat peut donc en porter plus.",
+              "C’est la plus répandue des deux, même si le cinéma montre surtout l’autre."
+            ],
+            "sources": [
+              [
+                "Wikipédia",
+                "https://en.wikipedia.org/wiki/Model_39_grenade"
+              ],
+              [
+                "Valka",
+                "https://en.valka.cz/topic/view/41772"
+              ]
+            ]
+          },
+          "debut": 624,
+          "fin": 643
+        }
+      ]
     }
   ]
 }

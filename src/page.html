@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
+  Projet : Eden  ·  Version : 2.3.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -63,6 +63,7 @@
       <button id="b-audio">Choisir le fichier audio</button>
     </div>
     <button class="primaire" id="b-ar" hidden><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Lancer la réalité augmentée</span></button>
+    <button id="b-video" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Voir la vidéo</span></button>
     <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
     <p class="doux" id="h-note" hidden></p>
     <section id="h-objets" hidden><h3>À découvrir</h3><div class="defile" id="h-vignettes"></div></section>
@@ -76,6 +77,7 @@
   <div id="gestes"></div>
   <button class="rond" id="r-quitter" aria-label="Quitter la vue 3D"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p id="r-aide" role="status" aria-live="polite"></p>
+  <button id="r-suivi" hidden></button>
   <p id="r-cible" hidden></p>
   <div id="r-bas">
     <div id="r-carrousel" hidden></div>
@@ -93,6 +95,11 @@
 </div>
 
 <!-- ===== Fenêtres ===== -->
+<dialog id="d-video" aria-label="Vidéo de l’histoire">
+  <div class="tete-fenetre"><h2>Vidéo</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <video id="v-lecteur" controls playsinline preload="none"></video>
+</dialog>
+
 <dialog id="d-fiche" aria-label="Histoire de l’objet"></dialog>
 
 <dialog id="d-menu" aria-label="Menu"><div class="liste">
@@ -121,6 +128,7 @@
   <label>Résumé<textarea id="e-resume" rows="3" maxlength="1000" autocomplete="off"></textarea></label>
   <div class="depot"><img id="e-apercu" alt="" hidden><div><b>Image de couverture</b><small id="e-couv-info">Aucune image</small><button type="button" id="e-couv">Choisir l’image</button></div></div>
   <div class="depot"><div><b>Audio de l’histoire</b><small id="e-audio-info">Aucun fichier</small><button type="button" id="e-audio">Choisir le MP3</button></div></div>
+  <div class="depot"><div><b>Vidéo (facultatif)</b><small id="e-video-info">Aucun fichier</small><button type="button" id="e-video">Choisir le MP4</button></div></div>
   <h3>Modèles 3D</h3>
   <div id="e-modeles"></div>
   <button type="button" id="e-ajout">Ajouter un modèle (.glb)</button>
@@ -141,7 +149,7 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Eden lit des histoires audio et fait apparaître leurs objets en 3D chez toi.</p>
-  <p>Version 2.2.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Version 2.3.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
@@ -150,9 +158,27 @@
     <li><a href="https://sketchfab.com/3d-models/hk-g28-sniper-rifle-997840668e1e4c1384c7220563323085" target="_blank" rel="noopener">HK G28 Sniper Rifle</a> par trolosqlfod, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
     <li><a href="https://sketchfab.com/3d-models/ksr-29-sniper-jEosSrePMDJR9GXwpALOOaRkT3E" target="_blank" rel="noopener">KSR 29 Sniper</a> par 3DHaupt, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></li>
     <li><a href="https://sketchfab.com/3d-models/nemesis-sniper-rifle-c68434f1190f48e1902be623971b4031" target="_blank" rel="noopener">Nemesis Sniper Rifle</a> par CaptainToggle, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+      <li><a href="https://sketchfab.com/3d-models/p08-luger-stsndard-a6911ae4e07947f492e177396aae7979" target="_blank" rel="noopener">P08 Luger Stsndard</a> par ARIA, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/walther-p38-e2d6d73569784f95adfb425075e16698" target="_blank" rel="noopener">Walther P38</a> par Kasra Homayoni Afshar, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/walther-ppk-2f43c3cc46d34ef794f6ce52a592d3a6" target="_blank" rel="noopener">Walther PPK</a> par Foxx Assets, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mauser-c96-eac042e0bb97443ea2a05a3bcdcb6b77" target="_blank" rel="noopener">Mauser C96</a> par gauvain_boiche, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mauser-karabner-98k-c160d73b3cf547c9b513cdf367b22548" target="_blank" rel="noopener">Mauser karabıner 98K</a> par Ekbercg, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/gewehr-43-0e0b22d20bc2468f8429735b73fdc6ea" target="_blank" rel="noopener">Gewehr 43</a> par Losss, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/stg-44-sturmgewehr-fa37bef729e141a6a29bb022a3e0be41" target="_blank" rel="noopener">STG - 44 | Sturmgewehr</a> par ELIZION, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mp-18-submachine-gun-706a3ff6ab1f46ce8370d719b8740404" target="_blank" rel="noopener">MP-18 Submachine Gun</a> par Szymon Kardaczynski, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mp-28-a8838ccaf87243cfa71a321092065d6a" target="_blank" rel="noopener">MP-28</a> par BrendanStakenburg, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mp-40-75e55a79d10b4bca97184dd99b976ded" target="_blank" rel="noopener">MP 40</a> par Pepego, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mp-3008-subd-41724b0193f54960b16c9542f97019bd" target="_blank" rel="noopener">MP 3008 SubD</a> par oxxxxxygen, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/gerat-neumunster-mp-3008-low-poly-67af9ace8f0d47a988167decf6d4af90" target="_blank" rel="noopener">Gerät Neumünster MP-3008 (low poly)</a> par Götz von Berlichingen, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mg34-2f616aabeb264383957e13b62503ca23" target="_blank" rel="noopener">MG34</a> par Losss, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/mg42-a41e642ee3d44c0ebf0ed02f65d600e8" target="_blank" rel="noopener">MG42</a> par ToLoss, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/panzerschreck-33546ba8dab24ae695966602092b9b44" target="_blank" rel="noopener">Panzerschreck</a> par Tactical_Beard, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/ww2-german-panzerfaust-b3e273099e8f4ef2ac59536c902adbac" target="_blank" rel="noopener">WW2 German Panzerfaust</a> par Tactical_Beard, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/stielhandgranate-ww2-german-grenade-2408cf6f9ce7495e9ec7aea83774e8c2" target="_blank" rel="noopener">Stielhandgranate WW2 german grenade</a> par den4ik4irik, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+    <li><a href="https://sketchfab.com/3d-models/escape-germany-eihandgranate-083a9bbbb6af4e8d84de4c93ed521156" target="_blank" rel="noopener">Escape Germany - Eihandgranate</a> par GRIP420, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
   </ul>
   <p><b>Photos :</b> le crédit et la licence de chaque photo sont écrits dans sa fiche.</p>
-  <p>Sauf pour Nemesis, les textures ont été allégées pour le téléphone.</p>
+  <p>Sauf Nemesis, les modèles ont été allégés pour le téléphone. Les modèles MG 08 et MG 81 ont été dessinés pour Eden.</p>
   <p><b>Bibliothèque et polices :</b> three.js (licence MIT), Fraunces et Nunito (licence OFL).</p>
   <p><b>Limites :</b> la réalité augmentée demande Chrome sur un appareil Android compatible ARCore. Ailleurs, la vue 3D sans caméra la remplace.</p>
 </dialog>

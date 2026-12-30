@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.3.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -98,6 +98,7 @@ function ouvrirHistoire(h) {
   $("lecteur").hidden = !h.audio; $("sans-audio").hidden = !!h.audio;
   $("h-credits").textContent = h.modeles.filter((m) => m.credit).map((m) => "3D : " + m.credit).join("\n"); $("h-sources").hidden = !$("h-credits").textContent; dessinerObjets();
   $("b-ar").hidden = !(h.modeles.length && arPossible); $("b-3d").hidden = !h.modeles.length;
+  $("b-video").hidden = !h.video;
   $("b-3d").className = arPossible ? "" : "primaire"; $("b-3d").textContent = arPossible ? "Voir en 3D, sans caméra" : "Voir en 3D";
   $("h-note").hidden = !h.modeles.length || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
   $("o-supprimer").hidden = !locales.includes(h); document.title = h.titre + " — Eden";
@@ -129,6 +130,18 @@ try {
   navigator.mediaSession.setActionHandler("seekbackward", () => sauter(-15)); navigator.mediaSession.setActionHandler("seekforward", () => sauter(15));
 } catch (e) { /* écran verrouillé non géré */ }
 
+/* ===== SECTION : Vidéo ===== */
+const urlsVideo = []; const video = $("v-lecteur");
+/** La vidéo et l’audio racontent la même chose : on passe de l’un à l’autre sans perdre sa place. */
+clic("b-video", () => {
+  const depart = audio.duration ? audio.currentTime : 0; audio.pause(); liberer(urlsVideo);
+  video.poster = $("h-image").src; video.src = adresse(courante.video, urlsVideo);
+  video.addEventListener("loadedmetadata", () => { if (memeDuree() && depart > 3) video.currentTime = depart; }, { once: true });
+  $("d-video").showModal(); video.play().catch(() => {});
+});
+const memeDuree = () => Math.abs((video.duration || 0) - (audio.duration || -99)) < 3;
+$("d-video").addEventListener("close", () => { video.pause(); if (video.currentTime > 3 && memeDuree()) { audio.currentTime = video.currentTime; majAudio(); noterPosition(); } video.removeAttribute("src"); video.load(); liberer(urlsVideo); });
+
 const AUDIO_ACCEPTE = "audio/*,.mp3,.m4a,.wav,.ogg";
 /** Enregistre une histoire en gérant le manque de place. */
 async function ranger(h) {
@@ -146,6 +159,19 @@ clic("b-audio", async () => {
 });
 
 /* ===== SECTION : Réalité augmentée ===== */
+/** Arme dont l’histoire parle à cet instant (« debut » et « fin » de chaque modèle, en secondes). */
+function passage(t = audio.currentTime) { let r = null; for (const m of courante?.modeles || []) if (m.debut !== undefined && m.debut <= t + 0.3 && t < (m.fin ?? Infinity)) r = m; return r; }
+let suivre = true, dernierPassage = null;
+/** Pendant l’écoute, l’objet change avec le récit. Un choix à la main suspend ce suivi ; une étiquette permet d’y revenir. */
+function suivreHistoire() {
+  if ($("ra").hidden || !actif) return;
+  const p = passage(), change = p !== dernierPassage; dernierPassage = p;
+  if (p && change && suivre && !audio.paused && p.id !== actif) RA.afficher(p);
+  const montrer = !!p && !suivre && !audio.paused && p.id !== actif && $("r-fiche").hidden; $("r-suivi").hidden = !montrer;
+  if (montrer) { const t = "L’histoire parle de : " + p.nom + " · Voir"; if ($("r-suivi").textContent !== t) $("r-suivi").textContent = t; }
+}
+audio.addEventListener("timeupdate", suivreHistoire); audio.addEventListener("pause", suivreHistoire);
+clic("r-suivi", () => { const p = passage(); suivre = true; $("r-suivi").hidden = true; ouvrirCarrousel(false); if (p) RA.afficher(p); });
 let arPossible = null, enPlace = false, actif = null, astuceVue = false, minuteurAide = 0;
 function aide(texte, ms = 0) { clearTimeout(minuteurAide); $("r-aide").textContent = texte; if (ms) minuteurAide = setTimeout(() => { $("r-aide").textContent = ""; }, ms); }
 RA.preparer({ zone: $("zone3d"), gestes: $("gestes"), prevenir(m) {
@@ -167,18 +193,16 @@ function montrerCible(m) {
   c.style.transform = "translate(" + x + "px," + y + "px) translateX(-50%)";
 }
 function majRA(m) {
-  const vientDePoser = m.place && !enPlace; enPlace = m.place; actif = m.actif; marquer(actif);
+  const vientDePoser = m.place && !enPlace; enPlace = m.place; actif = m.actif; if (m.place) precharger(); suivreHistoire(); marquer(actif);
   $("ra").classList.toggle("sans-place", !m.place);
   if (m.place) { $("r-cible").hidden = true; aide(""); }
-  if (vientDePoser) precharger();
   if (vientDePoser && !astuceVue) { astuceVue = true; aide("Un doigt : tourner\nTouche la main pour voir tous les gestes", 6000); }
 }
-/** Télécharge les autres modèles à l’avance, un par un, pour qu’ils s’affichent tout de suite. */
-let precharge = null;
+/** Télécharge à l’avance les deux modèles suivants, pour qu’ils s’affichent tout de suite sans vider le forfait. */
+const precharges = new Set();
 async function precharger() {
-  const h = courante; if (precharge === h.id || navigator.connection?.saveData) return;
-  precharge = h.id;
-  for (const m of h.modeles) { if (typeof m.fichier !== "string" || courante !== h) continue; try { await (await fetch(m.fichier)).arrayBuffer(); } catch (e) { return; } }
+  const h = courante, n = h.modeles.findIndex((m) => m.id === actif); if (navigator.connection?.saveData) return;
+  for (const m of h.modeles.slice(n + 1, n + 3)) { if (typeof m.fichier !== "string" || precharges.has(m.fichier)) continue; precharges.add(m.fichier); try { await (await fetch(m.fichier)).arrayBuffer(); } catch (e) { precharges.delete(m.fichier); return; } }
 }
 /** Carte d’un objet, avec sa miniature. */
 const urlsVignettes = [];
@@ -218,9 +242,16 @@ function remplirFiche(boite, def, fermer, liens) {
   boite.replaceChildren(el("div", { className: "fiche-haut" }, el("h2", { textContent: def.nom }), croix), f,
     ...(i.sous ? [el("p", { className: "sous", textContent: i.sous })] : []),
     ...(i.faits?.length ? [el("ul", { className: "faits" }, ...i.faits.map((t) => el("li", { textContent: t })))] : []),
+    ...(def.debut !== undefined && courante.audio ? [el("button", { className: "primaire passage", onclick: () => ecouterPassage(def, fermer) }, icone(LIRE), "Écouter ce passage (" + duree(def.debut) + ")")] : []),
     ...(i.texte?.length ? i.texte : ["Pas encore d’histoire pour cet objet. Ajoute-la avec « Modifier l’histoire »."]).map((t) => el("p", { textContent: t })),
     ...(i.sources?.length ? [sources] : []), ...(def.credit ? [el("p", { className: "sources", textContent: "Modèle 3D : " + def.credit })] : []));
   boite.scrollTop = 0;
+}
+/** Va au moment où l’histoire parle de cet objet, puis lance la lecture. */
+function ecouterPassage(def, fermer) {
+  const aller = () => { audio.currentTime = def.debut; majAudio(); };
+  if (audio.duration) aller(); else audio.addEventListener("loadedmetadata", aller, { once: true });
+  suivre = true; audio.play().catch(() => bulle("Ce fichier audio ne se lit pas sur cet appareil.")); fermer();
 }
 function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; }
 clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; });
@@ -229,8 +260,9 @@ function dessinerObjets() {
   $("h-vignettes").replaceChildren(...courante.modeles.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
 }
 function montrerVue(ar) {
+  suivre = true; dernierPassage = passage(); $("r-suivi").hidden = true;
   enPlace = false; actif = null; $("ra").hidden = false; $("zone3d").hidden = ar; $("ra").classList.add("sans-place"); fermerFiche(); $("r-cible").hidden = true;
-  $("r-carrousel").replaceChildren(...courante.modeles.map((d) => carte(d, () => RA.afficher(d))));
+  $("r-carrousel").replaceChildren(...courante.modeles.map((d) => carte(d, () => { suivre = passage() === d; RA.afficher(d); suivreHistoire(); })));
   $("r-carrousel").hidden = false; ouvrirCarrousel(false); ouvrirTuto(false); $("r-choisir").style.visibility = courante.modeles.length > 1 ? "" : "hidden";
   $("r-lire").style.visibility = courante.audio ? "" : "hidden";
   history.pushState({ depuisAppli: true, vue: true }, "");                  // le bouton « retour » ferme la vue, pas l’histoire
@@ -251,14 +283,14 @@ clic("b-ar", async () => {
     const session = RA.ouvrirAR($("ra"));
     // L’histoire démarre avec la réalité augmentée ; le bouton d’écoute la met en pause.
     lance = !!courante.audio && audio.paused; if (lance) audio.play().catch(() => {});
-    await session; montrerVue(true); RA.afficher(courante.modeles[0]);
+    await session; montrerVue(true); RA.afficher(passage() || courante.modeles[0]);
   } catch (e) {
     $("ra").hidden = true; aide(""); if (lance) audio.pause();
     const refus = e?.name === "NotAllowedError" || e?.name === "SecurityError";
     await demander("La réalité augmentée ne s’est pas lancée", refus ? "Autorise la caméra pour ce site, puis recommence." : "Vérifie que « Services Google Play pour la RA » est installé et à jour, puis recommence.\nDétail : " + (e?.message || e), "J’ai compris", "");
   } finally { $("b-ar").disabled = false; }
 });
-clic("b-3d", () => { montrerVue(false); RA.ouvrirApercu(); RA.afficher(courante.modeles[0]); });
+clic("b-3d", () => { montrerVue(false); RA.ouvrirApercu(); RA.afficher(passage() || courante.modeles[0]); });
 /** En RA, la fin de session du navigateur ferme l’interface ; en aperçu, on la ferme nous-mêmes. */
 function quitterVue() { const ar = $("zone3d").hidden; RA.fermer(); if (!ar) fermerVue(); }
 clic("r-quitter", quitterVue);
@@ -314,6 +346,7 @@ function majEdition() {
   $("e-apercu").hidden = !brouillon.couverture; if (brouillon.couverture) $("e-apercu").src = adresse(brouillon.couverture, urlsEdition);
   $("e-couv-info").textContent = brouillon.couverture ? "Image prête" : "Aucune image";
   $("e-audio-info").textContent = brouillon.audio ? (brouillon.audio.name || "Audio prêt") + (brouillon.audio.size ? " · " + poids(brouillon.audio.size) : "") : "Aucun fichier";
+  $("e-video-info").textContent = brouillon.video ? (brouillon.video.name || "Vidéo prête") + (brouillon.video.size ? " · " + poids(brouillon.video.size) : "") : "Aucun fichier";
   $("e-modeles").replaceChildren(...brouillon.modeles.map((m) => {
     const champ = (nom, valeur, fait, plus = {}) => el("label", {}, nom, el("input", { value: valeur, autocomplete: "off", oninput: (e) => fait(e.target.value), ...plus }));
     const nombre = (v) => (v ? String(v).replace(".", ",") : "");
@@ -336,6 +369,7 @@ async function reduire(f) {
 }
 clic("e-couv", async () => { const f = await choisirFichier("image/*"); if (!f) return; try { brouillon.couverture = await reduire(f); $("e-erreur").textContent = ""; majEdition(); } catch (e) { $("e-erreur").textContent = "Cette image ne s’ouvre pas. Choisis un JPG ou un PNG."; } });
 clic("e-audio", async () => { const f = await choisirFichier(AUDIO_ACCEPTE); if (f) { brouillon.audio = f; majEdition(); } });
+clic("e-video", async () => { const f = await choisirFichier("video/*,.mp4,.webm"); if (f) { brouillon.video = f; majEdition(); } });
 clic("e-ajout", async () => {
   // Android ne connaît pas toujours le type « .glb » : on laisse tout choisir, puis on vérifie.
   const f = await choisirFichier(""); if (!f) return;
@@ -363,7 +397,7 @@ async function telecharger(histoires, nom) {
   try {
     // Les fichiers du site sont recopiés dans la sauvegarde, pour qu’elle soit complète.
     const copie = async (s) => { if (typeof s !== "string") return s; const r = await fetch(s); if (!r.ok) throw new Error("fichier"); return r.blob(); };
-    const pleines = await Promise.all(histoires.map(async (h) => ({ ...h, couverture: await copie(h.couverture), audio: await copie(h.audio), modeles: await Promise.all(h.modeles.map(async (m) => ({ ...m, fichier: await copie(m.fichier), vignette: await copie(m.vignette), info: m.info && { ...m.info, image: await copie(m.info.image) } }))) })));
+    const pleines = await Promise.all(histoires.map(async (h) => ({ ...h, couverture: await copie(h.couverture), audio: await copie(h.audio), video: await copie(h.video), modeles: await Promise.all(h.modeles.map(async (m) => ({ ...m, fichier: await copie(m.fichier), vignette: await copie(m.vignette), info: m.info && { ...m.info, image: await copie(m.info.image) } }))) })));
     const u = URL.createObjectURL(D.exporter(pleines)); el("a", { href: u, download: nom + ".eden" }).click(); setTimeout(() => URL.revokeObjectURL(u), 60000);
   } catch (e) { bulle("Export impossible. Vérifie ta connexion, puis recommence."); }
 }

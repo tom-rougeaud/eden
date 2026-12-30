@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.3.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : afficher les modèles 3D, en réalité augmentée (WebXR) ou en simple aperçu, et les piloter au doigt.
@@ -12,12 +12,13 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 const DELAI_SECOURS = 5;         // s : sans surface trouvée, on propose de poser l’objet devant soi
 const DISTANCE_MAX = 8;          // m
 const GRAND = 1.8;               // m : au-delà, l’objet reste au sol quand il s’approche
+const PETIT = 0.5;               // m : en dessous, l’objet vient près de la personne pour rester visible
 const DUREE_ENTREE = 0.9;        // s : tour de présentation quand l’objet apparaît
 
 /* ===== SECTION : État ===== */
 let rendu = null, scene, camera, soleil, reticule, zone, gestes, prevenir = () => {};
 let active = null, enAR = false, session = null, sourceSol = null, demande = 0;
-let orbite = 2.5, tAttente = 0, surface = null, veutPoser = false, elan = 0, numero = 0, avant = 0;
+let orbite = 2.5, tAttente = 0, surface = null, socle = null, veutPoser = false, elan = 0, numero = 0, avant = 0;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
 
@@ -121,9 +122,9 @@ export async function afficher(def) {
   if (jeton !== numero || tour !== demande) { retirer(i); return; }
   const ancien = active; active = i; elan = 0; i.entree = calme.matches ? 0 : DUREE_ENTREE;
   if (!enAR) { i.lacet = profil(i); i.place = i.racine.visible = i.ombre.visible = true; orbite = 2.5; } else if (ancien?.place) {
-    i.sol = ancien.sol; i.repos = i.sol + (ancien.surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0); i.surTable = ancien.surTable;
-    i.racine.position.set(ancien.racine.position.x, i.repos, ancien.racine.position.z);
-    const c = camera.getWorldPosition(v1); i.lacet = Math.atan2(c.x - i.racine.position.x, c.z - i.racine.position.z) + profil(i);
+    // Un grand objet déplacé à la main emporte le socle ; un petit, venu près de la personne, le laisse en place.
+    if (ancien.max >= PETIT) { socle.x = ancien.racine.position.x; socle.z = ancien.racine.position.z; }
+    installer(i, socle);
     i.ancre = ancien.ancre; i.posAncre = ancien.posAncre; ancien.ancre = null; fixer(i);
   } else if (!ancien) { tAttente = 0; surface = null; }
   if (ancien) retirer(ancien);
@@ -137,20 +138,26 @@ function direTaille() { prevenir({ type: "taille", echelle: active.echelle }); }
 /** Angle qui présente le plus grand côté face à la personne. */
 function profil(i) { return i.dims.z > i.dims.x * 1.3 ? Math.PI / 2 : 0; }
 function rayon(i) { return (Math.hypot(i.dims.x, i.dims.z) / 2) * i.echelle; }
+/** Installe l’objet à son socle. Un petit objet se rapproche et monte vers le regard, sans changer de taille. */
+function installer(i, s) {
+  const cam = camera.getWorldPosition(v1), dir = v2.set(s.x - cam.x, 0, s.z - cam.z); let d = dir.length(); dir.normalize();
+  i.surTable = s.surTable; i.sol = s.sol; i.repos = s.sol + (s.surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
+  if (i.max < PETIT && !s.surTable && i.def.hauteur > 0) { d = Math.min(d, 0.4 + i.max * 1.4); i.repos = Math.max(i.repos, cam.y - 0.25 - i.dims.y / 2); }
+  i.racine.position.set(cam.x + dir.x * d, i.repos, cam.z + dir.z * d);
+  i.lacet = Math.atan2(-dir.x, -dir.z) + profil(i);
+}
 /** Présente l’objet au point visé, assez loin de la personne et tourné vers elle. */
 function presenter(i, point, surTable) {
   const cam = camera.getWorldPosition(v1), dir = v2.set(point.x - cam.x, 0, point.z - cam.z);
   if (dir.length() < 0.05) camera.getWorldDirection(dir).setY(0);
   const d = Math.max(dir.length(), surTable ? 0 : rayon(i) + 0.7); dir.normalize();
-  i.surTable = surTable; i.sol = point.y; i.repos = point.y + (surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
-  i.racine.position.set(cam.x + dir.x * d, i.repos, cam.z + dir.z * d);
-  i.lacet = Math.atan2(-dir.x, -dir.z) + profil(i);
+  socle = { x: cam.x + dir.x * d, z: cam.z + dir.z * d, sol: point.y, surTable }; installer(i, socle);
   i.racine.visible = i.ombre.visible = true;
 }
 /** Fixe l’objet dans la pièce et retient sa position de départ (pour le double appui). */
 function fixer(i) {
   i.place = i.racine.visible = i.ombre.visible = true; reticule.visible = false; veutPoser = false;
-  i.depart = { x: i.racine.position.x, z: i.racine.position.z, lacet: i.lacet };
+  i.depart = { x: i.racine.position.x, z: i.racine.position.z, lacet: i.lacet, repos: i.repos };
   try { navigator.vibrate?.(30); } catch (e) { /* facultatif */ }
 }
 /** À chaque image, avant la pose : l’objet suit le point visé au sol. */
@@ -178,7 +185,7 @@ function viser(frame, ref, dt) {
     if (trouve?.r.createAnchor) try { trouve.r.createAnchor().then((a) => { if (i === active) i.ancre = a; }).catch(() => {}); } catch (e) { /* ancres non gérées */ }
     return;
   }
-  reticule.visible = true; reticule.position.set(i.racine.position.x, i.sol + 0.005, i.racine.position.z);
+  reticule.visible = true; reticule.position.set(socle.x, i.sol + 0.005, socle.z);
   reticule.scale.setScalar(1.3 + Math.sin(tAttente * 5) * 0.15);
   // Position du rond à l’écran : la petite étiquette « Appuie » s’y accroche.
   v3.copy(reticule.position).project(camera);
@@ -190,7 +197,7 @@ function suivreAncre(i, frame, ref) {
   if (!p) return;
   if (i.posAncre) {
     v1.set(p.x, p.y, p.z).sub(i.posAncre);
-    i.racine.position.add(v1); i.sol += v1.y; i.repos += v1.y; i.depart.x += v1.x; i.depart.z += v1.z; i.posAncre.set(p.x, p.y, p.z);
+    i.racine.position.add(v1); i.sol += v1.y; i.repos += v1.y; i.depart.x += v1.x; i.depart.z += v1.z; i.depart.repos += v1.y; socle.x += v1.x; socle.z += v1.z; socle.sol += v1.y; i.posAncre.set(p.x, p.y, p.z);
   } else i.posAncre = new THREE.Vector3(p.x, p.y, p.z);
 }
 
@@ -234,7 +241,7 @@ function deplacer(dx, dy) {
 function remettre() {
   const i = active; elan = 0; i.tangage = 0; i.echelle = 1; i.entree = calme.matches ? 0 : DUREE_ENTREE;
   if (!enAR) { orbite = 2.5; i.lacet = profil(i); return; }
-  i.repos = i.sol + (i.surTable ? Math.min(i.def.hauteur || 0, 0.12) : i.def.hauteur || 0);
+  i.repos = i.depart.repos;
   i.racine.position.set(i.depart.x, i.repos, i.depart.z); i.lacet = i.depart.lacet; direTaille();
 }
 
