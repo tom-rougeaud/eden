@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.1.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -171,7 +171,7 @@ function majRA(m) {
   $("ra").classList.toggle("sans-place", !m.place);
   if (m.place) { $("r-cible").hidden = true; aide(""); }
   if (vientDePoser) precharger();
-  if (vientDePoser && !astuceVue) { astuceVue = true; aide(m.ar ? "Un doigt : tourner\nPincer : zoomer\nDeux doigts : déplacer\nDouble appui : remettre en place" : "Un doigt : tourner\nPincer : zoomer", 7000); }
+  if (vientDePoser && !astuceVue) { astuceVue = true; aide("Un doigt : tourner\nTouche la main pour voir tous les gestes", 6000); }
 }
 /** Télécharge les autres modèles à l’avance, un par un, pour qu’ils s’affichent tout de suite. */
 let precharge = null;
@@ -186,10 +186,25 @@ function carte(def, action) { const b = el("button", { className: "carte-objet",
 function marquer(id) { for (const b of $("r-carrousel").children) b.setAttribute("aria-pressed", String(b.dataset.id === id)); }
 function ouvrirCarrousel(ouvert) {
   if (ouvert === !$("r-carrousel").hidden) return;
-  $("r-carrousel").hidden = !ouvert; $("r-choisir").setAttribute("aria-expanded", String(ouvert)); $("r-choisir").textContent = ouvert ? "Fermer" : courante?.choix || "Choisir un objet";
+  $("r-carrousel").hidden = !ouvert; $("ra").classList.toggle("occupe", ouvert || !$("r-tuto").hidden); $("r-choisir").setAttribute("aria-expanded", String(ouvert)); $("r-choisir").textContent = ouvert ? "Fermer" : courante?.choix || "Choisir un objet";
   if (ouvert) $("r-carrousel").querySelector("[aria-pressed=true]")?.scrollIntoView({ inline: "center", block: "nearest" });
 }
-clic("r-choisir", () => ouvrirCarrousel($("r-carrousel").hidden));
+clic("r-choisir", () => { ouvrirTuto(false); ouvrirCarrousel($("r-carrousel").hidden); });
+
+/* ===== SECTION : Tutoriel des gestes ===== */
+/** Ouvre ou ferme le tutoriel. Il laisse la pièce visible : on peut essayer chaque geste en même temps. */
+function ouvrirTuto(ouvert) {
+  if (ouvert) {
+    ouvrirCarrousel(false); aide("");
+    const def = courante.modeles.find((m) => m.id === actif), image = def?.vignette ? adresse(def.vignette, urlsVignettes) : "images/icone.svg";
+    const gestes = [["tourner", 1, "Tourner", "Glisse un doigt"], ["zoomer", 2, "Zoomer", "Écarte deux doigts"], ["deplacer", 2, "Déplacer", "Glisse deux doigts"], ["remettre", 1, "Remettre en place", "Appuie deux fois"]].filter((g) => $("zone3d").hidden || g[0] !== "deplacer");
+    const croix = el("button", { className: "rond", onclick: () => ouvrirTuto(false) }, icone("M6 6l12 12M18 6L6 18")); croix.setAttribute("aria-label", "Fermer");
+    $("r-tuto").replaceChildren(el("div", { className: "tuto-haut" }, el("h2", { textContent: "Les gestes" }), croix),
+      el("div", { className: "gestes" }, ...gestes.map(([nom, doigts, titre, texte]) => el("div", { className: "geste " + nom }, el("div", { className: "scene-geste" }, el("img", { src: image, alt: "" }), ...Array.from({ length: doigts }, () => el("i"))), el("b", { textContent: titre }), el("small", { textContent: texte })))));
+  }
+  $("r-tuto").hidden = !ouvert; $("r-main").setAttribute("aria-expanded", String(ouvert)); $("ra").classList.toggle("occupe", ouvert || !$("r-carrousel").hidden);
+}
+clic("r-main", () => ouvrirTuto(true));
 
 /* ===== SECTION : Fiche d’un objet (photo, histoire, sources) ===== */
 const urlsFiche = [];
@@ -208,7 +223,7 @@ function remplirFiche(boite, def, fermer, liens) {
   boite.scrollTop = 0;
 }
 function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; }
-clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; });
+clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; });
 function dessinerObjets() {
   $("h-objets").hidden = !courante.modeles.length;
   $("h-vignettes").replaceChildren(...courante.modeles.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
@@ -216,7 +231,7 @@ function dessinerObjets() {
 function montrerVue(ar) {
   enPlace = false; actif = null; $("ra").hidden = false; $("zone3d").hidden = ar; $("ra").classList.add("sans-place"); fermerFiche(); $("r-cible").hidden = true;
   $("r-carrousel").replaceChildren(...courante.modeles.map((d) => carte(d, () => RA.afficher(d))));
-  $("r-carrousel").hidden = false; ouvrirCarrousel(false); $("r-choisir").style.visibility = courante.modeles.length > 1 ? "" : "hidden";
+  $("r-carrousel").hidden = false; ouvrirCarrousel(false); ouvrirTuto(false); $("r-choisir").style.visibility = courante.modeles.length > 1 ? "" : "hidden";
   $("r-lire").style.visibility = courante.audio ? "" : "hidden";
   history.pushState({ depuisAppli: true, vue: true }, "");                  // le bouton « retour » ferme la vue, pas l’histoire
 }

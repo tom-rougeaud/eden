@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.1.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : ranger les histoires dans l’appareil (IndexedDB), les exporter et les importer.

@@ -1,6 +1,6 @@
 {
   "name": "eden",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "description": "Lecteur d’histoires audio avec tags NFC et réalité augmentée. Auteur : Tom Rougeaud. Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic).",

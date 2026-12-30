@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Eden  ·  Version : 2.1.1  ·  Date : 30/12/2026
+  Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -79,10 +79,14 @@
   <p id="r-cible" hidden></p>
   <div id="r-bas">
     <div id="r-carrousel" hidden></div>
+    <section id="r-tuto" aria-label="Les gestes" hidden></section>
     <div class="r-barre">
       <button class="rond" id="r-lire" aria-label="Écouter"></button>
       <button class="primaire" id="r-choisir" aria-expanded="false" aria-controls="r-carrousel"></button>
-      <button class="rond" id="r-info" aria-label="Découvrir son histoire"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+      <div class="pile">
+        <button class="rond" id="r-main" aria-label="Voir les gestes" aria-expanded="false" aria-controls="r-tuto"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-.5V9.5a1.5 1.5 0 0 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5c-2 0-3.3-.8-4.5-2.5L5 14.8a1.5 1.5 0 0 1 2.4-1.8L8 13.8M5.5 7.5A4 4 0 0 1 5 5.5M13.7 4A4 4 0 0 1 14 6"/></svg></button>
+        <button class="rond" id="r-info" aria-label="Découvrir son histoire"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+      </div>
     </div>
   </div>
   <section id="r-fiche" aria-label="Histoire de l’objet" hidden></section>
@@ -137,7 +141,7 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Eden lit des histoires audio et fait apparaître leurs objets en 3D chez toi.</p>
-  <p>Version 2.1.1. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Version 2.2.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>

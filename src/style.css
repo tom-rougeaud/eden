@@ -1,5 +1,5 @@
 /*
- * Projet : Eden  ·  Version : 2.1.1  ·  Date : 30/12/2026
+ * Projet : Eden  ·  Version : 2.2.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -94,7 +94,24 @@ dialog ul { padding-left:20px; margin:0 0 12px; }
 .carte-objet[aria-pressed=true] { border-color:var(--sable); background:rgba(38,53,88,.94); }
 #h-objets { min-width:0; } #h-objets h3 { margin-top:10px; }
 .defile .carte-objet { background:var(--fond2); }
-.sans-place #r-info { visibility:hidden; }
+.sans-place .pile { visibility:hidden; }
+.pile { position:relative; }
+#r-main { position:absolute; bottom:calc(100% + 14px); left:0; }
+.occupe #r-main { display:none; }
+
+/* ===== SECTION : Tutoriel des gestes (doigts animés sur la miniature de l’objet) ===== */
+#r-tuto { width:min(440px,100%); justify-self:center; background:rgba(16,26,49,.92); border-radius:24px; padding:8px 12px 12px; }
+.tuto-haut { display:flex; justify-content:space-between; align-items:center; padding-left:6px; }
+.tuto-haut h2 { font-size:1.35rem; }
+.gestes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:4px; }
+.geste { background:var(--fond2); border-radius:18px; padding:8px 8px 10px; text-align:center; line-height:1.25; min-width:0; }
+.geste b { display:block; } .geste small { display:block; }
+.scene-geste { position:relative; height:76px; overflow:hidden; perspective:260px; }
+.scene-geste img { position:absolute; left:50%; top:50%; width:92px; height:58px; margin:-29px 0 0 -46px; object-fit:contain; }
+.scene-geste i { position:absolute; left:50%; top:50%; width:20px; height:20px; margin:-10px 0 0 -10px; border-radius:50%; background:var(--sable); border:3px solid #fff; }
+
+.zoomer i:nth-of-type(1) { transform:translate(-40px,14px); } .zoomer i:nth-of-type(2) { transform:translate(40px,-14px); }
+.deplacer i:nth-of-type(1) { transform:translate(-13px,16px); } .deplacer i:nth-of-type(2) { transform:translate(13px,16px); }
 
 /* ===== SECTION : Fiche d’un objet ===== */
 #r-fiche { position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px,100%); max-height:78%; overflow-y:auto; overscroll-behavior:contain; background:var(--fond2); border-radius:26px 26px 0 0; padding:0 20px calc(24px + var(--bas)); }
@@ -136,5 +153,21 @@ dialog h2 { font-size:1.6rem; }
   #histoire { max-width:1100px; display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:48px; align-items:center; padding:80px 32px 32px; }
   #h-couv { height:min(74dvh,560px); border-radius:28px; -webkit-mask:none; mask:none; } #h-corps { margin:0; padding:0; }
 }
-@media (max-height:480px) and (orientation:landscape) { #r-carrousel { justify-content:safe center; } .carte-objet { width:120px; padding:6px 10px; } #r-fiche { left:auto; right:0; transform:none; width:min(460px,60%); max-height:100%; border-radius:26px 0 0 26px; } }
-@media (prefers-reduced-motion:no-preference) { #histoire:not([hidden]) #h-corps { animation:monte .45s ease-out; } #r-fiche,#r-carrousel { animation:monte-ra .28s ease-out; } #r-info { animation:lueur 2.6s ease-in-out infinite; } @keyframes monte-ra { from { opacity:0; margin-bottom:-24px; } } @keyframes lueur { 50% { box-shadow:0 0 0 7px rgba(227,184,120,.22); } } @keyframes monte { from { opacity:0; transform:translateY(14px); } } }
+@media (max-height:480px) and (orientation:landscape) { .gestes { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); } #r-tuto { width:min(640px,100%); } .scene-geste { height:60px; } .carte-objet { width:120px; padding:6px 10px; } #r-fiche { left:auto; right:0; transform:none; width:min(460px,60%); max-height:100%; border-radius:26px 0 0 26px; } }
+@media (prefers-reduced-motion:no-preference) { #histoire:not([hidden]) #h-corps { animation:monte .45s ease-out; } #r-fiche,#r-carrousel { animation:monte-ra .28s ease-out; } #r-info { animation:lueur 2.6s ease-in-out infinite; } #r-tuto { animation:monte-ra .28s ease-out; }
+  .geste i, .geste img { animation:3s ease-in-out infinite; }
+  .tourner i { animation-name:g-glisse; } .tourner img { animation-name:g-tourne; }
+  .zoomer i:nth-of-type(1) { animation-name:g-gauche; } .zoomer i:nth-of-type(2) { animation-name:g-droite; } .zoomer img { animation-name:g-zoom; }
+  .deplacer i:nth-of-type(1) { animation-name:g-duo1; } .deplacer i:nth-of-type(2) { animation-name:g-duo2; } .deplacer img { animation-name:g-suit; }
+  .remettre i { animation-name:g-tape; } .remettre img { animation-name:g-remet; }
+  @keyframes g-glisse { 0%,100% { transform:translate(-44px,16px); } 50% { transform:translate(44px,16px); } }
+  @keyframes g-tourne { 0%,100% { transform:rotateY(-65deg); } 50% { transform:rotateY(65deg); } }
+  @keyframes g-gauche { 0%,100% { transform:translate(-12px,8px); } 50% { transform:translate(-52px,20px); } }
+  @keyframes g-droite { 0%,100% { transform:translate(12px,-8px); } 50% { transform:translate(52px,-20px); } }
+  @keyframes g-zoom { 0%,100% { transform:scale(.55); } 50% { transform:scale(1.35); } }
+  @keyframes g-duo1 { 0%,100% { transform:translate(-46px,20px); } 50% { transform:translate(18px,-4px); } }
+  @keyframes g-duo2 { 0%,100% { transform:translate(-20px,20px); } 50% { transform:translate(44px,-4px); } }
+  @keyframes g-suit { 0%,100% { transform:translate(-32px,8px) scale(.7); } 50% { transform:translate(32px,-14px) scale(.7); } }
+  @keyframes g-tape { 0%,30%,42%,54%,100% { transform:translate(0,14px) scale(1.25); opacity:.35; } 36%,48% { transform:translate(0,14px) scale(.8); opacity:1; } }
+  @keyframes g-remet { 0%,50% { transform:translate(22px,-12px) rotate(24deg) scale(.7); } 66%,92% { transform:none; } 100% { transform:translate(22px,-12px) rotate(24deg) scale(.7); } }
+  @keyframes monte-ra { from { opacity:0; margin-bottom:-24px; } } @keyframes lueur { 50% { box-shadow:0 0 0 7px rgba(227,184,120,.22); } } @keyframes monte { from { opacity:0; transform:translateY(14px); } } }
