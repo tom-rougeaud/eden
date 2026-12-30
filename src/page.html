@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+  Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -69,6 +69,7 @@
     <button id="b-video" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Voir la vidéo</span></button>
     <button id="b-3d" hidden>Voir en 3D, sans caméra</button>
     <p class="doux" id="h-note" hidden></p>
+    <section id="h-persos" hidden><h3>Les personnages</h3><div class="defile" id="h-visages"></div></section>
     <section id="h-objets" hidden><h3>À découvrir</h3><div class="defile" id="h-vignettes"></div></section>
     <details class="doux" id="h-sources"><summary>Crédits des modèles 3D</summary><p id="h-credits"></p></details>
   </div>
@@ -115,8 +116,8 @@
   <header id="j-tete" hidden><img src="images/edens-war.svg" alt="Eden’s War"><div class="j-compte"><b id="j-score">0</b><small>points</small></div><div class="j-compte"><b id="j-chrono">30</b><small>secondes</small></div><div id="j-combo" data-n="1"><span><i id="j-jauge"></i></span><b id="j-multi">×1</b></div></header>
   <div id="j-boss" hidden><b>Général Taupe</b><span><i id="j-pv"></i></span></div>
   <p id="j-message" role="status" aria-live="assertive"></p>
-  <section id="j-repere" class="j-panneau" aria-label="Repérage des murs"><p class="j-chiffre"><b id="j-distance">– m</b><span id="j-murs"></span></p><p id="j-consigne" role="status" aria-live="polite"></p><details><summary>Comment ça marche ?</summary><ol><li>Fais un pas de côté : le téléphone compare les images et calcule la distance.</li><li>Vise un mur, à hauteur des yeux. Le cercle se remplit.</li><li>Le mur se couvre d’un quadrillage doré : il est reconnu.</li><li>Tourne-toi vers le mur suivant.</li></ol></details><button class="primaire" id="j-suite" hidden>Choisir une arme</button><button id="j-dehors">Jouer sans mur, ou dehors</button></section>
-  <section id="j-choix" class="j-panneau" aria-label="Choix de l’arme" hidden><div class="j-titre"><h2 id="j-nom"></h2><button class="rond" id="j-info" aria-label="Découvrir cette arme"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div><div id="j-armes"></div><div id="j-durees" role="group" aria-label="Durée"><button data-s="30">30 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button></div><button class="primaire" id="j-go">Commencer</button></section>
+  <section id="j-repere" class="j-panneau" aria-label="Marquage des murs"><p class="j-chiffre"><span><b id="j-distance">– m</b><small id="j-unite"></small></span><span id="j-murs"></span></p><p id="j-consigne" role="status" aria-live="polite"></p><div class="j-coins"><button class="primaire" id="j-coin" hidden>Placer le 1ᵉʳ coin</button><button id="j-annuler" hidden>Annuler</button><button id="j-separer" hidden>Mur séparé</button></div><button class="primaire" id="j-suite" hidden>Choisir une arme</button><details id="j-comment"><summary>Comment ça marche ?</summary><ol><li>Vise le sol et avance d’un pas : un cercle doré apparaît.</li><li>Pose le cercle au pied du mur, dans un coin. Touche « Placer ».</li><li>Pose-le dans l’autre coin. Le mur se dresse, bien plat.</li><li>Continue avec le mur d’à côté, ou choisis ton arme.</li></ol><p>Un meuble cache le pied du mur ? Vise là où le mur toucherait le sol.</p></details><button id="j-dehors">Jouer sans mur, ou dehors</button></section>
+  <section id="j-choix" class="j-panneau" aria-label="Choix de l’arme" hidden><div class="j-titre"><h2 id="j-nom"></h2><button class="rond" id="j-info" aria-label="Découvrir cette arme"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div><div id="j-armes"></div><div id="j-durees" role="group" aria-label="Durée"><button data-s="30">30 s</button><button data-s="60">60 s</button><button data-s="90">90 s</button></div><div id="j-niveaux" role="group" aria-label="Difficulté" hidden><button data-n="facile">Facile</button><button data-n="normal">Normal</button><button data-n="difficile">Difficile</button></div><div class="j-lancer"><button id="j-persos" hidden>Personnages 3D</button><button class="primaire" id="j-go">Commencer</button></div></section>
   <div id="j-bas" hidden><button id="j-recharger" aria-label="Recharger"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10a8 8 0 1 0 .6 4"/></svg><span id="j-balles"></span></button><button class="primaire" id="j-feu">Tirer</button></div>
   <section id="j-fiche" class="fiche-jeu" aria-label="Histoire de l’arme" hidden></section>
   <section id="j-fin" aria-label="Résultat" hidden><img src="images/edens-war.svg" alt="Eden’s War"><h2 id="f-titre"></h2><p id="f-score"></p><dl><div><dt>Cibles</dt><dd id="f-touches"></dd></div><div><dt>Précision</dt><dd id="f-precision"></dd></div><div><dt>Tir le plus loin</dt><dd id="f-loin"></dd></div><div><dt>Meilleur combo</dt><dd id="f-combo"></dd></div><div><dt>Record</dt><dd id="f-record"></dd></div></dl><button class="primaire" id="f-rejouer">Rejouer</button><button id="f-arme">Changer d’arme</button><button class="discret" id="f-quitter">Quitter</button></section>
@@ -172,9 +173,9 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Le QG d’Eden réunit des histoires audio et des jeux. Les objets apparaissent en 3D chez toi.</p>
-  <p><b>Taupe Gun :</b> le général Taupe et le champ de bataille ont été dessinés pour l’appli.</p>
-  <p><b>Eden’s War :</b> les cibles sont en bois. Les distances sont mesurées par le téléphone, à quelques centimètres près sur un bon mur. Les mires sont inspirées des vraies.</p>
-  <p>Version 2.7.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p><b>Taupe Gun :</b> le général Taupe et le champ de bataille ont été dessinés pour l’appli. Les soldats sont des modèles de Sketchfab, dont les insignes ont parfois été retirés.</p>
+  <p><b>Eden’s War :</b> les cibles sont en bois. Le téléphone mesure la hauteur du sol ; tu marques les coins des murs, et il calcule les distances. Les mires sont inspirées des vraies.</p>
+  <p>Version 2.8.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>

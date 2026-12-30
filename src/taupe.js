@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : le terrain de « Taupe Gun ». Des soldats jaillissent de trous d’obus ; le général Taupe, le boss, sort en fin de partie.
@@ -9,10 +9,17 @@ import { lireGlb, liberer } from "./ra.js";
 
 /* ===== SECTION : Réglages ===== */
 /* Trous : écart latéral (multiplié selon la largeur de l’écran) et distance (m). Le trou 4 est celui du boss. */
-const TROUS = [[-0.62, 2.9], [0.5, 2.7], [-1.12, 4.7], [0.02, 4.3], [1.12, 4.7], [-1.55, 6.9], [0, 6.6], [1.55, 6.9]], TROU_BOSS = 6;
+const TROUS = [[-0.62, 2.9], [0.5, 2.7], [-1.12, 4.7], [0.02, 4.3], [1.12, 4.7], [-1.55, 6.9], [0, 6.6], [1.55, 6.9], [-2.6, 9.6], [-0.85, 9.9], [0.95, 9.4], [2.7, 10], [-1.9, 13], [0.1, 13.4], [2, 12.8]], TROU_BOSS = 6;
+const TRANCHEE = 16.2;                         // m : tranchée du fond, où des soldats passent en courant
 const CACHE = -1.95, SORTI = -0.78;            // m : hauteur des pieds quand le soldat est caché, puis sorti (buste visible)
 const SOLDATS = [["masque", 1], ["fantassin", 1], ["milicien", 1], ["commando", 1.2], ["assaut", 1.4], ["tacticien", 1.4]];      // nom du fichier, coefficient de points
-const PV_BOSS = 28;
+/* Difficulté : temps passé dehors, soldats en même temps, taille des zones de tir, vie du boss (secondes de tir), gilets, coureurs, feintes. */
+export const NIVEAUX = {
+  facile: { temps: 1, nombre: 2, zone: 1, boss: 3.4, gilet: false, coureur: 0, feinte: 0, loin: 0.8 },
+  normal: { temps: 0.7, nombre: 3, zone: 0.8, boss: 5, gilet: true, coureur: 0.2, feinte: 0.12, loin: 1.3 },
+  difficile: { temps: 0.5, nombre: 4, zone: 0.62, boss: 6.4, gilet: true, coureur: 0.32, feinte: 0.24, loin: 1.7 },
+};
+const GILETS = ["commando", "assaut", "tacticien"];      // un tir au corps ne suffit pas : il en faut deux, ou un tir à la tête
 const m3 = (c, r = 0.95, plus = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, ...plus });
 const hasard = (a, b) => a + Math.random() * (b - a);
 
@@ -38,7 +45,7 @@ const SAC = new THREE.SphereGeometry(0.17, 12, 8).scale(1.25, 0.55, 0.8);
 
 /* ===== SECTION : Le général Taupe (boss, dessiné par calcul) ===== */
 /** Une énorme taupe hideuse : dents de travers, verrues, œil crevé, cigare et casquette d’opérette. */
-function batirBoss() {
+export function batirBoss() {
   const g = new THREE.Group(), tete = new THREE.Group(), poil = m3(0x3b3029, 1), rose = m3(0xb5737a, 0.55), ongle = m3(0xd9c9a4, 0.5), noir = m3(0x14110f, 0.4), or = m3(0xc79a4b, 0.35, { metalness: 0.8 }), drap = m3(0x4d5a3c, 0.9), rouge = m3(0x8f2f28, 0.8);
   const boule = (r, x, y, z, m, sx = 1, sy = 1, sz = 1, vers = g) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); vers.add(o); return o; };
   // Pelage hirsute : la surface du corps et de la tête est bosselée.
@@ -77,13 +84,16 @@ export function creerChamp(scene, camera, fx) {
     g.position.set(x, 0, -d); scene.add(g); return { g, x, d, r, perso: null, parti: 0 };
   });
   // Barbelés, poteaux, caisses et murs brisés : ils donnent la profondeur.
-  for (let i = -5; i <= 5; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.25, 0.09), bois); p.position.set(i * 1.5, 0.55, -11.4 - (i % 2) * 0.3); p.rotation.z = Math.sin(i * 7) * 0.16; scene.add(p); }
-  for (const y of [0.35, 0.7, 1.02]) { const pts = []; for (let i = 0; i <= 330; i++) { const a = i * 0.75; pts.push(new THREE.Vector3(-8 + i * 0.0485, y + Math.sin(a) * 0.07, -11.4 + Math.cos(a) * 0.07)); } scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x2b2524 }))); }
-  for (const [x, z, l, h, a] of [[-6.6, -13.5, 3.2, 2.6, 0.2], [6.9, -14.5, 4, 3.4, -0.25], [1.8, -17, 3, 2.2, 0.05]]) { const s = new THREE.Shape(); s.moveTo(-l / 2, 0); s.lineTo(-l / 2, h * 0.8); s.lineTo(-l * 0.28, h); s.lineTo(-l * 0.1, h * 0.66); s.lineTo(l * 0.12, h * 0.78); s.lineTo(l * 0.24, h * 0.38); s.lineTo(l / 2, h * 0.3); s.lineTo(l / 2, 0); const t = new THREE.Path(); t.moveTo(-l * 0.32, h * 0.3); t.lineTo(-l * 0.32, h * 0.58); t.lineTo(-l * 0.17, h * 0.58); t.lineTo(-l * 0.17, h * 0.3); s.holes.push(t); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.35, bevelEnabled: false }), m3(0x7b5b4c, 1)); m.position.set(x, 0, z); m.rotation.y = a; scene.add(m); }
-  for (const [x, z, a] of [[-3.6, -7.2, 0.4], [-3.3, -7.9, -0.1], [3.7, -9.7, 0.7]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.55, 0.55), m3(0x5c5a3a, 0.9)); c.position.set(x, 0.27, z); c.rotation.y = a; scene.add(c); }
+  for (let i = -5; i <= 5; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.25, 0.09), bois); p.position.set(i * 2.6, 0.55, -18.4 - (i % 2) * 0.3); p.rotation.z = Math.sin(i * 7) * 0.16; scene.add(p); }
+  for (const y of [0.35, 0.7, 1.02]) { const pts = []; for (let i = 0; i <= 330; i++) { const a = i * 0.75; pts.push(new THREE.Vector3(-13.5 + i * 0.082, y + Math.sin(a) * 0.07, -18.4 + Math.cos(a) * 0.07)); } scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x2b2524 }))); }
+  for (const [x, z, l, h, a] of [[-7.6, -20, 4.4, 3.8, 0.2], [8.4, -21, 5.4, 4.6, -0.25], [1.8, -23, 4, 3.2, 0.05]]) { const s = new THREE.Shape(); s.moveTo(-l / 2, 0); s.lineTo(-l / 2, h * 0.8); s.lineTo(-l * 0.28, h); s.lineTo(-l * 0.1, h * 0.66); s.lineTo(l * 0.12, h * 0.78); s.lineTo(l * 0.24, h * 0.38); s.lineTo(l / 2, h * 0.3); s.lineTo(l / 2, 0); const t = new THREE.Path(); t.moveTo(-l * 0.32, h * 0.3); t.lineTo(-l * 0.32, h * 0.58); t.lineTo(-l * 0.17, h * 0.58); t.lineTo(-l * 0.17, h * 0.3); s.holes.push(t); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.35, bevelEnabled: false }), m3(0x7b5b4c, 1)); m.position.set(x, 0, z); m.rotation.y = a; scene.add(m); }
+  for (const [x, z, a] of [[-3.9, -7.9, 0.4], [-3.6, -8.6, -0.1], [4.6, -8.3, 0.7]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.55, 0.55), m3(0x5c5a3a, 0.9)); c.position.set(x, 0.27, z); c.rotation.y = a; scene.add(c); }
+
+  // Tranchée du fond : un long parapet de sacs qui cache les jambes des coureurs.
+  { const fosse = new THREE.Mesh(new THREE.PlaneGeometry(26, 1.5).rotateX(-Math.PI / 2), noir); fosse.position.set(0, 0.008, -TRANCHEE); scene.add(fosse); const n = 3 * 62, rang = new THREE.InstancedMesh(SAC, toile2, n), o = new THREE.Object3D(); for (let i = 0; i < n; i++) { const e = i % 3, k = Math.floor(i / 3); o.position.set(-12.6 + k * 0.41 + (e % 2) * 0.2, 0.1 + e * 0.17, -TRANCHEE + 0.95 + Math.sin(k * 1.7) * 0.06); o.rotation.set(0, Math.sin(k * 5.1 + e) * 0.22, 0); o.updateMatrix(); rang.setMatrixAt(i, o.matrix); } scene.add(rang); }
 
   /* ----- Personnages ----- */
-  const persos = [], boss = batirBoss(); scene.add(boss.g); let fusil = null, ferme = false, prochaine = 0, etatBoss = null, bossVus = 0, tFumee = 0;
+  const persos = [], boss = batirBoss(); scene.add(boss.g); let fusil = null, ferme = false, prochaine = 0, etatBoss = null, bossVus = 0, tFumee = 0, N = NIVEAUX.normal, pvBoss = 28, dernierCoureur = 0;
   async function chargerPersos() {
     try { fusil = (await lireGlb("modeles/soldats/stg-leger.glb")).scene; const b = new THREE.Box3().setFromObject(fusil), c = b.getCenter(new THREE.Vector3()), h = b.max.y - b.min.y; fusil.position.sub(c); const k = new THREE.Group(); k.add(fusil); k.scale.setScalar(0.9 / h); fusil = k; } catch (e) { fusil = null; }
     await Promise.all(SOLDATS.map(async ([nom, coef]) => {
@@ -99,24 +109,33 @@ export function creerChamp(scene, camera, fx) {
   /** Écarte les trous quand l’écran est large, et recule un peu la caméra quand il est étroit. */
   function ajuster(aspect) { const k = Math.min(2, Math.max(1, aspect * 1.35)); trous.forEach((t) => { t.g.position.x = t.x * k; }); camera.position.set(0, 2.75, aspect < 0.55 ? 1.05 : 0.9); camera.fov = aspect > 1 ? 50 : 60; }
   function surgir(avancement) {
+    if (Math.random() < N.coureur && performance.now() - dernierCoureur > 2500 && courir()) return;
     const libres = trous.filter((t, i) => !t.perso && !(etatBoss && (i === TROU_BOSS || i === 3))), dispo = persos.filter((p) => !p.trou); if (!libres.length || !dispo.length) return;
-    const t = libres[Math.floor(Math.random() * libres.length)], p = dispo[Math.floor(Math.random() * dispo.length)]; Object.assign(p, { trou: t, etat: "monte", age: 0, reste: hasard(1.5, 2) - avancement * 0.85, phase: Math.random() * 6 }); t.perso = p; p.g.visible = true; p.g.rotation.set(0, Math.atan2(camera.position.x - t.g.position.x, camera.position.z - t.g.position.z) + hasard(-0.25, 0.25), 0); p.g.scale.setScalar(1);
+    // Les trous lointains sortent plus souvent quand le niveau monte.
+    let tirage = Math.random() * libres.reduce((s, t) => s + poids(t), 0); const t = libres.find((x) => (tirage -= poids(x)) < 0) || libres[0], p = dispo[Math.floor(Math.random() * dispo.length)]; Object.assign(p, { trou: t, etat: "monte", age: 0, reste: (hasard(1.5, 2) - avancement * 0.75) * N.temps + t.d * 0.02, phase: Math.random() * 6, vie: N.gilet && GILETS.includes(p.nom) ? 2 : 1, feinte: Math.random() < N.feinte }); if (p.feinte) p.reste = 0.12; t.perso = p; p.g.visible = true; p.g.rotation.set(0, Math.atan2(camera.position.x - t.g.position.x, camera.position.z - t.g.position.z) + hasard(-0.25, 0.25), 0); p.g.scale.setScalar(1);
     fx.terre(t.g.position, 5); fx.son.surgit(t.g.position);
   }
+  const poids = (t) => (t.d > 8 ? N.loin : 1);
+  /** Un soldat traverse la tranchée du fond en courant : seul son buste dépasse. */
+  function courir() {
+    const p = persos.find((x) => !x.trou && x.nom !== "tacticien"); if (!p) return false; const s = Math.random() < 0.5 ? -1 : 1; dernierCoureur = performance.now();
+    Object.assign(p, { trou: { g: { position: new THREE.Vector3(-s * 5.4, 0, -TRANCHEE) }, d: TRANCHEE, perso: null }, etat: "court", age: 0, sens: s, phase: 0, vie: 1 }); p.g.visible = true; p.g.scale.setScalar(1); p.g.rotation.set(0.12, s * 1.2, 0); p.g.position.set(-s * 5.4, -0.62, -TRANCHEE); return true;
+  }
   function cacher(p) { p.trou.perso = null; p.trou = null; p.g.visible = false; }
-  function appelerBoss() { etatBoss = { etat: "alerte", age: 0, pv: PV_BOSS, choc: 0 }; bossVus++; for (const i of [3, TROU_BOSS]) if (trous[i].perso) trous[i].perso.reste = 0; fx.message("Le général Taupe !", 1400); fx.son.boss(); fx.vie(1); }
+  function appelerBoss() { etatBoss = { etat: "alerte", age: 0, pv: pvBoss, choc: 0 }; bossVus++; for (const i of [3, TROU_BOSS]) if (trous[i].perso) trous[i].perso.reste = 0; fx.message("Le général Taupe !", 1400); fx.son.boss(); fx.vie(1); }
   function finirBoss(vaincu) { etatBoss = null; boss.g.visible = false; fx.vie(null); if (!vaincu) fx.bossParti(); }
 
   /** Fait vivre le terrain. « jeu » est vrai pendant la partie, « a » avance de 0 à 1. */
   function vivre(dt, jeu, a) {
     if (jeu) {
-      prochaine -= dt; const n = persos.filter((p) => p.trou).length; if ((prochaine <= 0 && n < 2 + Math.floor(a * 2.6)) || (!n && prochaine < 0.4)) { surgir(a); prochaine = hasard(0.5, 0.95) - a * 0.3; }
+      prochaine -= dt; const n = persos.filter((p) => p.trou).length; if ((prochaine <= 0 && n < N.nombre + Math.floor(a * 2.6)) || (!n && prochaine < 0.4)) { surgir(a); prochaine = (hasard(0.5, 0.95) - a * 0.3) * (0.4 + N.temps * 0.6); }
       if (!etatBoss && ((bossVus === 0 && a > 0.52) || (bossVus === 1 && a > 0.88 && fx.longue()))) appelerBoss();
     }
     for (const p of persos) {
       if (!p.trou) continue; p.age += dt; const x = p.trou.g.position;
       if (p.etat === "vole") { p.v.y -= 9 * dt; p.g.position.addScaledVector(p.v, dt); p.g.rotation.x += p.tour * dt; p.g.rotation.z += p.tour * 0.6 * dt; p.g.scale.setScalar(Math.max(0.01, 1 - p.age / 0.75)); if (p.age > 0.72) cacher(p); continue; }
-      let h; if (p.etat === "monte") { const k = Math.min(1, p.age / 0.24); h = CACHE + (SORTI - CACHE) * (1 - Math.pow(1 - k, 3) * Math.cos(k * 5)); if (k === 1) { p.etat = "dehors"; p.age = 0; } } else if (p.etat === "dehors") { h = SORTI + Math.sin(p.age * 5 + p.phase) * 0.025; p.g.rotation.z = Math.sin(p.age * 3.2 + p.phase) * 0.07; if (p.age > p.reste || !jeu) { p.etat = "descend"; p.age = 0; } } else { const k = Math.min(1, p.age / 0.2); h = SORTI + (CACHE - SORTI) * k * k; if (k === 1) { p.trou.parti = performance.now(); if (jeu) fx.filou(); cacher(p); continue; } }
+      if (p.etat === "court") { const q = p.g.position; q.x += p.sens * dt * 3.1; q.y = -0.62 + Math.abs(Math.sin(p.age * 9)) * 0.09; p.g.rotation.z = Math.sin(p.age * 9) * 0.05; if (Math.abs(q.x) > 5.6 || !jeu) cacher(p); continue; }
+      let h; if (p.etat === "monte") { const k = Math.min(1, p.age / 0.24); h = CACHE + (SORTI - CACHE) * (1 - Math.pow(1 - k, 3) * Math.cos(k * 5)); if (k === 1) { p.etat = "dehors"; p.age = 0; } } else if (p.etat === "attend") { h = CACHE; if (p.age > 0.45) { p.etat = "monte"; p.age = 0; p.reste = 0.9 * N.temps + 0.25; fx.terre(x, 4); } } else if (p.etat === "dehors") { h = SORTI + Math.sin(p.age * 5 + p.phase) * 0.025; p.g.rotation.z = Math.sin(p.age * 3.2 + p.phase) * 0.07; if (p.age > p.reste || !jeu) { p.etat = "descend"; p.age = 0; } } else { const k = Math.min(1, p.age / 0.2); h = SORTI + (CACHE - SORTI) * k * k; if (k === 1) { p.trou.parti = performance.now(); const feinte = p.feinte, t = p.trou; if (jeu && !feinte) fx.filou(); if (feinte && jeu) { Object.assign(p, { etat: "attend", age: 0, feinte: false }); continue; } cacher(p); continue; } }
       p.g.position.set(x.x, h, x.z);
     }
     if (etatBoss) {
@@ -133,16 +152,16 @@ export function creerChamp(scene, camera, fx) {
   function chercher(o, dir) {
     let choix = null; const garder = (x) => { if (x.d && (!choix || x.d < choix.d)) choix = x; };
     if (etatBoss && boss.g.visible && etatBoss.etat !== "descend") { const p = boss.g.position; garder({ boss: true, tete: true, d: proche(o, dir, p.x, p.y + 2.1, p.z + 0.4, 0.85) }); garder({ boss: true, d: proche(o, dir, p.x, p.y + 1, p.z, 1) }); }
-    for (const p of persos) { if (!p.trou || p.etat === "vole" || p.g.position.y < CACHE + 0.35) continue; const q = p.g.position, d = proche(o, dir, q.x, q.y + 1.63, q.z, 0.2); if (d) garder({ p, tete: true, d }); else for (const y of [1.36, 1.1]) if (q.y + y > 0.02) garder({ p, d: proche(o, dir, q.x, q.y + y, q.z, 0.36) }); }
+    for (const p of persos) { if (!p.trou || p.etat === "vole" || p.g.position.y < CACHE + 0.35) continue; const q = p.g.position, d = proche(o, dir, q.x, q.y + 1.63, q.z, (0.2 + q.z * -0.004) * N.zone); if (d) garder({ p, tete: true, d }); else for (const y of [1.36, 1.1]) if (q.y + y > 0.02) garder({ p, d: proche(o, dir, q.x, q.y + y, q.z, (0.36 + q.z * -0.004) * N.zone) }); }
     if (choix) return choix;
     if (dir.y < -0.01) { const d = -o.y / dir.y; if (d < 30) return { d, n: new THREE.Vector3(0, 1, 0), parti: trous.some((t) => performance.now() - t.parti < 550 && v.copy(o).addScaledVector(dir, d).distanceTo(t.g.position) < 1.6) }; } return { d: 30 };
   }
   /** Applique un tir réussi. Renvoie les points de base, ou 0 si le boss a encore de la vie. */
   function toucher(vu, degats, dir) {
-    if (vu.boss) { const b = etatBoss; b.pv -= degats * (vu.tete ? 1.3 : 1); b.choc = 1; fx.vie(Math.max(0, b.pv / PV_BOSS)); fx.son.grogne(); if (b.pv > 0) return { points: 15, centre: boss.g.position.clone().setY(1.6) }; const c = boss.g.position.clone().setY(1.2); finirBoss(true); fx.boum(c, 2.6); setTimeout(() => fx.boum(c.clone().add(new THREE.Vector3(0.6, 0.6, 0.3)), 1.8), 160); setTimeout(() => fx.boum(c.clone().add(new THREE.Vector3(-0.7, 0.2, 0.2)), 1.8), 320); return { points: 600, centre: c, fin: true }; }
-    const p = vu.p, c = p.g.position.clone(); c.y += 1.2; p.etat = "vole"; p.age = 0; p.v = new THREE.Vector3(dir.x * 2 + hasard(-1, 1), 5.6, dir.z * 2.5); p.tour = hasard(7, 12) * (Math.random() < 0.5 ? -1 : 1); fx.boum(c, 1); return { points: (vu.tete ? 60 : 30) * p.coef * (1 + p.trou.d / 20), tete: vu.tete, centre: c };
+    if (vu.boss) { const b = etatBoss; b.pv -= degats * (vu.tete ? 1.3 : 1); b.choc = 1; fx.vie(Math.max(0, b.pv / pvBoss)); fx.son.grogne(); if (b.pv > 0) return { points: 15, centre: boss.g.position.clone().setY(1.6) }; const c = boss.g.position.clone().setY(1.2); finirBoss(true); fx.boum(c, 2.6); setTimeout(() => fx.boum(c.clone().add(new THREE.Vector3(0.6, 0.6, 0.3)), 1.8), 160); setTimeout(() => fx.boum(c.clone().add(new THREE.Vector3(-0.7, 0.2, 0.2)), 1.8), 320); return { points: Math.round(170 * N.boss), centre: c, fin: true }; }
+    const p = vu.p, c = p.g.position.clone(); c.y += 1.2; if (!vu.tete && p.vie > 1) { p.vie--; p.phase += 2; fx.son.gilet(c); return { points: 5, centre: c, gilet: true }; } p.etat = "vole"; p.age = 0; p.v = new THREE.Vector3(dir.x * 2 + hasard(-1, 1), 5.6, dir.z * 2.5); p.tour = hasard(7, 12) * (Math.random() < 0.5 ? -1 : 1); fx.boum(c, 1); return { points: (vu.tete ? 60 : 30) * p.coef * (1 + p.trou.d / 9), tete: vu.tete, centre: c };
   }
-  function vider() { persos.forEach((p) => { if (p.trou) cacher(p); }); trous.forEach((t) => { t.parti = 0; }); etatBoss = null; bossVus = 0; prochaine = 0.2; boss.g.visible = false; fx.vie(null); }
+  function vider(niveau, puissance) { if (niveau) { N = NIVEAUX[niveau]; pvBoss = N.boss * puissance; } persos.forEach((p) => { if (p.trou) cacher(p); }); trous.forEach((t) => { t.parti = 0; }); etatBoss = null; bossVus = 0; prochaine = 0.2; boss.g.visible = false; fx.vie(null); }
   function fermer() { ferme = true; persos.forEach((p) => liberer(p.g)); boss.g.traverse((o) => o.geometry?.dispose()); sol.material.map.dispose(); }
-  return { ajuster, vivre, chercher, toucher, vider, fermer, pret, nombre: () => persos.length, appelerBoss, etat: () => ({ boss: etatBoss && { etat: etatBoss.etat, pv: etatBoss.pv }, persos: persos.map((p) => [p.nom, p.etat]), cibles: persos.filter((p) => p.trou && p.etat === "dehors").map((p) => p.g.position.toArray()), bossPos: boss.g.visible ? boss.g.position.toArray() : null }) };
+  return { niveau: () => N, pvBoss: () => pvBoss, ajuster, vivre, chercher, toucher, vider, fermer, pret, nombre: () => persos.length, appelerBoss, etat: () => ({ boss: etatBoss && { etat: etatBoss.etat, pv: etatBoss.pv }, persos: persos.map((p) => [p.nom, p.etat]), cibles: persos.filter((p) => p.trou && (p.etat === "dehors" || p.etat === "court")).map((p) => p.g.position.toArray()), bossPos: boss.g.visible ? boss.g.position.toArray() : null }) };
 }

@@ -1201,8 +1201,243 @@
    "resume": "Des soldats jaillissent des trous d’obus. Tire avant qu’ils ne replongent, et prépare-toi : le général Taupe arrive.",
    "couverture": "histoires/taupe-gun/couverture.jpg",
    "logo": "images/taupe-gun.svg",
-   "regles": "Touche un soldat dès que son buste sort du trou. La tête rapporte le double.\nSi tu tires dans le vide, tu perds des points et ta jauge de combo baisse.\nPour le général Taupe, tire encore et encore : il a une barre de vie.",
-   "modeles": [],
+   "regles": "Touche un soldat dès que son buste sort du trou. La tête rapporte le double.\nLes soldats lointains rapportent plus. Un gilet arrête la première balle : vise la tête.\nSi tu tires dans le vide, tu perds des points et ta jauge de combo baisse.\nPour le général Taupe, tire encore et encore : il a une barre de vie.",
+   "modeles": [
+    {
+     "id": "p-fantassin",
+     "nom": "Le fantassin allemand",
+     "fichier": "modeles/soldats/fantassin-entier.glb",
+     "vignette": "modeles/vignettes/p-fantassin.webp",
+     "taille": 1.8,
+     "credit": "WW2 German Wehrmacht Soldier par Tactical_Gamer (Sketchfab), CC BY 4.0, insignes retirés",
+     "info": {
+      "sous": "Allemagne, 1935 – 1945 · tenue historique",
+      "faits": [
+       "Nation : Allemagne",
+       "Époque : Seconde Guerre mondiale",
+       "Casque : Stahlhelm, en acier",
+       "Couleur : feldgrau, un gris-vert"
+      ],
+      "texte": [
+       "C’est la tenue du simple soldat à pied de l’armée allemande, la Wehrmacht. La veste, appelée Feldbluse, a quatre grandes poches plaquées sur le devant.",
+       "Des bretelles de cuir en forme de Y passent sur les épaules. Elles tiennent le ceinturon, avec les cartouches, la gourde, le sac à pain et la boîte du masque à gaz.",
+       "Au fil de la guerre, l’Allemagne manque de tissu et de temps. La veste devient de plus en plus simple à coudre.",
+       "Dans l’appli, les insignes du modèle ont été retirés."
+      ],
+      "sources": [
+       [
+        "Wikipedia : Uniforms of the German Army",
+        "https://en.wikipedia.org/wiki/Uniforms_of_the_German_Army_(1935%E2%80%931945)"
+       ],
+       [
+        "History of War",
+        "https://www.historyofwar.org/articles/weapons_german_army_equipment.html"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-milicien",
+     "nom": "Le garde Hlinka",
+     "fichier": "modeles/soldats/milicien-entier.glb",
+     "vignette": "modeles/vignettes/p-milicien.webp",
+     "taille": 1.8,
+     "credit": "WW2 -Soldier par Pixel (Sketchfab), CC BY 4.0, insignes retirés",
+     "info": {
+      "sous": "Slovaquie, 1938 – 1945 · tenue historique",
+      "faits": [
+       "Nation : Slovaquie",
+       "Époque : 1938 à 1945",
+       "Unité : la garde Hlinka, une milice",
+       "Tenue : uniforme noir, calot, hautes bottes"
+      ],
+      "texte": [
+       "L’auteur du modèle l’indique : c’est un membre de la garde Hlinka. Ce n’était pas une armée, mais la milice du parti au pouvoir en Slovaquie, un État allié à l’Allemagne nazie.",
+       "Son nom vient d’Andrej Hlinka, un homme politique slovaque mort en 1938. Ses membres portaient un uniforme noir.",
+       "En 1942, cette milice a aidé à arrêter et à déporter des dizaines de milliers de Juifs slovaques. C’est un crime. On en parle pour ne pas l’oublier.",
+       "Le brassard uni et la plaque lisse du calot viennent de l’appli : les vrais insignes ont été effacés."
+      ],
+      "sources": [
+       [
+        "Page du modèle",
+        "https://sketchfab.com/3d-models/ww2-soldier-cfaa6e4bae134662988ac7190b8b3e5d"
+       ],
+       [
+        "Yad Vashem",
+        "https://www.yadvashem.org/odot_pdf/Microsoft%20Word%20-%206416.pdf"
+       ],
+       [
+        "Musée de l’Holocauste, Washington",
+        "https://encyclopedia.ushmm.org/content/en/article/the-holocaust-in-slovakia"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-masque",
+     "nom": "Le soldat de l’atome",
+     "fichier": "modeles/soldats/masque-entier.glb",
+     "vignette": "modeles/vignettes/p-masque.webp",
+     "taille": 1.8,
+     "credit": "A.B.C. Soldier (low poly) par Götz von Berlichingen (Sketchfab), CC BY 4.0",
+     "info": {
+      "sous": "Personnage fictif · uchronie, vers 1945 – 1950",
+      "faits": [
+       "Nation : Allemagne imaginaire",
+       "Époque : fin de la guerre, réinventée",
+       "Inspiré par : le jeu Hearts of Iron IV",
+       "A.B.C. : atomique, biologique, chimique"
+      ],
+      "texte": [
+       "Ce soldat n’a jamais existé. Son auteur l’a créé pour une modification du jeu de stratégie Hearts of Iron IV. Il imagine une guerre qui aurait continué avec des armes atomiques.",
+       "Il mélange le vrai et le faux. Le casque et le masque à gaz ressemblent à du matériel allemand de 1940. La combinaison claire contre les radiations, elle, est inventée.",
+       "Une histoire qui change le passé s’appelle une uchronie. Avec « et si… ? », on imagine un autre monde."
+      ],
+      "sources": [
+       [
+        "Page du modèle",
+        "https://sketchfab.com/3d-models/abc-soldier-low-poly-813f1b7ea16b41b79c8b9378516e5dc6"
+       ],
+       [
+        "Masque GM38",
+        "https://gasmaskandrespirator.fandom.com/wiki/GM38"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-commando",
+     "nom": "Le commando de nuit",
+     "fichier": "modeles/soldats/commando-entier.glb",
+     "vignette": "modeles/vignettes/p-commando.webp",
+     "taille": 1.8,
+     "credit": "Realistic Swat police officer 3d model par BlenderMaster (Sketchfab), CC BY 4.0",
+     "info": {
+      "sous": "Style États-Unis, depuis 2010 environ · tenue moderne",
+      "faits": [
+       "Nation : plutôt États-Unis",
+       "Époque : aujourd’hui",
+       "Lunettes : quatre tubes de vision nocturne",
+       "Champ de vision : 97 degrés, contre 40 d’habitude"
+      ],
+      "texte": [
+       "L’auteur l’appelle « policier du SWAT ». Son équipement fait pourtant penser aux forces spéciales de l’armée : camouflage à taches vertes et brunes, gilet lourd et casque à rails.",
+       "Le plus étonnant est sur son casque : quatre petits tubes. Ce sont des lunettes de vision nocturne panoramiques. Avec deux tubes, on voit la nuit comme à travers un rouleau de papier. Avec quatre, on voit aussi sur les côtés.",
+       "Ces lunettes sont connues depuis l’opération contre Oussama ben Laden, en mai 2011. On les croise depuis dans beaucoup de films et de jeux vidéo."
+      ],
+      "sources": [
+       [
+        "Page du modèle",
+        "https://sketchfab.com/3d-models/realistic-swat-police-officer-3d-model-1d942be40a0d431789387524e8d62272"
+       ],
+       [
+        "L3Harris",
+        "https://www.l3harris.com/all-capabilities/ground-panoramic-night-vision-goggle"
+       ],
+       [
+        "Gizmodo",
+        "https://gizmodo.com/the-four-eyed-night-vision-goggles-that-helped-take-dow-1654543721"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-assaut",
+     "nom": "Le policier du SWAT",
+     "fichier": "modeles/soldats/assaut.glb",
+     "vignette": "modeles/vignettes/p-assaut.webp",
+     "taille": 1.8,
+     "credit": "SWAT with M4 par Jiaxing, d’après Mateusz Woliński (Sketchfab), CC BY 4.0",
+     "info": {
+      "sous": "États-Unis, depuis 1967 · inspiré des jeux vidéo",
+      "faits": [
+       "Nation : États-Unis",
+       "Époque : aujourd’hui",
+       "Unité : SWAT, police",
+       "Arme : carabine M4"
+      ],
+      "texte": [
+       "SWAT veut dire « armes et tactiques spéciales ». Ce sont des policiers entraînés pour les situations très dangereuses, comme une prise d’otages. En France, le RAID et le GIGN font un travail proche.",
+       "La première équipe connue naît à Los Angeles en 1967. Presque toutes les grandes villes américaines ont ensuite créé la leur.",
+       "L’auteur a rangé son modèle avec le mot-clé « Counter-Strike ». Ce jeu, né en 1999, oppose des policiers d’élite à des terroristes. Le personnage est donc surtout un clin d’œil au jeu vidéo."
+      ],
+      "sources": [
+       [
+        "Page du modèle",
+        "https://sketchfab.com/3d-models/swat-with-m4-d9f90f73acf34a2f938548384e6d3665"
+       ],
+       [
+        "Police de Los Angeles",
+        "https://lapdonline.org/?p=39131"
+       ],
+       [
+        "Valve",
+        "https://developer.valvesoftware.com/wiki/Counter-Strike"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-tacticien",
+     "nom": "Le soldat russe moderne",
+     "fichier": "modeles/soldats/tacticien.glb",
+     "vignette": "modeles/vignettes/p-tacticien.webp",
+     "taille": 1.8,
+     "credit": "Soldier Full Tactical Gear par DanlyVostok (Sketchfab), CC BY 4.0",
+     "info": {
+      "sous": "Russie, depuis 2013 environ · tenue moderne",
+      "faits": [
+       "Nation : Russie, écrite sur son gilet",
+       "Époque : années 2010 et 2020",
+       "Casque audio : il protège les oreilles",
+       "Couleur : vert olive"
+      ],
+      "texte": [
+       "L’auteur ne donne pas de pays. Mais regarde l’étiquette sur sa poitrine : « РОССИЯ » veut dire « Russie » en russe.",
+       "Son équipement rappelle celui des soldats russes d’aujourd’hui. Depuis 2013, leur armée remplace son vieux matériel par un ensemble moderne nommé Ratnik, « le guerrier ».",
+       "Les lunettes et la cagoule cachent son visage. Le casque audio coupe le bruit des tirs, mais laisse passer les voix.",
+       "C’est un personnage de jeu : il ne copie pas exactement une unité réelle."
+      ],
+      "sources": [
+       [
+        "Page du modèle",
+        "https://sketchfab.com/3d-models/soldier-full-tactical-gear-850593a8c7114c188395ba1849a66eb9"
+       ],
+       [
+        "Wikipedia : Ratnik",
+        "https://en.wikipedia.org/wiki/Ratnik_(program)"
+       ],
+       [
+        "Wikipedia : casque 6B47",
+        "https://en.wikipedia.org/wiki/6B47_helmet"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p-taupe",
+     "nom": "Le général Taupe",
+     "fichier": "general-taupe",
+     "vignette": "modeles/vignettes/p-taupe.webp",
+     "taille": 2.4,
+     "credit": "dessiné par calcul pour l’appli",
+     "info": {
+      "sous": "Personnage fictif · né dans Le QG d’Eden",
+      "faits": [
+       "Nation : le royaume du dessous",
+       "Époque : aucune",
+       "Signe particulier : un œil crevé",
+       "Point faible : la tête"
+      ],
+      "texte": [
+       "Le général Taupe n’existe dans aucun livre d’histoire. Il a été inventé pour ce jeu. Son nom mélange le jeu de la taupe des fêtes foraines et le titre du film Top Gun.",
+       "Sa casquette trop petite, ses épaulettes dorées et ses médailles se moquent des dictateurs qui adoraient les beaux uniformes. Charlie Chaplin avait eu la même idée dans son film Le Dictateur, en 1940.",
+       "Une vraie taupe, elle, est inoffensive. Elle est presque aveugle, mange des vers de terre et ne fume pas le cigare."
+      ],
+      "sources": []
+     }
+    }
+   ],
    "armes": [
     {
      "id": "glock-mains",
@@ -1275,7 +1510,8 @@
      "chargeur": 15,
      "sens": 1
     }
-   ]
+   ],
+   "choix": "Choisir un personnage"
   }
  ],
  "arsenal": [

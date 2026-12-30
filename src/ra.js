@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : afficher les modèles 3D, en réalité augmentée (WebXR) ou en simple aperçu, et les piloter au doigt.
@@ -93,9 +93,11 @@ export function liberer(objet) {
     for (const m of [o.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) { v.dispose(); v.source?.data?.close?.(); } m.dispose(); }
   });
 }
+/** Modèles dessinés par calcul, sans fichier : le nom remplace l’adresse. */
+const FABRIQUES = new Map(); export function fabriquer(nom, f) { FABRIQUES.set(nom, f); }
 /** Fabrique une instance : racine (position du bas) > orient (rotation autour du centre) > modèle. */
 async function creerInstance(def) {
-  const g = await lireGlb(def.fichier), objet = g.scene;
+  const g = FABRIQUES.has(def.fichier) ? { scene: FABRIQUES.get(def.fichier)(), animations: [] } : await lireGlb(def.fichier), objet = g.scene;
   const b = new THREE.Box3().setFromObject(objet), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
   const brut = Math.max(t.x, t.y, t.z) || 1, k = (def.taille || brut) / brut;
   const cadre = new THREE.Group(); cadre.scale.setScalar(k); objet.position.sub(c); cadre.add(objet);

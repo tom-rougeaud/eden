@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -7,6 +7,7 @@
 import * as D from "./donnees.js";
 import * as RA from "./ra.js";
 import * as JEU from "./jeu.js";
+import { batirBoss } from "./taupe.js";
 
 /* ===== SECTION : Outils ===== */
 const $ = (id) => document.getElementById(id);
@@ -102,7 +103,7 @@ function ouvrirHistoire(h) {
   $("h-credits").textContent = h.modeles.filter((m) => m.credit).map((m) => "3D : " + m.credit).join("\n"); $("h-sources").hidden = !$("h-credits").textContent; dessinerObjets();
   $("b-ar").hidden = !(h.modeles.length && arPossible); $("b-3d").hidden = !h.modeles.length;
   $("b-video").hidden = !h.video;
-  $("b-3d").className = arPossible ? "" : "primaire"; $("b-3d").textContent = arPossible ? "Voir en 3D, sans caméra" : "Voir en 3D";
+  $("b-3d").className = arPossible || jeu ? "" : "primaire"; $("b-3d").textContent = jeu ? "Voir les personnages en 3D" : arPossible ? "Voir en 3D, sans caméra" : "Voir en 3D"; $("b-ar").className = jeu ? "" : "primaire"; $("b-ar").querySelector("span").textContent = jeu ? "Personnages en réalité augmentée" : "Lancer la réalité augmentée";
   $("h-note").hidden = !(jeu ? chezMoi : h.modeles.length) || arPossible !== false; $("h-note").textContent = "La réalité augmentée demande Chrome sur un téléphone ou une tablette Android compatible.";
   $("o-supprimer").hidden = !locales.includes(h); document.title = h.titre + " — Le QG d’Eden";
   try { navigator.mediaSession.metadata = new MediaMetadata({ title: h.titre, artist: "Le QG d’Eden", artwork: h.couverture ? [{ src: new URL($("h-image").src, location.href).href }] : [] }); } catch (e) { /* facultatif */ }
@@ -338,6 +339,7 @@ function fermerFiche() { $("r-fiche").hidden = true; $("r-bas").hidden = false; 
 clic("r-info", () => { const d = courante.modeles.find((m) => m.id === actif); if (!d) return; ouvrirCarrousel(false); ouvrirTuto(false); remplirFiche($("r-fiche"), d, fermerFiche, false); $("r-bas").hidden = true; aide(""); $("r-fiche").hidden = false; if (cine) { reprendre = !video.paused; video.pause(); } });
 function dessinerObjets() {
   const objets = courante.type === "jeu" ? armesDe(courante).map((a) => a.modele) : courante.modeles; $("h-objets").hidden = !objets.length; $("h-objets").querySelector("h3").textContent = courante.type === "jeu" ? "Les armes du jeu" : "À découvrir";
+  const persos = courante.type === "jeu" ? courante.modeles : []; $("h-persos").hidden = !persos.length; $("h-visages").replaceChildren(...persos.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
   $("h-vignettes").replaceChildren(...objets.map((d) => carte(d, () => { remplirFiche($("d-fiche"), d, () => $("d-fiche").close(), true); $("d-fiche").showModal(); })));
 }
 function montrerVue(ar) {
@@ -371,6 +373,7 @@ clic("b-ar", async () => {
     await demander("La réalité augmentée ne s’est pas lancée", refus ? "Autorise la caméra pour ce site, puis recommence." : "Vérifie que « Services Google Play pour la RA » est installé et à jour, puis recommence.\nDétail : " + (e?.message || e), "J’ai compris", "");
   } finally { $("b-ar").disabled = false; }
 });
+RA.fabriquer("general-taupe", () => { const g = batirBoss().g; g.visible = true; return g; });
 clic("b-3d", () => { montrerVue(false); RA.ouvrirApercu(); RA.afficher(passage() || courante.modeles[0]); });
 /** En RA, la fin de session du navigateur ferme l’interface ; en aperçu, on la ferme nous-mêmes. */
 function quitterVue() { const ar = $("zone3d").hidden; RA.fermer(); if (!ar) fermerVue(); }
@@ -385,7 +388,7 @@ JEU.brancherJeu();
 /** Réunit les réglages du jeu et les modèles déjà présents dans les histoires. */
 const armesDe = (h) => { const modeles = [...arsenal, ...publiees.flatMap((x) => x.modeles)]; return h.armes.map((a) => ({ ...a, modele: modeles.find((m) => m.id === a.id) })).filter((a) => a.modele); };
 function optionsJeu() {
-  return { armes: armesDe(courante), titre: courante.titre, logo: courante.logo, carte, lire: D.lire, ecrire: D.ecrire, taire, fiche: (boite, def, fermer) => remplirFiche(boite, def, fermer, false), surFin() { taire(); if (history.state?.vue) { ignorerRetour = true; history.back(); } } };
+  return { armes: armesDe(courante), titre: courante.titre, logo: courante.logo, carte, lire: D.lire, ecrire: D.ecrire, taire, personnages: courante.modeles.length ? () => setTimeout(() => $("b-3d").click(), 350) : null, fiche: (boite, def, fermer) => remplirFiche(boite, def, fermer, false), surFin() { taire(); if (history.state?.vue) { ignorerRetour = true; history.back(); } } };
 }
 clic("b-jouer", async () => {
   $("b-jouer").disabled = true;

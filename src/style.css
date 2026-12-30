@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  */
@@ -205,7 +205,12 @@ dialog h2 { font-size:1.6rem; }
 .fleche { position:absolute; top:50%; margin-top:-28px; width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:var(--sable); color:var(--encre); pointer-events:none; } #j-gauche { left:10px; } #j-droite { right:10px; } .fleche svg { width:34px; height:34px; stroke-width:3; }
 .j-titre { display:flex; justify-content:space-between; align-items:center; gap:10px; } #jeu .j-titre .rond { position:static; }
 #h-regles { white-space:pre-line; }
-#jeu.taupe #j-feu { display:none; } #jeu.taupe #j-mire { width:min(30vw,30vh,150px); }
+#jeu.taupe #j-feu { display:none; } #jeu.taupe #j-mire { width:34px; }
+#j-niveaux { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; } #j-niveaux [aria-pressed=true] { background:var(--texte); color:var(--nuit); } #j-niveaux[hidden] { display:none; } #j-niveaux button,#j-durees button { padding-left:6px; padding-right:6px; }
+.j-lancer { display:flex; gap:8px; } .j-lancer button { flex:1 1 0; min-width:0; padding-left:8px; padding-right:8px; }
+@media (max-height:640px) and (orientation:portrait) { .taupe #j-tete.seul { display:none; } .taupe #j-choix { gap:8px; padding:12px; } }
+@media (max-height:480px) and (orientation:landscape) { .taupe #j-choix { max-width:760px; grid-template-columns:1fr 1fr; align-content:center; column-gap:16px; } .taupe #j-choix .j-titre { grid-column:1; } .taupe #j-armes { grid-column:1; grid-row:2/5; align-items:center; } .taupe #j-durees { grid-column:2; grid-row:1; align-self:center; } .taupe #j-niveaux { grid-column:2; grid-row:2; } .taupe .j-lancer { grid-column:2; grid-row:3; } }
+.j-coins { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .j-coins #j-coin,.j-coins > :only-child { grid-column:1/-1; } #j-coin:disabled { opacity:.45; } .j-chiffre small { font-size:1rem; font-weight:700; color:var(--doux); padding-left:8px; }
 #j-pops .perte { color:#ffb3a1; }
 #jeu.perdu::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle,transparent 45%,rgba(168,46,34,.6)); opacity:0; }
 #j-boss { position:absolute; top:calc(118px + var(--haut)); left:50%; transform:translateX(-50%); width:min(320px,calc(100% - 32px)); padding:7px 14px 10px; border-radius:18px; background:var(--verre); text-align:center; pointer-events:none; } #j-boss b { font:italic 600 1.125rem/1.3 var(--titre); } #j-boss span { display:block; height:12px; border-radius:99px; overflow:hidden; background:rgba(238,241,248,.2); } #j-pv { display:block; height:100%; background:linear-gradient(90deg,#8f2f28,#d9634a); transform-origin:0 50%; transition:transform .15s; }

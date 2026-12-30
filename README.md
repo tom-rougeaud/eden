@@ -10,8 +10,8 @@ Le QG d’Eden réunit des histoires et des jeux. Un tag NFC ouvre une histoire 
 - Fiche de chaque objet : photo, histoire et sources.
 - Les objets suivent le récit : l’arme affichée change avec l’histoire.
 - Vidéo facultative en plein écran : les modèles 3D s’affichent par-dessus, au bon moment, et se tournent au doigt.
-- **Eden’s War**, jeu de tir en réalité augmentée : murs repérés par le téléphone, cibles en bois qui se cassent, distances mesurées, 32 armes, combo, chrono et record. Les murs reconnus se couvrent d’un quadrillage. Il se joue aussi dehors, sans mur.
-- **Taupe Gun**, jeu de réflexes au doigt : des soldats jaillissent de trous d’obus, un boss arrive en fin de partie. Dix armes, dont quatre avec des mains animées.
+- **Eden’s War**, jeu de tir en réalité augmentée : murs marqués par la personne (deux coins au sol suffisent, le mur est toujours plat), cibles en bois qui se cassent, distances mesurées, 32 armes, combo, chrono et record. Les murs marqués se couvrent d’un quadrillage. Il se joue aussi dehors, sans mur.
+- **Taupe Gun**, jeu de réflexes au doigt : des soldats jaillissent de trous d’obus, un boss arrive en fin de partie. Dix armes, dont quatre avec des mains animées. Trois niveaux de difficulté, soldats lointains, gilets pare-balles. Galerie 3D des sept personnages, avec leur histoire (époque, nation, réel ou fictif).
 - Fiche de chaque arme, lue à voix haute par l’appareil.
 - Création d’histoires sur l’appareil (MP3, image, modèles `.glb`), écriture du tag NFC, export et import.
 - Aucun compte, aucun traceur : les fichiers ajoutés restent sur l’appareil.

@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.7.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : le moteur commun aux deux jeux de tir. « Taupe Gun » : on tire au doigt sur des soldats qui jaillissent de trous.
@@ -9,15 +9,13 @@
 import * as THREE from "three";
 import { moteur, liberer } from "./ra.js";
 import { chargerArme } from "./arme.js";
-import { creerChamp } from "./taupe.js";
+import { creerChamp, NIVEAUX } from "./taupe.js";
 import { dessinerMire, LUNETTES } from "./mires.js";
 import * as Son from "./sons.js";
 import { construirePiece } from "./piece.js";
 
 /* ===== SECTION : Réglages du jeu ===== */
-const MURS_MINI = 4, MURS_MAXI = 26;          // emplacements repérés
-const ECART_MURS = 0.45;                      // m entre deux emplacements
-const PRES = 0.7, LOIN = 7;                   // m : distances acceptées pour un mur
+const ECART_MURS = 0.55, HAUT_MUR = 2.4;      // m : écart entre deux cibles, hauteur du quadrillage
 const BAS = 0.75, HAUTE = 1.85;               // m au-dessus du sol : ni trop bas, ni trop haut
 const OEIL = 1.45;                            // m : hauteur supposée du téléphone quand le sol n’est pas encore trouvé
 /* Tailles des cibles : rayon (m), coefficient de points, fréquence. Plus c’est petit, plus ça rapporte. */
@@ -39,14 +37,15 @@ const GENRES = {
 
 /* ===== SECTION : État ===== */
 const $ = (id) => document.getElementById(id);
-let M = null, scene = null, camera, options = null, session = null, sourceMur = null, virtuel = false, ouvert = false;
+let M = null, scene = null, camera, options = null, session = null, sourceSol = null, virtuel = false, ouvert = false;
 let etat = "", murs = [], cibles = [], debris = [], trous = [], arme = null, armeDef = null, chargementArme = 0, avant = 0;
 let restant = 0, dureePartie = 30, prochaine = 0, dernierTir = 0, appuie = false, balles = 0, rechargeFin = 0, reculY = 0, reculX = 0, compte = 0, dernierTic = 0;
-let combo = 1, jauge = 0, comboMax = 1, secousse = 0, decor = null, pans = [], plans = new Map(), tPlans = 0;
+let combo = 1, jauge = 0, comboMax = 1, secousse = 0, decor = null, pans = [];
+let niveaux = [], coins = [], coin = null, cible3 = null, viseCoin = null, colle = "", attente = 0, curseur = null, brouillon = null, piquetCoin = null, derniereImage = null;      // marquage des murs
 let sol = null, dehors = false, tPortee = 0;
 let champ = null, pointe = { x: 0, y: -0.05 };      // terrain de Taupe Gun, et point visé au doigt (de -1 à 1)
-let serie = 0;
-let score = 0, tirs = 0, touches = 0, plusLoin = 0, stable = null, tRepere = 0, regard = { x: 0, y: 0 };
+let serie = 0, niveau = "normal";
+let score = 0, tirs = 0, touches = 0, plusLoin = 0, regard = { x: 0, y: 0 };
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), q2 = new THREE.Vector3(), q1 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), q4 = new THREE.Quaternion(), HAUT = new THREE.Vector3(0, 1, 0);
 const metres = (d) => d.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " m";
 
@@ -91,7 +90,7 @@ function preparerFormes() {
     faces: [face(false), face(true)].map((map) => [bois, new THREE.MeshStandardMaterial({ map, roughness: 0.7 }), bois]),
     plan: new THREE.PlaneGeometry(1, 1), ombre: new THREE.MeshBasicMaterial({ map: halo([[0, "rgba(0,0,0,.55)"], [0.72, "rgba(0,0,0,.38)"], [1, "rgba(0,0,0,0)"]]), transparent: true, depthWrite: false }),
     eclat: new THREE.BoxGeometry(0.03, 0.008, 0.012), morceaux: decouper(), pied: new THREE.CylinderGeometry(0.016, 0.02, 1, 12).translate(0, -0.5, 0), poussiere: new THREE.MeshStandardMaterial({ color: 0x9a8f7c, roughness: 1 }), trou: new THREE.MeshBasicMaterial({ map: halo([[0, "rgba(10,10,14,1)"], [0.3, "rgba(20,18,20,.95)"], [0.42, "rgba(190,180,165,.6)"], [1, "rgba(190,180,165,0)"]]), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
-    repere: new THREE.RingGeometry(0.045, 0.06, 40), or: new THREE.MeshBasicMaterial({ color: 0xe3b878, transparent: true, opacity: 0.95 }),
+    cercleSol: new THREE.RingGeometry(0.085, 0.11, 48).rotateX(-Math.PI / 2), pointSol: new THREE.CircleGeometry(0.02, 24).rotateX(-Math.PI / 2), poteauCoin: new THREE.CylinderGeometry(0.008, 0.008, 2.4, 10).translate(0, 1.2, 0), or: new THREE.MeshBasicMaterial({ color: 0xe3b878, transparent: true, opacity: 0.95 }),
     flamme: new THREE.SpriteMaterial({ map: halo([[0, "rgba(255,250,225,1)"], [0.3, "rgba(255,205,120,.9)"], [1, "rgba(255,140,50,0)"]]), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }),
     fumee: new THREE.SpriteMaterial({ map: halo([[0, "rgba(205,205,205,.5)"], [0.45, "rgba(180,180,180,.24)"], [1, "rgba(160,160,160,0)"]]), transparent: true, depthWrite: false }),
     etincelle: new THREE.SpriteMaterial({ map: halo([[0, "rgba(255,244,214,1)"], [0.35, "rgba(255,190,90,.9)"], [1, "rgba(255,120,30,0)"]]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
@@ -107,26 +106,27 @@ function preparerScene() {
   M = moteur(); preparerFormes();
   scene = new THREE.Scene(); scene.environment = M.environnement; camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.02, 60);
   const s = new THREE.DirectionalLight(0xffffff, 1.5); s.position.set(1, 3, 2); scene.add(s);
-  murs = []; cibles = []; debris = []; trous = []; arme = null; armeDef = null; sol = null; dehors = false; decor = null; pans = []; plans = new Map(); tPlans = 0; combo = comboMax = 1; jauge = secousse = 0; regard = { x: 0, y: 0 }; reculX = reculY = 0; appuie = false; stable = null; tRepere = 0;
+  murs = []; cibles = []; debris = []; trous = []; arme = null; armeDef = null; sol = null; dehors = false; decor = null; pans = []; niveaux = []; coins = []; coin = cible3 = viseCoin = null; colle = ""; attente = 0; combo = comboMax = 1; jauge = secousse = 0; regard = { x: 0, y: 0 }; reculX = reculY = 0; appuie = false;
+  curseur = new THREE.Group(); curseur.add(new THREE.Mesh(formes.cercleSol, formes.or), new THREE.Mesh(formes.pointSol, formes.or)); brouillon = creerPan(); piquetCoin = new THREE.Mesh(formes.poteauCoin, formes.or); curseur.visible = brouillon.visible = piquetCoin.visible = false; scene.add(curseur, piquetCoin);
 }
 /** Lance le jeu chez soi, avec la caméra. À appeler depuis un toucher. */
 export async function jouerAR(o) {
   options = o; Son.reveillerSons();
-  const s = await navigator.xr.requestSession("immersive-ar", { requiredFeatures: ["hit-test"], optionalFeatures: ["dom-overlay", "anchors", "depth-sensing", "plane-detection"], domOverlay: { root: $("jeu") }, depthSensing: { usagePreference: ["cpu-optimized"], dataFormatPreference: ["luminance-alpha", "unsigned-short", "float32"] } });
+  const s = await navigator.xr.requestSession("immersive-ar", { requiredFeatures: ["hit-test"], optionalFeatures: ["dom-overlay", "anchors"], domOverlay: { root: $("jeu") } });
   try {
     preparerScene(); virtuel = false;
     s.addEventListener("end", () => { session = null; terminer(); });
     await M.rendu.xr.setSession(s);
     const vue = await s.requestReferenceSpace("viewer");
-    // On demande aussi les plans : les murs unis n’ont pas assez de détails pour les simples points.
-    try { sourceMur = await s.requestHitTestSource({ space: vue, entityTypes: ["plane", "point"] }); } catch (e) { sourceMur = await s.requestHitTestSource({ space: vue }); }
+    // Seules les grandes surfaces à plat nous intéressent : elles donnent la hauteur du sol.
+    try { sourceSol = await s.requestHitTestSource({ space: vue, entityTypes: ["plane"] }); } catch (e) { sourceSol = await s.requestHitTestSource({ space: vue }); }
   } catch (e) { try { await s.end(); } catch (x) { /* déjà fermée */ } throw e; }
   session = s; demarrer();
 }
 /** Version sans caméra : une salle en 3D, on vise en glissant le doigt. */
 export function jouerVirtuel(o) {
   options = o; Son.reveillerSons(); preparerScene(); virtuel = true;
-  const y0 = -1.5; decor = construirePiece(y0, (p, n) => ajouterMur(p, n, null, true)); scene.add(decor);
+  const y0 = -1.5; decor = construirePiece(y0, ajouterMur); scene.add(decor);
   sol = y0; demarrer(); allerChoix();
 }
 function demarrer() {
@@ -140,118 +140,98 @@ export function quitter() { if (session) session.end().catch(() => {}); else ter
 /** Range tout : appelée une seule fois, quelle que soit la façon de sortir. */
 function terminer() {
   if (!ouvert) return;
-  ouvert = false; etat = ""; appuie = false; sourceMur = null; chargementArme++; M.rendu.setAnimationLoop(null); if (arme) liberer(arme.groupe);
+  ouvert = false; etat = ""; appuie = false; sourceSol = derniereImage = null; chargementArme++; M.rendu.setAnimationLoop(null); if (arme) liberer(arme.groupe);
   champ?.fermer(); champ = null; scene.background = null; scene.clear(); Son.musique(null); $("j-boss").hidden = true; $("j-fiche").hidden = true; options.taire?.(); $("jeu").classList.remove("feu", "presse", "perdu", "taupe"); murs = []; cibles = []; debris = []; trous = []; arme = null; M.zone.hidden = true; $("jeu").hidden = true; $("j-pops").replaceChildren(); options.surFin();
 }
 function dimensionner() { if (!ouvert || !virtuel) return; M.rendu.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; if (champ) champ.ajuster(camera.aspect); else camera.fov = innerWidth > innerHeight ? 50 : 68; camera.updateProjectionMatrix(); }
 addEventListener("resize", dimensionner);
 
 /* ===== SECTION : Repérage des murs ===== */
+/*
+ * Méthode : le téléphone reconnaît très bien le sol, mais mal les murs unis. On lui demande donc seulement la hauteur du sol.
+ * La personne vise ensuite le bas du mur, dans un coin, puis dans l’autre. Le mur se dresse entre ces deux points : il est toujours plat et vertical.
+ */
 /** Ajoute un emplacement de cible : un point du mur et sa direction (la « normale », qui sort du mur). */
-function ajouterMur(p, n, resultat, discret) {
-  const m = { p, n, ancre: null, posAncre: null, occupe: false, repere: null };
-  if (!discret) {
-    poserRepere(m); Son.mur(); try { navigator.vibrate?.(20); } catch (e) { /* facultatif */ }
-    // L’ancre garde l’emplacement collé au vrai mur quand la personne marche.
-    if (resultat?.createAnchor) try { resultat.createAnchor().then((a) => { m.ancre = a; }).catch(() => {}); } catch (e) { /* ancres non gérées */ }
-  }
-  murs.push(m); if (!discret) etendrePan(m);
-}
-/* ----- Murs visibles ----- */
-/** Range l’emplacement dans un mur déjà connu (même direction, même profondeur) ou en crée un, puis agrandit son quadrillage. */
-function etendrePan(m) {
-  let pan = pans.find((x) => x.n.dot(m.n) > 0.95 && Math.abs(v3.subVectors(m.p, x.p).dot(x.n)) < 0.15);
-  if (!pan) { pan = { n: m.n.clone(), p: m.p.clone(), g: 0, d: 0, objet: new THREE.Group() }; pan.objet.add(new THREE.Mesh(new THREE.BufferGeometry(), formes.quadrillage), new THREE.LineSegments(new THREE.BufferGeometry(), formes.bord)); pan.objet.rotation.y = Math.atan2(pan.n.x, pan.n.z); scene.add(pan.objet); pans.push(pan); }
-  const u = (m.p.x - pan.p.x) * pan.n.z - (m.p.z - pan.p.z) * pan.n.x; pan.g = Math.min(pan.g, u); pan.d = Math.max(pan.d, u);
-  const l = pan.d - pan.g + 0.9, y0 = niveauSol(camera.getWorldPosition(v1)), h = HAUTE - BAS + 0.4; habiller(pan.objet, new THREE.PlaneGeometry(l, h), l, h);
-  pan.objet.position.set(pan.p.x, y0 + (BAS + HAUTE) / 2, pan.p.z).addScaledVector(pan.n, 0.004); const milieu = (pan.g + pan.d) / 2; pan.objet.position.x += pan.n.z * milieu; pan.objet.position.z -= pan.n.x * milieu;
-}
-/** Change la forme du quadrillage ; les carreaux gardent leur taille réelle. */
-function habiller(objet, geo) {
-  const pos = geo.attributes.position, uv = geo.attributes.uv; for (let k = 0; k < pos.count; k++) uv.setXY(k, pos.getX(k) * 4, pos.getY(k) * 4);
-  objet.children.forEach((o) => o.geometry.dispose()); objet.children[0].geometry = geo; objet.children[1].geometry = new THREE.EdgesGeometry(geo);
-}
-/** Vrai si le point (x, y) est dans le contour. */
-function dedans(x, y, c) { let ok = false; for (let i = 0, j = c.length - 1; i < c.length; j = i++) if (c[i].z > y !== c[j].z > y && x < ((c[j].x - c[i].x) * (y - c[i].z)) / (c[j].z - c[i].z) + c[i].x) ok = !ok; return ok; }
-/** Certains téléphones donnent directement le contour des murs : on le dessine et on y répartit les cibles. */
-function lirePlans(frame, ref, dt) {
-  const trouves = frame.detectedPlanes; if (!trouves) return;
-  for (const [plan, x] of plans) if (!trouves.has(plan)) { scene.remove(x.objet); plans.delete(plan); }
-  tPlans += dt; const examiner = tPlans > 0.4; if (examiner) tPlans = 0;
-  for (const plan of trouves) {
-    const m = frame.getPose(plan.planeSpace, ref)?.transform.matrix; if (!m) continue; const cam = camera.getWorldPosition(v1);
-    if (Math.abs(m[5]) > 0.8) { if (examiner && m[13] < cam.y - 0.7) sol = sol === null ? m[13] : Math.min(sol, m[13]); continue; }
-    if (Math.abs(m[5]) > 0.3) continue;
-    let x = plans.get(plan); if (!x) { x = { objet: new THREE.Group(), date: -1, matrice: new THREE.Matrix4() }; x.objet.matrixAutoUpdate = false; x.objet.add(new THREE.Mesh(new THREE.BufferGeometry(), formes.quadrillage), new THREE.LineSegments(new THREE.BufferGeometry(), formes.bord)); scene.add(x.objet); plans.set(plan, x); }
-    x.matrice.fromArray(m); x.objet.matrix.copy(x.matrice).multiply(PIVOT); x.objet.matrixWorldNeedsUpdate = true; if (!examiner || x.date === plan.lastChangedTime) continue;
-    x.date = plan.lastChangedTime; habiller(x.objet, new THREE.ShapeGeometry(new THREE.Shape(plan.polygon.map((p) => new THREE.Vector2(p.x, p.z)))));
-    const xs = plan.polygon.map((p) => p.x), zs = plan.polygon.map((p) => p.z), n = new THREE.Vector3(m[4], 0, m[6]).normalize(), y0 = niveauSol(cam);
-    for (let a = Math.min(...xs) + 0.25; a < Math.max(...xs) - 0.2; a += 0.55) for (let b = Math.min(...zs) + 0.2; b < Math.max(...zs) - 0.15; b += 0.45) {
-      if (murs.length >= MURS_MAXI || murs.filter((q) => q.plan === plan).length >= 7 || !dedans(a, b, plan.polygon)) continue; const local = new THREE.Vector3(a, 0, b), p = local.clone().applyMatrix4(x.matrice), h = p.y - y0, d = p.distanceTo(cam); if (h < BAS + 0.1 || h > HAUTE - 0.1 || d < PRES || d > LOIN || murs.some((q) => q.p.distanceTo(p) < 0.5)) continue;
-      const sens = n.clone(); if (sens.dot(v3.subVectors(cam, p)) < 0) sens.negate(); ajouterMur(p, sens, null, true); Object.assign(murs.at(-1), { plan, local }); poserRepere(murs.at(-1)); Son.mur(); majRepere();
-    }
-  }
-}
-const PIVOT = new THREE.Matrix4().makeRotationX(Math.PI / 2);      // le contour est donné à plat : on le redresse
-/** Le quadrillage calculé s’efface là où le téléphone donne déjà le vrai contour ; pendant la partie, il devient discret. */
-function montrerMurs() {
-  const force = etat === "reperage" ? 0.95 : etat === "choix" ? 0.5 : etat === "partie" || etat === "compte" ? 0.16 : 0; formes.quadrillage.opacity = force; formes.bord.opacity = force; formes.bord.transparent = true;
-  for (const p of pans) p.objet.visible = !dehors && ![...plans.values()].some((x) => { const e = x.matrice.elements; return Math.abs(e[4] * p.n.x + e[6] * p.n.z) > 0.95 && Math.abs((p.p.x - e[12]) * p.n.x + (p.p.z - e[14]) * p.n.z) < 0.25; });
-  for (const x of plans.values()) x.objet.visible = !dehors;
-}
-function poserRepere(m) { m.repere = new THREE.Mesh(formes.repere, formes.or); m.repere.position.copy(m.p).addScaledVector(m.n, 0.006); m.repere.rotation.y = Math.atan2(m.n.x, m.n.z); m.repere.visible = etat === "reperage"; scene.add(m.repere); }
-/** Cherche une surface verticale au centre de l’écran : d’abord les plans connus, puis la carte de profondeur. */
-function mesurerMur(frame, ref) {
-  const cam = camera.getWorldPosition(v1); let autre = false;
-  for (const r of sourceMur ? frame.getHitTestResults(sourceMur) : []) {
-    const m = r.getPose(ref)?.transform.matrix; if (!m) continue;
-    const n = new THREE.Vector3(m[4], m[5], m[6]); if (n.y > 0.8 && m[13] < cam.y - 0.7) sol = sol === null ? m[13] : Math.min(sol, m[13]);      // le sol est la surface plate la plus basse
-    if (Math.abs(n.y) > 0.3) { autre = true; continue; }            // m[4..6] : direction perpendiculaire à la surface
-    return { p: new THREE.Vector3(m[12], m[13], m[14]), n, r };
-  }
-  const vue = frame.getViewerPose(ref)?.views[0]; let prof = null;
-  try { prof = vue && session?.depthUsage === "cpu-optimized" ? frame.getDepthInformation(vue) : null; } catch (e) { /* profondeur non disponible */ }
-  if (!prof) return autre ? { autre } : null;
-  const P = vue.projectionMatrix, point = (x, y) => { const d = prof.getDepthInMeters(x, y); return d > 0.2 ? new THREE.Vector3(((2 * x - 1 + P[8]) / P[0]) * d, ((1 - 2 * y + P[9]) / P[5]) * d, -d).applyMatrix4(camera.matrixWorld) : null; };
-  const c = point(0.5, 0.5), g = point(0.36, 0.5), d = point(0.64, 0.5), h = point(0.5, 0.42), b = point(0.5, 0.58); if (!c || !g || !d || !h || !b) return null;
-  // Surface plate : le centre doit se trouver au milieu des points voisins.
-  const tolerance = 0.025 * c.distanceTo(cam) + 0.01;
-  if (g.clone().add(d).multiplyScalar(0.5).distanceTo(c) > tolerance * 2 || h.clone().add(b).multiplyScalar(0.5).distanceTo(c) > tolerance * 2) return null;
-  const n = d.sub(g).cross(h.sub(b)).normalize(); return Math.abs(n.y) > 0.3 ? null : { p: c, n, r: null };
-}
-/** Cherche un mur au centre de l’écran et explique à la personne ce que le téléphone comprend. */
-function reperer(frame, ref, dt) {
-  tRepere += dt; const t = mesurerMur(frame, ref), cam = camera.getWorldPosition(v2), dire = (texte, tenue = 0) => { if (etat !== "reperage") return; if ($("j-consigne").textContent !== texte) $("j-consigne").textContent = texte; $("jeu").style.setProperty("--tenue", Math.round(tenue * 100)); };
-  if (!t || t.autre) {
-    stable = null; $("j-distance").textContent = "– m";
-    dire(t ? "C’est une surface à plat. Relève le téléphone vers un mur." : murs.length >= 9 ? "Ta pièce est prête." : tRepere > 12 && murs.length < MURS_MINI ? "Mur trop uni ? Vise un cadre, une porte ou un coin." : "Je cherche un mur. Déplace-toi d’un pas sur le côté, doucement."); return;
-  }
-  t.n.y = 0; t.n.normalize(); if (t.n.dot(v3.subVectors(cam, t.p)) < 0) t.n.negate();
-  const d = t.p.distanceTo(cam); if (etat === "reperage") $("j-distance").textContent = metres(d);
-  const hauteur = t.p.y - niveauSol(cam), connu = murs.some((m) => m.p.distanceTo(t.p) < ECART_MURS);
-  // Le mur doit rester le même pendant un tiers de seconde.
-  stable = stable && stable.n.dot(t.n) > 0.96 && Math.abs(v3.subVectors(t.p, stable.p).dot(t.n)) < 0.08 ? { ...t, t: stable.t + dt } : { ...t, t: 0 };
-  const refus = d < PRES ? "Mur trop proche. Recule un peu." : d > LOIN ? "Mur trop loin. Avance un peu." : hauteur < BAS ? "Vise un peu plus haut." : hauteur > HAUTE ? "Vise un peu plus bas." : "";
-  if (refus || connu || murs.length >= MURS_MAXI) { dire(refus || (murs.length < MURS_MINI ? "Mur reconnu. Continue juste à côté." : murs.length < 9 ? "Mur reconnu. Tourne-toi pour en trouver d’autres." : "Ta pièce est prête."), refus ? 0 : 1); return; }
-  if (stable.t < 0.35) { dire("Mur trouvé. Ne bouge plus.", stable.t / 0.35); return; }
-  ajouterMur(t.p, t.n, t.r, false); if (etat !== "reperage") murs.at(-1).repere.visible = false; majRepere();
-}
-function majRepere() {
-  const n = murs.length, distincts = []; for (const m of murs) if (!distincts.some((x) => x.n.dot(m.n) > 0.95 && Math.abs(v3.subVectors(m.p, x.p).dot(x.n)) < 0.2)) distincts.push(m);
-  $("j-murs").textContent = distincts.length + (distincts.length > 1 ? " murs · " : " mur · ") + n + (n > 1 ? " places" : " place"); $("j-suite").hidden = n < MURS_MINI;
-}
+function ajouterMur(p, n) { const m = { p, n, ancre: null, posAncre: null, occupe: false }; murs.push(m); return m; }
 const niveauSol = (cam) => sol ?? cam.y - OEIL;
+/** Quadrillage doré d’un mur, de la taille donnée. */
+function dresser(objet, a, b) {
+  const l = Math.max(0.05, Math.hypot(b.x - a.x, b.z - a.z)), geo = new THREE.PlaneGeometry(l, HAUT_MUR), pos = geo.attributes.position, uv = geo.attributes.uv; for (let k = 0; k < pos.count; k++) uv.setXY(k, pos.getX(k) * 4, pos.getY(k) * 4);
+  objet.children.forEach((o) => o.geometry.dispose()); objet.children[0].geometry = geo; objet.children[1].geometry = new THREE.EdgesGeometry(geo);
+  objet.position.set((a.x + b.x) / 2, a.y + HAUT_MUR / 2, (a.z + b.z) / 2); objet.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x);
+}
+function creerPan() { const o = new THREE.Group(); o.add(new THREE.Mesh(new THREE.BufferGeometry(), formes.quadrillage), new THREE.LineSegments(new THREE.BufferGeometry(), formes.bord)); scene.add(o); return o; }
+/** Mesure la hauteur du sol : on garde la valeur la plus fréquente parmi les surfaces à plat les plus basses. */
+function mesurerSol(frame, ref) {
+  const cam = camera.getWorldPosition(v1), noter = (y) => { const h = cam.y - y; if (h > 0.7 && h < 2.3) { niveaux.push(y); if (niveaux.length > 90) niveaux.shift(); } };
+  for (const r of sourceSol ? frame.getHitTestResults(sourceSol) : []) { const m = r.getPose(ref)?.transform.matrix; if (m && m[5] > 0.9) { noter(m[13]); break; } }
+  if (niveaux.length < 12) return; const tri = [...niveaux].sort((a, b) => a - b), bas = tri[Math.floor(tri.length * 0.15)], pres = tri.filter((y) => Math.abs(y - bas) < 0.07); sol = pres[Math.floor(pres.length / 2)];
+}
+/** Point du sol visé par le centre de l’écran. Le calcul traverse les meubles : un canapé devant le mur ne gêne pas. */
+function viserSol() {
+  const o = camera.getWorldPosition(v1), d = camera.getWorldDirection(v2); if (sol === null || d.y > -0.09) return null; const t = (sol - o.y) / d.y; return t > 0 && t < 11 ? new THREE.Vector3(o.x + d.x * t, sol, o.z + d.z * t) : null;
+}
+/** Redresse le tracé : angle droit avec le mur précédent, et fermeture sur le tout premier coin. */
+function aligner(p) {
+  colle = ""; if (!coin) return p;
+  if (coins.length > 2 && p.distanceTo(coins[0]) < 0.4) { colle = "ferme"; return coins[0].clone(); }
+  const avant = coins.at(-2); if (!avant) return p; const a = Math.atan2(coin.z - avant.z, coin.x - avant.x), dx = p.x - coin.x, dz = p.z - coin.z, l = Math.hypot(dx, dz), b = Math.atan2(dz, dx), quart = Math.PI / 2, proche = a + Math.round((b - a) / quart) * quart;
+  if (Math.abs(b - proche) < 0.16) { colle = "droit"; const u = l * Math.cos(b - proche); return new THREE.Vector3(coin.x + Math.cos(proche) * u, p.y, coin.z + Math.sin(proche) * u); } return p;
+}
+/** À chaque image : cherche le sol, déplace le curseur, dessine le mur en cours. */
+function reperer(frame, ref, dt) {
+  mesurerSol(frame, ref); if (etat !== "reperage") { curseur.visible = brouillon.visible = piquetCoin.visible = false; return; }
+  if (sol !== null) for (const c of coins) c.y = sol; const brut = viserSol();
+  // Le curseur suit la visée avec un léger lissage : la main tremble moins.
+  if (brut) { const k = cible3 ? 1 - Math.exp(-dt * 13) : 1; cible3 = cible3 ? cible3.lerp(brut, k) : brut; cible3.y = sol; } else cible3 = null;
+  viseCoin = cible3 && aligner(cible3.clone()); curseur.visible = !!viseCoin; brouillon.visible = !!(viseCoin && coin); piquetCoin.visible = !!coin;
+  if (viseCoin) { curseur.position.copy(viseCoin).y += 0.006; curseur.scale.setScalar(Math.max(0.7, viseCoin.distanceTo(camera.getWorldPosition(v1)) * 0.42)); if (coin) dresser(brouillon, coin, viseCoin); }
+  if (coin) piquetCoin.position.copy(coin);
+  const l = coin && viseCoin ? coin.distanceTo(viseCoin) : 0; $("j-distance").textContent = l ? metres(l) : viseCoin ? metres(viseCoin.distanceTo(camera.getWorldPosition(v1))) : "– m"; $("j-unite").textContent = l ? "largeur du mur" : viseCoin ? "distance" : "";
+  const libre = !!viseCoin && (!coin || l > 0.4); $("j-coin").disabled = !libre; $("j-coin").hidden = sol === null;
+  const texte = sol === null ? ((attente += dt) > 9 ? "Allume la lumière et vise un tapis, du carrelage ou du parquet." : "Vise le sol et avance doucement d’un pas.") : !viseCoin ? "Baisse le téléphone : vise le bas du mur." : !coin ? "Vise le bas du mur, dans un coin." : l <= 0.4 ? "Va maintenant viser l’autre coin du même mur." : colle === "ferme" ? "La pièce se referme. Place le dernier coin." : colle === "droit" ? "Angle droit. Le mur est bien aligné." : "Vise l’autre coin, toujours au ras du sol.";
+  if ($("j-consigne").textContent !== texte) $("j-consigne").textContent = texte; $("jeu").style.setProperty("--tenue", sol === null ? Math.min(100, niveaux.length * 8) : 100);
+}
+/** Pose un coin. Au deuxième, le mur est créé ; le suivant part du dernier coin. */
+function placerCoin() {
+  if (etat !== "reperage" || !viseCoin || $("j-coin").disabled) return; const p = viseCoin.clone(), a = coin; Son.mur(); try { navigator.vibrate?.(25); } catch (e) { /* facultatif */ }
+  if (a) batirMur(a, p); coin = colle === "ferme" ? null : p; coins = colle === "ferme" ? [] : [...coins, p]; cible3 = null; majRepere();
+}
+/** Crée le mur et répartit les emplacements de cibles sur toute sa surface. */
+function batirMur(a, b) {
+  const cam = camera.getWorldPosition(new THREE.Vector3()), l = a.distanceTo(b), dir = b.clone().sub(a).normalize(), n = new THREE.Vector3(-dir.z, 0, dir.x), milieu = a.clone().add(b).multiplyScalar(0.5); if (n.dot(v3.subVectors(cam, milieu)) < 0) n.negate();
+  const pan = { objet: creerPan(), places: [], ancre: null, posAncre: null }; dresser(pan.objet, a, b); const nb = Math.max(1, Math.floor((l - 0.3) / ECART_MURS) + 1), marge = nb > 1 ? (l - (nb - 1) * ECART_MURS) / 2 : l / 2;
+  for (let i = 0; i < nb; i++) for (const y of i % 2 ? [1, 1.6] : [1.3]) pan.places.push(ajouterMur(a.clone().addScaledVector(dir, marge + i * ECART_MURS).setY(a.y + y).addScaledVector(n, 0.01), n.clone()));
+  // Une ancre par mur : elle le garde en place quand la personne marche.
+  if (derniereImage?.createAnchor) try { derniereImage.createAnchor(new XRRigidTransform({ x: milieu.x, y: milieu.y, z: milieu.z }), M.rendu.xr.getReferenceSpace()).then((x) => { pan.ancre = x; }).catch(() => {}); } catch (e) { /* ancres non gérées */ }
+  pans.push(pan);
+}
+/** Retire le dernier coin, ou le dernier mur. */
+function annulerCoin() {
+  if (coin && coins.length === 1) { coin = null; coins = []; } else if (pans.length) { const x = pans.pop(); scene.remove(x.objet); x.ancre?.delete?.(); murs = murs.filter((m) => !x.places.includes(m)); coins.pop(); coin = coins.at(-1) || null; }
+  cible3 = null; majRepere();
+}
+/** Commence un mur qui ne touche pas le précédent. */
+function separer() { coin = null; coins = []; cible3 = null; majRepere(); }
+function majRepere() {
+  const n = pans.length; $("j-murs").textContent = n + (n > 1 ? " murs" : " mur"); $("j-suite").hidden = !n; $("j-annuler").hidden = !n && !coin; $("j-separer").hidden = !(n && coin); $("j-dehors").hidden = $("j-comment").hidden = !!(n || coin);      // le panneau reste bas : le centre de l’écran sert à viser
+  $("j-coin").textContent = coin ? (n && coins.length > 1 ? "Placer le coin suivant" : "Placer le 2ᵉ coin") : "Placer le 1ᵉʳ coin"; $("j-coin").className = n ? "" : "primaire";
+}
+/** Pendant la partie, le quadrillage devient discret. */
+function montrerMurs() {
+  const force = etat === "reperage" ? 0.9 : etat === "choix" ? 0.5 : etat === "partie" || etat === "compte" ? 0.16 : 0; formes.quadrillage.opacity = force; formes.bord.opacity = force; formes.bord.transparent = true; for (const p of pans) p.objet.visible = !dehors;
+}
 /** Dehors, ou sans mur : les cibles montent sur des piquets plantés autour de la personne, de 3 à 7 m. */
 function jouerDehors() {
-  const cam = camera.getWorldPosition(new THREE.Vector3()), face = camera.getWorldDirection(new THREE.Vector3()), a0 = Math.atan2(-face.x, -face.z); sol = niveauSol(cam); dehors = true;
-  murs.forEach((m) => { if (m.repere) scene.remove(m.repere); }); murs = [];
-  for (let k = -5; k <= 5; k++) { const i = k + 5, a = a0 + k * 0.3, n = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); ajouterMur(cam.clone().addScaledVector(n, -[4, 6, 3, 5, 7][i % 5]).setY(sol + [1.35, 1, 1.6, 1.2][i % 4]), n, null, true); murs.at(-1).piquet = true; }
+  const cam = camera.getWorldPosition(new THREE.Vector3()), face = camera.getWorldDirection(new THREE.Vector3()), a0 = Math.atan2(-face.x, -face.z); sol = niveauSol(cam); dehors = true; murs = [];
+  for (let k = -5; k <= 5; k++) { const i = k + 5, a = a0 + k * 0.3, n = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); ajouterMur(cam.clone().addScaledVector(n, -[4, 6, 3, 5, 7][i % 5]).setY(sol + [1.35, 1, 1.6, 1.2][i % 4]), n).piquet = true; }
   allerChoix();
 }
+/** Les ancres corrigent les petites dérives : le mur et ses cibles suivent ensemble. */
 function suivreAncres(frame, ref) {
-  for (const m of murs) {
-    const x = m.plan && plans.get(m.plan), p = x ? q2.copy(m.local).applyMatrix4(x.matrice) : m.ancre && frame.getPose(m.ancre.anchorSpace, ref)?.transform.position; if (!p) continue;
-    if (m.posAncre) { v1.set(p.x, p.y, p.z).sub(m.posAncre); m.p.add(v1); m.repere?.position.add(v1); for (const c of cibles) if (c.mur === m && !c.tombe) c.base.add(v1); m.posAncre.set(p.x, p.y, p.z); } else m.posAncre = new THREE.Vector3(p.x, p.y, p.z);
+  for (const x of pans) {
+    const p = x.ancre && frame.getPose(x.ancre.anchorSpace, ref)?.transform.position; if (!p) continue;
+    if (x.posAncre) { v1.set(p.x, 0, p.z).sub(x.posAncre); if (v1.lengthSq() > 1e-8) { x.objet.position.add(v1); for (const m of x.places) { m.p.add(v1); for (const c of cibles) if (c.mur === m && !c.tombe) c.base.add(v1); } } x.posAncre.set(p.x, 0, p.z); } else x.posAncre = new THREE.Vector3(p.x, 0, p.z);
   }
 }
 
@@ -262,13 +242,15 @@ function dessinerArmes() {
 /** Charge l’arme et la tourne pour que le canon pointe droit devant. */
 async function prendreArme(a) {
   const jeton = ++chargementArme; armeDef = a; for (const b of $("j-armes").children) b.setAttribute("aria-pressed", String(b.dataset.id === a.modele.id));
-  $("j-nom").textContent = a.modele.nom; dessinerMire($("j-mire"), a.mire); $("jeu").classList.toggle("lunette", LUNETTES.includes(a.mire)); $("j-go").disabled = true;
+  $("j-nom").textContent = a.modele.nom; montrerMire(a); $("j-go").disabled = true;
   let x; try { x = await chargerArme(a, formes.flamme); if (champ) await champ.pret; } catch (e) { if (jeton === chargementArme) message("Cette arme ne s’ouvre pas. Vérifie ta connexion.", 4000); return; }
   if (jeton !== chargementArme || !ouvert) { liberer(x.groupe); return; }
   if (arme) { scene.remove(arme.groupe); liberer(arme.groupe); }
   arme = Object.assign(x, { genre: GENRES[a.genre] }); scene.add(arme.groupe); arme.jouer("sortie", 0.8);
   balles = a.chargeur; rechargeFin = 0; majBalles(); $("j-go").disabled = false;
 }
+/** Mire de l’arme ; dans Taupe Gun, une simple petite croix rouge. */
+function montrerMire(a) { dessinerMire($("j-mire"), champ ? "croixRouge" : a.mire); $("jeu").classList.toggle("lunette", !champ && LUNETTES.includes(a.mire)); }
 /** L’arme suit le téléphone avec un très léger retard, borné : on ne peut pas la déplacer à la main. */
 function tenirArme(dt, t) {
   if (!arme) return;
@@ -332,16 +314,16 @@ function tirerTaupe(o, dir, t) {
   const vu = champ.chercher(o, dir), p = o.clone().addScaledVector(dir, vu.d); tracer(arme.flamme.getWorldPosition(new THREE.Vector3()), p);
   if (vu.p || vu.boss) {
     const x = champ.toucher(vu, arme.genre.points, dir), gain = Math.max(5, Math.round((x.points * arme.genre.points * combo) / 5) * 5); touches++; serie++; plusLoin = Math.max(plusLoin, vu.d); score += gain; $("j-score").textContent = score; relancer($("j-score"), "bond"); relancer($("j-touche"), "vu"); etinceler(p, v3.copy(dir).negate().clone(), 10, 2.2);
-    afficherGain(x.centre, "+" + gain, x.tete ? "En pleine tête" : x.fin ? "Général éliminé" : "", x.tete || x.fin); if (x.tete) Son.centre(); gagnerCombo(x.fin ? 1 : x.tete ? COMBO.centre : vu.boss ? 0.12 : COMBO.touche); if (x.fin) { message("Victoire !", 1500); Son.combo(5); }
+    afficherGain(x.centre, "+" + gain, x.tete ? "En pleine tête" : x.fin ? "Général éliminé" : x.gilet ? "Gilet ! Vise la tête" : "", x.tete || x.fin); if (x.tete) Son.centre(); gagnerCombo(x.gilet ? 0.05 : x.fin ? 1 : x.tete ? COMBO.centre : vu.boss ? 0.12 : COMBO.touche); if (x.fin) { message("Victoire !", 1500); Son.combo(5); }
   } else {
-    if (vu.n) percer(p, vu.n, 0.09); const perte = Math.min(score, arme.genre.rafale ? 10 : 30); score -= perte; $("j-score").textContent = score; afficherGain(p, "−" + (arme.genre.rafale ? 10 : 30), vu.parti ? "Trop tard !" : "Raté !", false, "perte"); relancer($("jeu"), "perdu"); Son.perdu(); rater();
+    if (vu.n) percer(p, vu.n, 0.09); const prix = (arme.genre.rafale ? 10 : 30) * (niveau === "difficile" ? 2 : 1), perte = Math.min(score, prix); score -= perte; $("j-score").textContent = score; afficherGain(p, "−" + prix, vu.parti ? "Trop tard !" : "Raté !", false, "perte"); relancer($("jeu"), "perdu"); Son.perdu(); rater();
   }
   if (!balles) recharger(t);
 }
 /** Écrit un gain ou une perte à l’endroit visé. */
 function afficherGain(point, texte, detail, fort, classe = "") {
   v1.copy(point).project(camera); const p = document.createElement("p"); if (classe) $("j-pops").querySelectorAll("." + classe).forEach((x) => x.remove());      // une seule perte affichée à la fois
-  p.className = (fort ? "fort " : "") + classe; p.append(texte, Object.assign(document.createElement("small"), { textContent: detail })); p.style.left = Math.min(84, Math.max(16, ((v1.x + 1) / 2) * 100)) + "%"; p.style.top = Math.min(80, Math.max(24, ((1 - v1.y) / 2) * 100)) + "%"; $("j-pops").append(p); setTimeout(() => p.remove(), 950); while ($("j-pops").children.length > 8) $("j-pops").firstChild.remove();
+  p.className = (fort ? "fort " : "") + classe; p.append(texte, Object.assign(document.createElement("small"), { textContent: detail })); p.style.left = Math.min(84, Math.max(16, ((v1.x + 1) / 2) * 100)) + "%"; p.style.top = Math.min(80, Math.max(innerHeight < 480 ? 36 : 24, ((1 - v1.y) / 2) * 100)) + "%"; $("j-pops").append(p); setTimeout(() => p.remove(), 950); while ($("j-pops").children.length > 8) $("j-pops").firstChild.remove();
 }
 /** Explosion : feu, fumée, terre, étincelles, et un casque qui s’envole. */
 function boum(c, k) {
@@ -353,8 +335,10 @@ function boum(c, k) {
 export function jouerTaupe(o) {
   options = o; Son.reveillerSons(); preparerScene(); virtuel = true; sol = 0; pointe = { x: 0, y: -0.05 };
   champ = creerChamp(scene, camera, { boum, fumer, message, son: Son, secouer: (x) => { secousse = Math.max(secousse, x); }, terre: (p, n) => eclater(p, HAUT, n, formes.poussiere, 1.3), vie: (x) => { $("j-boss").hidden = x === null; if (x !== null) $("j-pv").style.transform = "scaleX(" + x + ")"; }, filou: () => { jauge -= 0.1; baisser(); }, longue: () => dureePartie >= 60, bossParti: () => { if (etat === "partie") { message("Il s’est enfui !", 1200); rater(); } } });
-  demarrer(); allerChoix();
+  niveau = NIVEAUX[options.lire("taupe.niveau")] ? options.lire("taupe.niveau") : "normal"; demarrer(); allerChoix();
 }
+/** Dégâts moyens par seconde de l’arme, rechargement compris : la vie du boss s’y adapte. */
+function puissance() { const g = arme.genre, c = Math.max(g.rafale ? 0 : 0.22, armeDef.cadence || g.cadence), n = armeDef.chargeur; return (g.points * n) / (n * c + g.recharge); }
 
 /* ----- Effets ----- */
 /** Nuage de fumée qui grossit et monte. */
@@ -447,26 +431,27 @@ function flecher() {
 let minuteurMessage = 0;
 function message(texte, ms = 0) { clearTimeout(minuteurMessage); $("j-message").textContent = texte; $("j-message").className = ms && ms < 900 && texte !== "Feu !" ? "court" : ""; if (ms) minuteurMessage = setTimeout(() => { $("j-message").textContent = ""; }, ms); }
 function allerChoix() {
-  etat = "choix"; $("j-mire").style.visibility = ""; for (const m of murs) if (m.repere) m.repere.visible = false;
-  $("j-repere").hidden = $("j-fin").hidden = $("j-bas").hidden = true; $("j-choix").hidden = $("j-tete").hidden = false; $("j-tete").classList.add("seul"); message(""); majDuree(); Son.musique("menu");
-  if (!armeDef || !arme) prendreArme(options.armes[0]); else { dessinerMire($("j-mire"), armeDef.mire); $("jeu").classList.toggle("lunette", LUNETTES.includes(armeDef.mire)); }
+  etat = "choix"; $("j-mire").style.visibility = ""; if (curseur) curseur.visible = brouillon.visible = piquetCoin.visible = false;
+  $("j-repere").hidden = $("j-fin").hidden = $("j-bas").hidden = true; $("j-choix").hidden = $("j-tete").hidden = false; $("j-tete").classList.add("seul"); message(""); majDuree(); majNiveau(); Son.musique("menu");
+  if (!armeDef || !arme) prendreArme(options.armes[0]); else montrerMire(armeDef);
 }
 function majDuree() { for (const b of $("j-durees").children) b.setAttribute("aria-pressed", String(+b.dataset.s === dureePartie)); }
+function majNiveau() { $("j-niveaux").hidden = $("j-persos").hidden = !champ; for (const b of $("j-niveaux").children) b.setAttribute("aria-pressed", String(b.dataset.n === niveau)); }
 function lancer() {
-  Son.reveillerSons(); $("j-mire").style.visibility = ""; $("jeu").classList.toggle("lunette", LUNETTES.includes(armeDef.mire)); etat = "compte"; compte = 3.999; dernierTic = 4; score = tirs = touches = plusLoin = 0; restant = dureePartie; balles = armeDef.chargeur; rechargeFin = 0; dernierTir = 0; reculX = reculY = 0; appuie = false;
-  [...cibles].forEach(oter); trous.forEach((m) => scene.remove(m)); champ?.vider(); cibles = []; trous = []; murs.forEach((m) => { m.occupe = false; });
+  Son.reveillerSons(); $("j-mire").style.visibility = ""; montrerMire(armeDef); etat = "compte"; compte = 3.999; dernierTic = 4; score = tirs = touches = plusLoin = 0; restant = dureePartie; balles = armeDef.chargeur; rechargeFin = 0; dernierTir = 0; reculX = reculY = 0; appuie = false;
+  [...cibles].forEach(oter); trous.forEach((m) => scene.remove(m)); champ?.vider(niveau, puissance()); cibles = []; trous = []; murs.forEach((m) => { m.occupe = false; });
   $("j-choix").hidden = $("j-fin").hidden = true; $("j-tete").hidden = false; $("j-tete").classList.remove("seul"); combo = comboMax = 1; jauge = serie = 0; secousse = 0; majCombo(); Son.musique("jeu"); $("j-bas").hidden = false; $("j-score").textContent = 0; majBalles(); majChrono();
 }
 function majChrono() { $("j-chrono").textContent = Math.ceil(restant); $("j-chrono").classList.toggle("urgent", restant <= 5 && etat === "partie"); $("jeu").classList.toggle("presse", restant <= 5 && restant > 0 && etat === "partie"); }
 function conclure() {
   etat = "fin"; appuie = false; cibles.forEach((c) => { c.vie = c.tombe ? c.vie : Math.min(c.vie, c.age + 0.2); });
-  const cle = (champ ? "record.taupe." : "record.tir2.") + dureePartie, ancien = parseInt(options.lire(cle), 10) || 0, record = score > ancien; if (record) options.ecrire(cle, score);
+  const cle = (champ ? "record.taupe." + niveau + "." : "record.tir2.") + dureePartie, ancien = parseInt(options.lire(cle), 10) || 0, record = score > ancien; if (record) options.ecrire(cle, score);
   Son.fin(record); Son.musique("menu"); $("jeu").classList.remove("feu", "presse"); $("j-tete").hidden = true; $("f-combo").textContent = "×" + comboMax; $("j-bas").hidden = true; $("j-fin").hidden = false; $("jeu").classList.remove("lunette"); $("j-mire").style.visibility = "hidden";
-  $("f-titre").textContent = record ? "Nouveau record !" : "Temps écoulé"; $("f-score").textContent = score; $("f-touches").textContent = touches; $("f-precision").textContent = tirs ? Math.round((touches / tirs) * 100) + " %" : "–"; $("f-loin").textContent = touches ? metres(plusLoin) : "–"; $("f-record").textContent = Math.max(score, ancien);
+  $("f-titre").textContent = (record ? "Nouveau record !" : "Temps écoulé") + (champ ? " · " + { facile: "Facile", normal: "Normal", difficile: "Difficile" }[niveau] : ""); $("f-score").textContent = score; $("f-touches").textContent = touches; $("f-precision").textContent = tirs ? Math.round((touches / tirs) * 100) + " %" : "–"; $("f-loin").textContent = touches ? metres(plusLoin) : "–"; $("f-record").textContent = Math.max(score, ancien);
 }
 function boucle(temps, frame) {
   const reel = Math.min(0.5, Math.max(0, (temps - avant) / 1000)), dt = Math.min(0.1, reel), t = performance.now(); avant = temps;
-  if (champ) { const k = calme.matches ? 0 : secousse * 0.007; camera.lookAt(0, 0.72, -4.6); camera.rotateX(Math.sin(t * 0.09) * k); camera.rotateY(Math.sin(t * 0.073) * k); camera.rotateZ(Math.sin(t * 0.06) * k); camera.updateMatrixWorld(); } else if (frame && !virtuel) { M.rendu.xr.updateCamera(camera); const ref = M.rendu.xr.getReferenceSpace(); if (ref) { if (!dehors && (etat === "reperage" || etat === "choix")) lirePlans(frame, ref, dt); if (etat === "reperage" || (etat === "choix" && !dehors)) reperer(frame, ref, dt); suivreAncres(frame, ref); montrerMurs(); } } else if (virtuel) { const k = calme.matches ? 0 : secousse * 0.006; camera.rotation.set(regard.y + Math.sin(t * 0.09) * k, regard.x + Math.sin(t * 0.073) * k, Math.sin(t * 0.06) * k, "YXZ"); camera.updateMatrixWorld(); }
+  if (champ) { const k = calme.matches ? 0 : secousse * 0.007; camera.lookAt(0, 0.72, -4.6); camera.rotateX(Math.sin(t * 0.09) * k); camera.rotateY(Math.sin(t * 0.073) * k); camera.rotateZ(Math.sin(t * 0.06) * k); camera.updateMatrixWorld(); } else if (frame && !virtuel) { M.rendu.xr.updateCamera(camera); const ref = M.rendu.xr.getReferenceSpace(); if (ref) { derniereImage = frame; if (etat === "reperage" || etat === "choix") reperer(frame, ref, dt); suivreAncres(frame, ref); montrerMurs(); } } else if (virtuel) { const k = calme.matches ? 0 : secousse * 0.006; camera.rotation.set(regard.y + Math.sin(t * 0.09) * k, regard.x + Math.sin(t * 0.073) * k, Math.sin(t * 0.06) * k, "YXZ"); camera.updateMatrixWorld(); }
   if (etat === "compte") { compte -= dt; const n = Math.floor(compte); if (n < dernierTic) { dernierTic = n; if (n > 0) { message(String(n)); Son.bip(false); } else { message("Feu !", 700); Son.bip(true); etat = "partie"; prochaine = 0.1; dernierTic = 99; } } }
   if (etat === "partie") {
     if (jauge > 0 || combo > 1) { jauge -= COMBO.chute * (1 + combo * 0.45) * reel; baisser(); }      // la jauge redescend : il faut enchaîner
@@ -494,8 +479,10 @@ function boucle(temps, frame) {
 /** À appeler une fois au démarrage de l’appli. */
 export function brancherJeu() {
   const clic = (id, f) => $(id).addEventListener("click", f);
-  clic("j-quitter", quitter); clic("f-quitter", quitter); clic("j-suite", allerChoix); clic("j-dehors", jouerDehors); clic("j-go", lancer); clic("f-rejouer", lancer); clic("f-arme", allerChoix); clic("j-recharger", () => recharger(performance.now()));
+  clic("j-quitter", quitter); clic("f-quitter", quitter); clic("j-suite", allerChoix); clic("j-dehors", jouerDehors); clic("j-coin", placerCoin); clic("j-annuler", annulerCoin); clic("j-separer", separer); clic("j-go", lancer); clic("f-rejouer", lancer); clic("f-arme", allerChoix); clic("j-recharger", () => recharger(performance.now()));
   for (const b of $("j-durees").children) b.addEventListener("click", () => { dureePartie = +b.dataset.s; majDuree(); });
+  for (const b of $("j-niveaux").children) b.addEventListener("click", () => { niveau = b.dataset.n; options.ecrire("taupe.niveau", niveau); majNiveau(); });
+  clic("j-persos", () => { const f = options.personnages; quitter(); f?.(); });
   // Fiche de l’arme choisie : histoire, chiffres, sources.
   const fermerFiche = () => { $("j-fiche").hidden = true; options.taire(); }; clic("j-info", () => { if (armeDef) { options.fiche($("j-fiche"), armeDef.modele, fermerFiche); $("j-fiche").hidden = false; } });
   clic("j-son", () => { const m = $("j-son").getAttribute("aria-pressed") !== "true"; $("j-son").setAttribute("aria-pressed", String(m)); Son.couperSon(m); });
@@ -515,7 +502,7 @@ export function brancherJeu() {
 }
 export const enJeu = () => ouvert;
 /** Sert uniquement aux essais automatiques. */
-export function diagnostic() { return { etat, champ: champ?.etat(), pointe, combo, comboMax, jauge, plans: plans.size, pans: pans.length, sons: Son.etatSons(), sol, debris: debris.length, tailles: cibles.map((c) => +c.rayon.toFixed(3)), murs: murs.map((m) => [...m.p.toArray(), ...m.n.toArray()].map((x) => +x.toFixed(2))), cibles: cibles.filter((c) => !c.tombe).map((c) => c.groupe.position.toArray().map((x) => +x.toFixed(3))), score, tirs, touches, balles, restant, cam: camera.getWorldPosition(new THREE.Vector3()).toArray(), regard, arme: armeDef?.modele.id }; }
+export function diagnostic() { return { etat, champ: champ?.etat(), pointe, combo, comboMax, jauge, pans: pans.map((p) => [...p.objet.position.toArray(), p.objet.rotation.y].map((x) => +x.toFixed(2))), coins: coins.length, colle, sons: Son.etatSons(), sol, debris: debris.length, tailles: cibles.map((c) => +c.rayon.toFixed(3)), murs: murs.map((m) => [...m.p.toArray(), ...m.n.toArray()].map((x) => +x.toFixed(2))), cibles: cibles.filter((c) => !c.tombe).map((c) => c.groupe.position.toArray().map((x) => +x.toFixed(3))), score, tirs, touches, balles, restant, cam: camera.getWorldPosition(new THREE.Vector3()).toArray(), regard, arme: armeDef?.modele.id }; }
 export function viserPour(p) { const o = camera.getWorldPosition(new THREE.Vector3()), d = new THREE.Vector3(...p).sub(o); regard.x = Math.atan2(-d.x, -d.z); regard.y = Math.atan2(d.y, Math.hypot(d.x, d.z)); }
 /** Vise un point du terrain de Taupe Gun (essais automatiques). */
 export function pointerVers(p) { const q = new THREE.Vector3(...p).project(camera); pointe = { x: q.x, y: q.y }; return [((q.x + 1) / 2) * innerWidth, ((1 - q.y) / 2) * innerHeight]; }
