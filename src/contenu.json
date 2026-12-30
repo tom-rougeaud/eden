@@ -1512,6 +1512,15 @@
     }
    ],
    "choix": "Choisir un personnage"
+  },
+  {
+   "id": "quiz",
+   "type": "quiz",
+   "titre": "Le grand quiz",
+   "resume": "Les deux guerres mondiales en onze catégories. Réponds, déplace, range, et découvre une petite histoire vraie à chaque question.",
+   "couverture": "histoires/quiz/couverture.jpg",
+   "regles": "Pour l’école primaire et pour toute la famille.\nSi tu te trompes, tu reçois un indice et tu peux réessayer.",
+   "modeles": []
   }
  ],
  "arsenal": [

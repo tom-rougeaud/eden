@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
+  Projet : Le QG d’Eden  ·  Version : 2.9.0  ·  Date : 30/12/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
   Fichier assemblé par build.mjs à partir du dossier src/ : modifier src/, pas ce fichier.
@@ -27,6 +27,8 @@
 
 <!-- ===== Contenu publié : une fiche par histoire en ligne ===== -->
 <script type="application/json" id="contenu">%CONTENU%</script>
+<!-- Questions, cartes et crédits des photos du quiz -->
+<script type="application/json" id="contenu-quiz">%QUIZ%</script>
 
 <!-- ===== Bibliothèque ===== -->
 <main id="bibliotheque">
@@ -123,6 +125,9 @@
   <section id="j-fin" aria-label="Résultat" hidden><img src="images/edens-war.svg" alt="Eden’s War"><h2 id="f-titre"></h2><p id="f-score"></p><dl><div><dt>Cibles</dt><dd id="f-touches"></dd></div><div><dt>Précision</dt><dd id="f-precision"></dd></div><div><dt>Tir le plus loin</dt><dd id="f-loin"></dd></div><div><dt>Meilleur combo</dt><dd id="f-combo"></dd></div><div><dt>Record</dt><dd id="f-record"></dd></div></dl><button class="primaire" id="f-rejouer">Rejouer</button><button id="f-arme">Changer d’arme</button><button class="discret" id="f-quitter">Quitter</button></section>
 </div>
 
+<!-- ===== Quiz ===== -->
+<section id="quiz" aria-label="Le grand quiz" hidden></section>
+
 <!-- ===== Fenêtres ===== -->
 <dialog id="d-fiche" aria-label="Histoire de l’objet"></dialog>
 
@@ -173,9 +178,10 @@
 <dialog id="d-apropos" aria-labelledby="a-titre">
   <div class="tete-fenetre"><h2 id="a-titre">À propos</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Le QG d’Eden réunit des histoires audio et des jeux. Les objets apparaissent en 3D chez toi.</p>
+  <p><b>Le grand quiz :</b> des questions en catégories pour découvrir les deux guerres mondiales dès l’école primaire. Les cartes montrent les frontières d’aujourd’hui (Natural Earth, domaine public). Le crédit de chaque photo est écrit dessous. « Call of Duty » est une marque d’Activision, qui n’a aucun lien avec cette appli.</p>
   <p><b>Taupe Gun :</b> le général Taupe et le champ de bataille ont été dessinés pour l’appli. Les soldats sont des modèles de Sketchfab, dont les insignes ont parfois été retirés.</p>
   <p><b>Eden’s War :</b> les cibles sont en bois. Le téléphone mesure la hauteur du sol ; tu marques les coins des murs, et il calcule les distances. Les mires sont inspirées des vraies.</p>
-  <p>Version 2.8.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
+  <p>Version 2.9.0. Conçu par Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic). Licence CC BY-NC 4.0.</p>
   <p><b>Modèles 3D (Sketchfab) :</b></p>
   <ul>
     <li><a href="https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875" target="_blank" rel="noopener">Lee Enfield MKIII</a> par Giuliano.Sgroi, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
@@ -237,7 +243,7 @@
 <dialog id="d-confidentialite" aria-labelledby="c-titre">
   <div class="tete-fenetre"><h2 id="c-titre">Confidentialité</h2><button class="rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p><b>Tes histoires restent sur ton appareil.</b> Les audios, images et modèles que tu ajoutes ne sont envoyés nulle part.</p>
-  <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée et le jeu. Aucune image n’est enregistrée ni transmise. Dans le jeu, le téléphone mesure aussi la distance des murs : ces mesures disparaissent à la fin de la partie. Seul ton record reste sur l’appareil.</p>
+  <p><b>Caméra :</b> elle sert seulement pendant la réalité augmentée et le jeu. Aucune image n’est enregistrée ni transmise. Dans le jeu, le téléphone mesure aussi la distance des murs : ces mesures disparaissent à la fin de la partie. Seuls ton record, tes résultats du quiz et tes images du quiz restent sur l’appareil.</p>
   <p><b>Voix :</b> « Lire à voix haute » utilise la voix de ton appareil. Certains navigateurs font préparer cette voix par leur fabricant : seul le texte de la fiche est alors transmis.</p>
   <p><b>NFC :</b> le tag contient seulement l’adresse de l’histoire.</p>
   <p><b>Pas de compte, pas de publicité, pas de traceur.</b> Le site est hébergé par GitHub Pages, qui peut noter l’adresse IP des visites pour sa sécurité.</p>

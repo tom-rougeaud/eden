@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.9.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : bibliothèque, lecteur audio, tags NFC, création d’histoires et commandes de la réalité augmentée.
@@ -7,6 +7,7 @@
 import * as D from "./donnees.js";
 import * as RA from "./ra.js";
 import * as JEU from "./jeu.js";
+import * as QUIZ from "./quiz.js";
 import { batirBoss } from "./taupe.js";
 
 /* ===== SECTION : Outils ===== */
@@ -46,7 +47,7 @@ addEventListener("error", () => bulle("Un problème est survenu. Recommence."));
 addEventListener("unhandledrejection", () => bulle("Un problème est survenu. Recommence."));
 
 /* ===== SECTION : Histoires (publiées + ajoutées sur l’appareil) ===== */
-const contenu = JSON.parse($("contenu").textContent), publiees = contenu.histoires, arsenal = contenu.arsenal || [];      // arsenal : armes qui n’appartiennent qu’aux jeux
+const contenu = JSON.parse($("contenu").textContent), publiees = contenu.histoires, arsenal = contenu.arsenal || [], { questions: quizDonnees, cartes: quizCartes, photos: quizPhotos } = JSON.parse($("contenu-quiz").textContent);      // arsenal : armes qui n’appartiennent qu’aux jeux
 let locales = [], courante = null;
 /** Une histoire modifiée sur l’appareil remplace celle du site qui porte le même identifiant. */
 function liste() { return [...locales, ...publiees.filter((p) => !locales.some((l) => l.id === p.id))]; }
@@ -61,7 +62,7 @@ function dessinerGrille() {
   const livres = liste().map((h) => {
     const b = el("button", { className: "livre", onclick: () => aller(h.id) });
     if (h.couverture) b.append(el("img", { src: adresse(h.couverture, urlsGrille), alt: "" }));
-    b.append(el("i", { className: "genre", textContent: h.type === "jeu" ? "Jeu" : "Histoire" }), el("span", { textContent: h.titre })); return b;
+    b.append(el("i", { className: "genre", textContent: h.type === "quiz" ? "Quiz" : h.type === "jeu" ? "Jeu" : "Histoire" }), el("span", { textContent: h.titre })); return b;
   });
   $("grille").replaceChildren(...livres, el("button", { className: "livre ajout", onclick: () => editer(null) }, icone(PLUS), "Ajouter une histoire"));
 }
@@ -80,7 +81,7 @@ function afficherPage() {
   }
   scrollTo(0, 0);
 }
-addEventListener("popstate", () => { if (JEU.enJeu()) JEU.quitter(); else if (!$("ra").hidden) quitterVue(); else afficherPage(); });
+addEventListener("popstate", () => { if (JEU.enJeu()) JEU.quitter(); else if (QUIZ.enQuiz()) QUIZ.fermerQuiz(); else if (!$("ra").hidden) quitterVue(); else afficherPage(); });
 clic("b-retour", () => { if (history.state?.depuisAppli) history.back(); else { history.replaceState(null, "", "./"); afficherPage(); } });
 
 /* ===== SECTION : Lecteur audio ===== */
@@ -97,7 +98,7 @@ function ouvrirHistoire(h) {
     }
   }
   $("h-titre").textContent = h.titre; $("h-resume").textContent = h.resume || ""; $("h-resume").hidden = !h.resume;
-  const jeu = h.type === "jeu", chezMoi = jeu && h.lieu !== "terrain"; $("b-jouer").hidden = !chezMoi || !arPossible; $("b-virtuel").textContent = chezMoi ? "Jouer sans caméra" : "Jouer"; $("h-regles").textContent = h.regles || ""; $("b-virtuel").hidden = $("h-regles").hidden = !jeu; $("b-virtuel").className = arPossible && chezMoi ? "" : "primaire";
+  const quiz = h.type === "quiz", jeu = h.type === "jeu" || quiz, chezMoi = jeu && !quiz && h.lieu !== "terrain"; $("b-jouer").hidden = !chezMoi || !arPossible; $("b-virtuel").textContent = quiz ? "Commencer le quiz" : chezMoi ? "Jouer sans caméra" : "Jouer"; $("h-regles").textContent = h.regles || ""; $("b-virtuel").hidden = $("h-regles").hidden = !jeu; $("b-virtuel").className = arPossible && chezMoi ? "" : "primaire";
   for (const b of document.querySelectorAll("[data-option=modifier],[data-option=exporter]")) b.hidden = jeu;      // un jeu ne se modifie pas dans l’appli
   $("lecteur").hidden = !h.audio; $("sans-audio").hidden = !!h.audio || jeu;
   $("h-credits").textContent = h.modeles.filter((m) => m.credit).map((m) => "3D : " + m.credit).join("\n"); $("h-sources").hidden = !$("h-credits").textContent; dessinerObjets();
@@ -304,9 +305,9 @@ clic("r-main", () => ouvrirTuto(true));
 const urlsFiche = [];
 /** Lit un texte avec la voix française de l’appareil. Un second appui arrête la lecture. */
 let voixEnCours = null;
-function taire() { voixEnCours = null; try { speechSynthesis.cancel(); } catch (e) { /* voix absente */ } document.querySelectorAll(".voix").forEach((b) => { b.lastChild.textContent = "Lire à voix haute"; }); }
+function taire() { voixEnCours = null; try { speechSynthesis.cancel(); } catch (e) { /* voix absente */ } document.querySelectorAll(".voix").forEach((b) => { b.lastChild.textContent = "Lire à voix haute"; }); document.querySelectorAll(".q-ecouter.parle").forEach((b) => b.classList.remove("parle")); }
 function lireTexte(b, texte) {
-  if (voixEnCours === b) { taire(); return; } taire(); voixEnCours = b; b.lastChild.textContent = "Arrêter la lecture"; audio.pause();
+  if (voixEnCours === b) { taire(); return; } taire(); voixEnCours = b; if (b.classList.contains("voix")) b.lastChild.textContent = "Arrêter la lecture"; else b.classList.add("parle"); audio.pause();
   // Une phrase à la fois : certains téléphones coupent les longs textes.
   const v = speechSynthesis.getVoices().filter((x) => /^fr/i.test(x.lang)), voix = v.find((x) => x.localService) || v[0], phrases = texte.match(/[^.!?]+[.!?]*/g) || [];
   phrases.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "fr-FR"; if (voix) u.voice = voix; u.rate = 0.98; if (i === phrases.length - 1) u.onend = () => { if (voixEnCours === b) taire(); }; speechSynthesis.speak(u); });
@@ -380,7 +381,7 @@ function quitterVue() { const ar = $("zone3d").hidden; RA.fermer(); if (!ar) fer
 clic("r-quitter", quitterVue);
 // Un toucher sur l’interface ne doit pas compter aussi comme un toucher dans la pièce.
 $("ra").addEventListener("beforexrselect", (e) => e.preventDefault());
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("ra").hidden) { if ($("r-fiche").hidden) $("r-quitter").click(); else fermerFiche(); } });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && QUIZ.enQuiz()) QUIZ.fermerQuiz(); else if (e.key === "Escape" && !$("ra").hidden) { if ($("r-fiche").hidden) $("r-quitter").click(); else fermerFiche(); } });
 
 $("d-fiche").addEventListener("close", taire);
 /* ===== SECTION : Jeux « Eden’s War » et « Taupe Gun » ===== */
@@ -397,7 +398,9 @@ clic("b-jouer", async () => {
     await demander("Le jeu ne s’est pas lancé", refus ? "Autorise la caméra pour ce site, puis recommence." : "Vérifie que « Services Google Play pour la RA » est installé et à jour, puis recommence.\nDétail : " + (e?.message || e), "J’ai compris", "");
   } finally { $("b-jouer").disabled = false; }
 });
-clic("b-virtuel", () => { JEU[courante.lieu === "terrain" ? "jouerTaupe" : "jouerVirtuel"](optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); });
+clic("b-virtuel", () => {
+  if (courante.type === "quiz") { QUIZ.ouvrirQuiz({ donnees: quizDonnees, cartes: quizCartes, photos: quizPhotos, lire: D.lire, ecrire: D.ecrire, taire, lireTexte, surFin() { if (history.state?.vue) { ignorerRetour = true; history.back(); } } }); history.pushState({ depuisAppli: true, vue: true }, ""); return; }
+  JEU[courante.lieu === "terrain" ? "jouerTaupe" : "jouerVirtuel"](optionsJeu()); history.pushState({ depuisAppli: true, vue: true }, ""); });
 
 /* ===== SECTION : Tags NFC ===== */
 const nfcPossible = "NDEFReader" in window; let ecoute = false, ecritEnCours = false;
@@ -411,7 +414,7 @@ clic("b-scan", async () => {
         for (const r of message.records) {
           if (r.recordType !== "url" && r.recordType !== "absolute-url") continue;
           let id = null; try { const u = new URL(new TextDecoder().decode(r.data)); if (u.origin === location.origin) id = u.searchParams.get("h"); } catch (e) { /* adresse illisible */ }
-          if (id && D.RE_ID.test(id)) { if (courante?.id !== id && $("ra").hidden && !JEU.enJeu()) aller(id); return; }
+          if (id && D.RE_ID.test(id)) { if (courante?.id !== id && $("ra").hidden && !JEU.enJeu() && !QUIZ.enQuiz()) aller(id); return; }
         }
         bulle("Ce tag n’ouvre rien dans Le QG d’Eden.");
       };
@@ -514,8 +517,9 @@ const menus = {
   ajouter: () => editer(null), importer,
   exporter: () => (locales.length ? telecharger(locales, "mes-histoires") : bulle("Tu n’as pas encore ajouté d’histoire.")),
   async effacer() {
-    if (!(await demander("Effacer mes données ?", "Toutes les histoires ajoutées sur cet appareil seront supprimées. Exporte-les avant si tu veux les garder.", "Tout effacer"))) return;
+    if (!(await demander("Effacer mes données ?", "Toutes les histoires ajoutées, tes records, tes résultats et tes images du quiz seront supprimés de cet appareil. Exporte tes histoires avant si tu veux les garder.", "Tout effacer"))) return;
     for (const h of locales) await D.supprimer(h.id);
+    await QUIZ.effacerImages();
     try { Object.keys(localStorage).filter((k) => k.startsWith("eden.")).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* stockage bloqué */ }
     await relire(); afficherPage(); bulle("Tes données sont effacées.");
   },
@@ -564,4 +568,4 @@ relire().then(() => {
   // Après un scan, certains téléphones acceptent la lecture immédiate ; sinon la personne touche « Écouter ».
   if (courante?.audio) audio.play().catch(() => {});
 });
-if (location.hostname === "localhost") { window.__ra = RA; window.__jeu = JEU; }      // accès réservé aux essais en local
+if (location.hostname === "localhost") { window.__ra = RA; window.__jeu = JEU; window.__quiz = QUIZ; }      // accès réservé aux essais en local

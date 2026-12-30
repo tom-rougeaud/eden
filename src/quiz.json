@@ -1,0 +1,2936 @@
+{
+ "version": 2,
+ "images": [
+  [
+   "Grandes figures",
+   "Des portraits anciens, souvent libres de droits.",
+   [
+    [
+     "clemenceau",
+     "Georges Clemenceau"
+    ],
+    [
+     "foch",
+     "Maréchal Foch"
+    ],
+    [
+     "petain",
+     "Philippe Pétain"
+    ],
+    [
+     "de-gaulle",
+     "Général de Gaulle"
+    ],
+    [
+     "leclerc",
+     "Général Leclerc"
+    ],
+    [
+     "moulin",
+     "Jean Moulin"
+    ],
+    [
+     "aubrac",
+     "Lucie Aubrac"
+    ],
+    [
+     "baker",
+     "Joséphine Baker"
+    ],
+    [
+     "curie",
+     "Marie Curie"
+    ],
+    [
+     "guynemer",
+     "Georges Guynemer"
+    ],
+    [
+     "frank",
+     "Anne Frank"
+    ],
+    [
+     "churchill",
+     "Winston Churchill"
+    ],
+    [
+     "roosevelt",
+     "Franklin Roosevelt"
+    ],
+    [
+     "eisenhower",
+     "Dwight Eisenhower"
+    ],
+    [
+     "staline",
+     "Joseph Staline"
+    ],
+    [
+     "hitler",
+     "Adolf Hitler"
+    ]
+   ]
+  ],
+  [
+   "Jaquettes de Call of Duty",
+   "Photographie tes propres boîtes de jeu. Ces images restent sur cet appareil.",
+   [
+    [
+     "cod1",
+     "Call of Duty (2003)"
+    ],
+    [
+     "cod2",
+     "Call of Duty 2 (2005)"
+    ],
+    [
+     "cod3",
+     "Call of Duty 3 (2006)"
+    ],
+    [
+     "cod-waw",
+     "World at War (2008)"
+    ],
+    [
+     "cod-mw",
+     "Modern Warfare (2007)"
+    ],
+    [
+     "cod-bo",
+     "Black Ops (2010)"
+    ],
+    [
+     "cod-ww2",
+     "Call of Duty: WWII (2017)"
+    ],
+    [
+     "cod-van",
+     "Vanguard (2021)"
+    ]
+   ]
+  ],
+  [
+   "Scènes de Call of Duty",
+   "Des captures faites avec ton jeu. Choisis une scène sans violence.",
+   [
+    [
+     "scene-stalingrad",
+     "Call of Duty : la traversée de la Volga"
+    ],
+    [
+     "scene-hoc",
+     "Call of Duty 2 : la pointe du Hoc"
+    ],
+    [
+     "scene-reichstag",
+     "World at War : le Reichstag"
+    ],
+    [
+     "scene-omaha",
+     "Call of Duty: WWII : la plage d’Omaha"
+    ]
+   ]
+  ],
+  [
+   "Autres photos",
+   "Elles complètent les questions déjà jouables.",
+   [
+    [
+     "exode",
+     "Exode de 1940"
+    ],
+    [
+     "garance",
+     "Soldat français en pantalon rouge, 1914"
+    ],
+    [
+     "radio",
+     "Poste de radio des années 1940"
+    ],
+    [
+     "rethondes",
+     "Clairière de l’Armistice"
+    ],
+    [
+     "ste-mere",
+     "Clocher de Sainte-Mère-Église"
+    ],
+    [
+     "ticket",
+     "Tickets de rationnement"
+    ],
+    [
+     "tirailleurs",
+     "Tirailleurs sénégalais"
+    ]
+   ]
+  ]
+ ],
+ "auteur": "Tom Rougeaud, avec l’aide de l’IA Claude Opus 5.6 (Anthropic)",
+ "categories": [
+  {
+   "id": "ww",
+   "nom": "WW1 ou WW2 ?",
+   "sous": "Une image, deux boutons"
+  },
+  {
+   "id": "14",
+   "nom": "Première Guerre mondiale",
+   "sous": "1914 – 1918"
+  },
+  {
+   "id": "39",
+   "nom": "Seconde Guerre mondiale",
+   "sous": "1939 – 1945"
+  },
+  {
+   "id": "fig",
+   "nom": "Grandes figures",
+   "sous": "Qui a fait quoi ?"
+  },
+  {
+   "id": "uni",
+   "nom": "Soldats et uniformes",
+   "sous": "Casques et tenues"
+  },
+  {
+   "id": "mac",
+   "nom": "Chars, avions, machines",
+   "sous": "Ils roulent, ils volent"
+  },
+  {
+   "id": "carte",
+   "nom": "Sur la carte",
+   "sous": "Place le repère"
+  },
+  {
+   "id": "dat",
+   "nom": "Dates",
+   "sous": "Trouve, range, calcule"
+  },
+  {
+   "id": "vf",
+   "nom": "Vrai ou faux ?",
+   "sous": "Attention aux pièges"
+  },
+  {
+   "id": "vie",
+   "nom": "La vie et la mémoire",
+   "sous": "Les familles, le souvenir"
+  },
+  {
+   "id": "cod",
+   "nom": "Call of Duty et l’Histoire",
+   "sous": "Le vrai et le faux"
+  }
+ ],
+ "questions": [
+  {
+   "t": "qcm",
+   "q": "En quelle année commence la Première Guerre mondiale ?",
+   "rep": [
+    "1914",
+    "1870",
+    "1939",
+    "1945"
+   ],
+   "ind": "On l’appelle souvent « la guerre de 14 ».",
+   "syn": "La [m:Première Guerre mondiale] commence pendant l’été [d:1914]. D’un côté, il y a surtout la [l:France], le [l:Royaume-Uni] et la [l:Russie]. De l’autre, l’[l:Allemagne] et l’[l:Autriche-Hongrie]. Elle dure plus de quatre ans.",
+   "c": [
+    "14",
+    "dat"
+   ],
+   "id": "14-1"
+  },
+  {
+   "t": "annee",
+   "q": "En quelle année se termine la Première Guerre mondiale ?",
+   "annee": 1918,
+   "min": 1910,
+   "max": 1925,
+   "ind": "C’est quatre ans après 1914.",
+   "syn": "Les combats s’arrêtent le [d:11 novembre 1918], à 11 heures. Ce jour-là, les cloches sonnent partout en [l:France].",
+   "c": [
+    "14",
+    "dat"
+   ],
+   "id": "14-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment appelle-t-on les soldats français de 14-18 ?",
+   "rep": [
+    "Les poilus",
+    "Les chevaliers",
+    "Les mousquetaires",
+    "Les grognards"
+   ],
+   "ind": "Dans les tranchées, il est difficile de se raser.",
+   "syn": "On les appelle les [m:poilus]. Le mot voulait dire « courageux ». Et beaucoup portaient aussi la barbe ou la moustache !",
+   "img": "poilus",
+   "c": [
+    "14"
+   ],
+   "id": "14-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Où les soldats s’abritent-ils pendant des mois ?",
+   "rep": [
+    "Dans des tranchées",
+    "Dans des châteaux forts",
+    "Dans des bateaux",
+    "Dans des immeubles"
+   ],
+   "ind": "C’est un long fossé creusé dans la terre.",
+   "syn": "Une [m:tranchée] est un long fossé qui protège des balles. Les soldats y vivent dans la [m:boue], le froid, avec les rats et les poux.",
+   "img": "tranchee",
+   "c": [
+    "14"
+   ],
+   "id": "14-4"
+  },
+  {
+   "t": "vf",
+   "q": "La bataille de Verdun a duré une semaine.",
+   "vrai": false,
+   "syn": "C’est faux. Elle dure de [d:février à décembre 1916], soit 300 jours. [l:Verdun] est devenue le symbole du courage et de la souffrance des soldats, français et allemands.",
+   "img": "ossuaire",
+   "c": [
+    "14",
+    "vf"
+   ],
+   "id": "14-5"
+  },
+  {
+   "t": "qcm",
+   "q": "En septembre 1914, à quoi servent les taxis de Paris ?",
+   "rep": [
+    "À transporter des soldats",
+    "À livrer du pain",
+    "À promener les touristes",
+    "À éteindre les incendies"
+   ],
+   "ind": "L’armée allemande s’approche de Paris. Il faut faire vite.",
+   "syn": "Des centaines de [m:taxis] conduisent des soldats vers la bataille de la [l:Marne]. L’armée allemande est arrêtée près de [l:Paris]. On parle des « taxis de la Marne ».",
+   "img": "taxi",
+   "c": [
+    "14"
+   ],
+   "id": "14-6"
+  },
+  {
+   "t": "vf",
+   "q": "Des animaux ont aidé les soldats pendant la guerre.",
+   "vrai": true,
+   "syn": "C’est vrai. Les [m:chevaux] tirent les canons. Les [m:pigeons] portent des messages. Les [m:chiens] cherchent les blessés. Beaucoup sont morts, eux aussi.",
+   "img": "chien",
+   "c": [
+    "14",
+    "vf"
+   ],
+   "id": "14-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel événement met le feu aux poudres, le 28 juin 1914 ?",
+   "rep": [
+    "L’assassinat d’un archiduc à Sarajevo",
+    "Le naufrage d’un paquebot",
+    "Une éruption volcanique",
+    "Un match de football"
+   ],
+   "ind": "Un prince d’Autriche-Hongrie est en voyage dans une ville des Balkans.",
+   "syn": "L’archiduc [p:François-Ferdinand] est tué à [l:Sarajevo]. L’[l:Autriche-Hongrie] attaque la Serbie. Par le jeu des [m:alliances], les pays entrent en guerre les uns après les autres.",
+   "c": [
+    "14"
+   ],
+   "id": "14-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Pourquoi le 11 novembre est-il un jour férié ?",
+   "rep": [
+    "On se souvient de l’armistice de 1918",
+    "C’est la fête des écoles",
+    "C’est l’anniversaire de Napoléon",
+    "C’est le premier jour de l’hiver"
+   ],
+   "ind": "Ce jour-là, les armes se sont tues.",
+   "syn": "Un [m:armistice] est un accord pour arrêter les combats. Celui de 1918 est signé le [d:11 novembre]. Chaque année, on se réunit devant le [m:monument aux morts].",
+   "img": "monument",
+   "c": [
+    "14",
+    "vie"
+   ],
+   "id": "14-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel grand pays rejoint la France en 1917 ?",
+   "rep": [
+    "Les États-Unis",
+    "Le Brésil",
+    "L’Espagne",
+    "La Suisse"
+   ],
+   "ind": "Ses soldats traversent l’océan Atlantique.",
+   "syn": "Les [l:États-Unis] entrent en guerre en [d:avril 1917]. Leurs soldats, surnommés les [m:Sammies], arrivent peu à peu et aident à gagner la guerre.",
+   "c": [
+    "14"
+   ],
+   "id": "14-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Que font beaucoup de femmes pendant que les hommes sont au front ?",
+   "rep": [
+    "Elles travaillent dans les usines et les champs",
+    "Elles partent en vacances",
+    "Elles arrêtent toutes de travailler",
+    "Elles construisent des pyramides"
+   ],
+   "ind": "Il faut bien remplacer ceux qui sont partis.",
+   "syn": "Les femmes font tourner le pays. Elles labourent, soignent les blessés et fabriquent des obus. Celles qui travaillent dans les usines d’armes s’appellent les [m:munitionnettes].",
+   "img": "munitionnettes",
+   "c": [
+    "14",
+    "vie"
+   ],
+   "id": "14-11"
+  },
+  {
+   "t": "ordre",
+   "q": "Remets la Première Guerre mondiale dans l’ordre.",
+   "items": [
+    [
+     "Attentat de Sarajevo",
+     "juin 1914"
+    ],
+    [
+     "Taxis de la Marne",
+     "septembre 1914"
+    ],
+    [
+     "Bataille de Verdun",
+     "1916"
+    ],
+    [
+     "Arrivée des États-Unis",
+     "1917"
+    ],
+    [
+     "Armistice",
+     "11 novembre 1918"
+    ]
+   ],
+   "ind": "L’attentat déclenche tout. L’armistice arrête tout.",
+   "syn": "Retiens trois dates : [d:1914], la guerre commence. [d:1916], c’est la bataille de [l:Verdun]. [d:1918], c’est l’[m:armistice].",
+   "c": [
+    "14",
+    "dat"
+   ],
+   "id": "14-12"
+  },
+  {
+   "t": "qcm",
+   "q": "En France, quelle fleur rappelle les soldats de 14-18 ?",
+   "rep": [
+    "Le bleuet",
+    "La rose",
+    "Le tournesol",
+    "La tulipe"
+   ],
+   "ind": "Sa couleur est dans son nom.",
+   "syn": "Le [m:bleuet] poussait encore dans la terre retournée par les obus. Au [l:Royaume-Uni], on porte plutôt un [m:coquelicot].",
+   "img": "bleuet",
+   "c": [
+    "14",
+    "vie"
+   ],
+   "id": "14-13"
+  },
+  {
+   "t": "vf",
+   "q": "En 1914, tout le monde pense que la guerre durera quatre ans.",
+   "vrai": false,
+   "syn": "C’est faux. Beaucoup de soldats croient rentrer avant [d:Noël]. Mais les deux armées s’enterrent dans les [m:tranchées], et la guerre dure quatre ans.",
+   "c": [
+    "14",
+    "vf"
+   ],
+   "id": "14-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel château signe-t-on le traité de paix, en 1919 ?",
+   "rep": [
+    "Versailles",
+    "Chambord",
+    "Chenonceau",
+    "Fontainebleau"
+   ],
+   "ind": "C’était le château de Louis XIV.",
+   "syn": "Le [m:traité de Versailles] est signé le [d:28 juin 1919], dans la galerie des Glaces. L’[l:Allemagne] doit payer très cher. Beaucoup d’Allemands trouvent ce traité injuste.",
+   "c": [
+    "14"
+   ],
+   "id": "14-15"
+  },
+  {
+   "t": "qcm",
+   "q": "À quoi sert ce masque ?",
+   "rep": [
+    "À se protéger des gaz",
+    "À nager sous l’eau",
+    "À faire peur aux chevaux",
+    "À se déguiser"
+   ],
+   "ind": "Une arme nouvelle rend l’air dangereux à respirer.",
+   "syn": "En [d:1915], l’armée allemande utilise des [m:gaz toxiques] à [l:Ypres], en Belgique. Les deux camps en lancent ensuite. Chaque soldat reçoit alors un masque.",
+   "img": "gaz",
+   "c": [
+    "14"
+   ],
+   "id": "14-16"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque mot à sa définition.",
+   "paires": [
+    [
+     "Armistice",
+     "Accord pour arrêter les combats"
+    ],
+    [
+     "Tranchée",
+     "Long fossé qui protège"
+    ],
+    [
+     "Front",
+     "Endroit où l’on se bat"
+    ],
+    [
+     "Obus",
+     "Gros projectile tiré par un canon"
+    ]
+   ],
+   "ind": "L’armistice, c’est le 11 novembre.",
+   "syn": "Le [m:front] est la ligne où les armées se battent. Loin du front, on parle de [m:l’arrière] : c’est là que vivent les familles.",
+   "c": [
+    "14"
+   ],
+   "id": "14-17"
+  },
+  {
+   "t": "qcm",
+   "q": "Combien de soldats français sont morts pendant cette guerre ?",
+   "rep": [
+    "Environ 1,4 million",
+    "Environ 1 000",
+    "Environ 20 000",
+    "Aucun"
+   ],
+   "ind": "Presque chaque village a perdu des habitants.",
+   "syn": "Environ [m:1,4 million] de soldats français sont morts. C’est pour cela que presque chaque commune a son [m:monument aux morts], avec la liste des noms.",
+   "img": "monument",
+   "c": [
+    "14",
+    "vie"
+   ],
+   "id": "14-18"
+  },
+  {
+   "t": "annee",
+   "q": "En quelle année commence la Seconde Guerre mondiale ?",
+   "annee": 1939,
+   "min": 1930,
+   "max": 1945,
+   "ind": "C’est 21 ans après la fin de la Première.",
+   "syn": "Le [d:1er septembre 1939], l’Allemagne de [p:Hitler] attaque la [l:Pologne]. La [l:France] et le [l:Royaume-Uni] lui déclarent la guerre deux jours plus tard.",
+   "c": [
+    "39",
+    "dat"
+   ],
+   "id": "39-1"
+  },
+  {
+   "t": "annee",
+   "q": "En quelle année se termine la Seconde Guerre mondiale ?",
+   "annee": 1945,
+   "min": 1935,
+   "max": 1955,
+   "ind": "Elle dure six ans, à partir de 1939.",
+   "syn": "En Europe, la guerre finit le [d:8 mai 1945]. En Asie, le [l:Japon] signe sa défaite le [d:2 septembre 1945].",
+   "c": [
+    "39",
+    "dat"
+   ],
+   "id": "39-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Que se passe-t-il le 6 juin 1944 ?",
+   "rep": [
+    "Le débarquement en Normandie",
+    "La prise de la Bastille",
+    "Le premier pas sur la Lune",
+    "La construction de la tour Eiffel"
+   ],
+   "ind": "Des milliers de bateaux traversent la Manche.",
+   "syn": "Le [d:6 juin 1944], plus de 150 000 soldats alliés arrivent par la mer et par les airs en [l:Normandie]. C’est le [m:Débarquement], aussi appelé le [m:jour J]. La libération de la France commence.",
+   "img": "dday",
+   "c": [
+    "39"
+   ],
+   "id": "39-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Que font les résistants ?",
+   "rep": [
+    "Ils luttent en secret contre l’occupant",
+    "Ils fabriquent des ampoules",
+    "Ils jouent au théâtre",
+    "Ils partent en croisière"
+   ],
+   "ind": "Ils agissent cachés, souvent la nuit.",
+   "syn": "La [m:Résistance], c’est le refus d’obéir à l’occupant. Les résistants cachent des gens, impriment des journaux et sabotent des trains. Ils risquent la prison et la mort.",
+   "c": [
+    "39"
+   ],
+   "id": "39-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment le général de Gaulle appelle-t-il à continuer le combat, le 18 juin 1940 ?",
+   "rep": [
+    "Par la radio, depuis Londres",
+    "Par la télévision, depuis Paris",
+    "Par une lettre à chaque Français",
+    "Par un message sur Internet"
+   ],
+   "ind": "À cette époque, presque personne n’a la télévision.",
+   "syn": "[p:Charles de Gaulle] parle à la radio anglaise, la [m:BBC], à [l:Londres]. Peu de gens l’entendent ce jour-là. Mais l’[m:appel du 18 juin] est devenu célèbre : il donne de l’espoir.",
+   "img": "radio",
+   "c": [
+    "39"
+   ],
+   "id": "39-5"
+  },
+  {
+   "t": "vf",
+   "q": "Paris est libérée avant le Débarquement en Normandie.",
+   "vrai": false,
+   "syn": "C’est faux. Paris est libérée deux mois après. Le peuple de Paris se soulève. Les soldats du général [p:Leclerc] et les Américains arrivent. [l:Paris] est libre le [d:25 août 1944].",
+   "img": "paris44",
+   "c": [
+    "39",
+    "vf"
+   ],
+   "id": "39-6"
+  },
+  {
+   "t": "qcm",
+   "q": "À quoi servent les tickets de rationnement ?",
+   "rep": [
+    "À acheter un peu de nourriture",
+    "À prendre le train gratuitement",
+    "À aller au cinéma",
+    "À gagner un cadeau"
+   ],
+   "ind": "Pendant la guerre, on manque de tout.",
+   "syn": "Pendant l’[m:Occupation], la nourriture est rare. Avec des [m:tickets], chacun a droit à une petite part de pain, de viande ou de sucre. C’est le [m:rationnement].",
+   "img": "ticket",
+   "c": [
+    "39",
+    "vie"
+   ],
+   "id": "39-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est obligé de porter une étoile jaune ?",
+   "rep": [
+    "Les Juifs",
+    "Les facteurs",
+    "Les médecins",
+    "Les maîtres d’école"
+   ],
+   "ind": "Les nazis veulent les mettre à l’écart et les humilier.",
+   "syn": "En [d:1942], dans la zone occupée, les nazis obligent les [m:Juifs] de plus de six ans à porter une étoile jaune. C’est du [m:racisme] et de l’[m:antisémitisme], la haine des Juifs. Aujourd’hui, la loi l’interdit.",
+   "img": "etoile",
+   "c": [
+    "39"
+   ],
+   "id": "39-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Que veut dire le mot « Shoah » ?",
+   "rep": [
+    "Le meurtre de millions de Juifs par les nazis",
+    "Une bataille navale",
+    "Un traité de paix",
+    "Une chanson de soldats"
+   ],
+   "ind": "C’est un crime immense, que l’on n’oublie pas.",
+   "syn": "Les [m:nazis] et leurs complices ont assassiné environ [m:six millions] de Juifs d’Europe, dont beaucoup d’enfants. Ils ont aussi tué des Tsiganes. C’est un [m:génocide]. On en parle pour que cela ne recommence jamais.",
+   "img": "auschwitz",
+   "c": [
+    "39"
+   ],
+   "id": "39-9"
+  },
+  {
+   "t": "vf",
+   "q": "Des gens ont risqué leur vie pour cacher des enfants juifs.",
+   "vrai": true,
+   "syn": "C’est vrai. On les appelle les [m:Justes]. Au [l:Chambon-sur-Lignon], tout un village a caché des familles. Même dans les moments terribles, on peut choisir d’aider.",
+   "c": [
+    "39",
+    "vf"
+   ],
+   "id": "39-10"
+  },
+  {
+   "t": "ordre",
+   "q": "Remets la Seconde Guerre mondiale dans l’ordre.",
+   "items": [
+    [
+     "Attaque de la Pologne",
+     "septembre 1939"
+    ],
+    [
+     "Appel du général de Gaulle",
+     "juin 1940"
+    ],
+    [
+     "Débarquement en Normandie",
+     "juin 1944"
+    ],
+    [
+     "Libération de Paris",
+     "août 1944"
+    ],
+    [
+     "Fin de la guerre en Europe",
+     "8 mai 1945"
+    ]
+   ],
+   "ind": "L’appel vient juste après la défaite de la France.",
+   "syn": "Retiens : [d:1939], la guerre commence. [d:1940], la France est battue. [d:1944], elle est libérée. [d:1945], la guerre est finie.",
+   "c": [
+    "39",
+    "dat"
+   ],
+   "id": "39-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Que fête-t-on le 8 mai ?",
+   "rep": [
+    "La victoire de 1945 en Europe",
+    "La fête du Travail",
+    "La rentrée des classes",
+    "L’arrivée du printemps"
+   ],
+   "ind": "C’est la fin d’une guerre.",
+   "syn": "Le [d:8 mai 1945], l’[l:Allemagne] nazie a perdu. La guerre s’arrête en Europe. En France, c’est un [m:jour férié].",
+   "c": [
+    "39"
+   ],
+   "id": "39-12"
+  },
+  {
+   "t": "qcm",
+   "q": "En 1940, comment s’appelle la ligne qui coupe la France en deux ?",
+   "rep": [
+    "La ligne de démarcation",
+    "La ligne d’arrivée",
+    "L’équateur",
+    "La ligne de chemin de fer"
+   ],
+   "ind": "Son nom ressemble au mot « marquer ».",
+   "syn": "Au nord, les soldats allemands occupent le pays : c’est la [m:zone occupée]. Au sud, c’est la [m:zone libre], dirigée par le régime de [l:Vichy]. En [d:novembre 1942], les Allemands occupent aussi le sud.",
+   "c": [
+    "39"
+   ],
+   "id": "39-13"
+  },
+  {
+   "t": "qcm",
+   "q": "En mai et juin 1940, pourquoi des millions de gens sont-ils sur les routes ?",
+   "rep": [
+    "Ils fuient l’armée allemande",
+    "Ils partent en vacances",
+    "Ils vont voir un match",
+    "Ils déménagent pour l’école"
+   ],
+   "ind": "Ils emportent ce qu’ils peuvent, sur des charrettes ou des vélos.",
+   "syn": "C’est l’[m:exode]. Des millions de personnes quittent leur maison et partent vers le sud. Beaucoup d’enfants perdent leurs parents en chemin.",
+   "img": "exode",
+   "c": [
+    "39",
+    "vie"
+   ],
+   "id": "39-14"
+  },
+  {
+   "t": "vf",
+   "q": "En France, les femmes ont voté pour la première fois en 1945.",
+   "vrai": true,
+   "syn": "C’est vrai. Elles obtiennent le [m:droit de vote] en [d:1944] et votent pour la première fois le [d:29 avril 1945]. Beaucoup avaient participé à la [m:Résistance].",
+   "c": [
+    "39",
+    "vf"
+   ],
+   "id": "39-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Pourquoi garde-t-on les ruines d’Oradour-sur-Glane ?",
+   "rep": [
+    "Pour ne pas oublier",
+    "Pour tourner des films",
+    "Parce qu’on manque de camions",
+    "Pour jouer à cache-cache"
+   ],
+   "ind": "C’est un village martyr.",
+   "syn": "Le [d:10 juin 1944], des soldats SS tuent presque tous les habitants d’[l:Oradour-sur-Glane]. On a laissé les ruines comme elles étaient. C’est un [m:lieu de mémoire].",
+   "img": "oradour",
+   "c": [
+    "39"
+   ],
+   "id": "39-16"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle arme nouvelle détruit Hiroshima en août 1945 ?",
+   "rep": [
+    "Une bombe atomique",
+    "Une catapulte",
+    "Un sous-marin",
+    "Une épée laser"
+   ],
+   "ind": "Une seule bombe détruit presque toute la ville.",
+   "syn": "Le [d:6 août 1945], les [l:États-Unis] lancent une [m:bombe atomique] sur [l:Hiroshima], au [l:Japon]. Ce bâtiment est resté debout. Il rappelle le danger de cette arme.",
+   "img": "hiroshima",
+   "c": [
+    "39"
+   ],
+   "id": "39-17"
+  },
+  {
+   "t": "qcm",
+   "q": "À quoi sert la machine Enigma ?",
+   "rep": [
+    "À écrire des messages secrets",
+    "À faire du café",
+    "À taper des recettes",
+    "À compter les avions"
+   ],
+   "ind": "Elle ressemble à une machine à écrire, mais elle mélange les lettres.",
+   "syn": "L’armée allemande codait ses messages avec [m:Enigma]. Des savants polonais, puis britanniques comme [p:Alan Turing], ont percé le secret. Ils ont aidé à raccourcir la guerre.",
+   "img": "enigma",
+   "c": [
+    "39",
+    "mac"
+   ],
+   "id": "39-18"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui a construit ces abris en béton sur les plages ?",
+   "rep": [
+    "L’armée allemande",
+    "Les Romains",
+    "Les pirates",
+    "Les Vikings"
+   ],
+   "ind": "Ils devaient empêcher un débarquement.",
+   "syn": "L’Allemagne nazie construit le [m:mur de l’Atlantique], de la Norvège à la frontière espagnole. Un abri en béton s’appelle un [m:blockhaus] ou un bunker.",
+   "img": "mur",
+   "c": [
+    "39"
+   ],
+   "id": "39-19"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle organisation naît en 1945 pour défendre la paix ?",
+   "rep": [
+    "L’ONU",
+    "La FIFA",
+    "La SNCF",
+    "La NASA"
+   ],
+   "ind": "Son nom veut dire « Organisation des Nations unies ».",
+   "syn": "L’[m:ONU] réunit presque tous les pays du monde. Son but : discuter au lieu de se battre. Son siège est à [l:New York].",
+   "c": [
+    "39"
+   ],
+   "id": "39-20"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque mot à sa définition.",
+   "paires": [
+    [
+     "Occupation",
+     "L’armée ennemie contrôle le pays"
+    ],
+    [
+     "Résistance",
+     "Lutter en secret contre l’occupant"
+    ],
+    [
+     "Collaboration",
+     "Aider l’occupant"
+    ],
+    [
+     "Libération",
+     "Le pays redevient libre"
+    ]
+   ],
+   "ind": "Résister, c’est dire non.",
+   "syn": "Pendant l’[m:Occupation], certains ont choisi la [m:Collaboration], d’autres la [m:Résistance]. Beaucoup essayaient surtout de vivre et de se nourrir.",
+   "c": [
+    "39"
+   ],
+   "id": "39-21"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel était le but de la ligne Maginot ?",
+   "rep": [
+    "Protéger la frontière de la France",
+    "Relier Paris à Marseille",
+    "Transporter l’électricité",
+    "Arrêter les inondations"
+   ],
+   "ind": "Ce sont des forts, enterrés près de l’Allemagne.",
+   "syn": "La [m:ligne Maginot] est une suite de forts souterrains, à l’est de la France. En [d:1940], l’armée allemande passe surtout ailleurs, par les [l:Ardennes].",
+   "img": "maginot",
+   "c": [
+    "39"
+   ],
+   "id": "39-22"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel homme politique français surnommait-on « le Tigre » ?",
+   "rep": [
+    "Georges Clemenceau",
+    "Napoléon",
+    "Jules Ferry",
+    "Louis XIV"
+   ],
+   "ind": "Il dirige la France à la fin de la Première Guerre mondiale.",
+   "syn": "[p:Georges Clemenceau] devient chef du gouvernement en [d:1917]. Il rend visite aux soldats dans les [m:tranchées]. On l’appelle aussi « le Père la Victoire ».",
+   "img": "clemenceau",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel maréchal commande les Alliés à la fin de la guerre de 14-18 ?",
+   "rep": [
+    "Ferdinand Foch",
+    "Vercingétorix",
+    "Le général Leclerc",
+    "Napoléon"
+   ],
+   "ind": "C’est lui qui reçoit les Allemands dans un wagon, le 11 novembre 1918.",
+   "syn": "[p:Ferdinand Foch] dirige toutes les armées alliées en [d:1918]. L’[m:armistice] est signé dans son wagon, en forêt de [l:Compiègne].",
+   "img": "foch",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-2"
+  },
+  {
+   "t": "vf",
+   "q": "Philippe Pétain a eu deux rôles très différents pendant les deux guerres.",
+   "vrai": true,
+   "syn": "C’est vrai. En [d:1916], [p:Pétain] commande à [l:Verdun] : on le voit comme un héros. En [d:1940], il dirige le régime de [l:Vichy], qui [m:collabore] avec les nazis. En [d:1945], il est condamné.",
+   "img": "petain",
+   "c": [
+    "fig",
+    "vf"
+   ],
+   "id": "fig-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui parle à la radio de Londres le 18 juin 1940 ?",
+   "rep": [
+    "Charles de Gaulle",
+    "Winston Churchill",
+    "Philippe Pétain",
+    "Jean Moulin"
+   ],
+   "ind": "Plus tard, il devient président de la République.",
+   "syn": "[p:Charles de Gaulle] refuse la défaite. Il dirige la [m:France libre] depuis [l:Londres], puis Alger. Il devient [m:président de la République] en [d:1959].",
+   "img": "de-gaulle",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui dirige l’Allemagne nazie ?",
+   "rep": [
+    "Adolf Hitler",
+    "Winston Churchill",
+    "Franklin Roosevelt",
+    "Guillaume II"
+   ],
+   "ind": "Il prend le pouvoir en 1933.",
+   "syn": "[p:Adolf Hitler] est un [m:dictateur] : il décide seul et interdit de le critiquer. Il est raciste et [m:antisémite]. Il a déclenché la guerre en Europe et ordonné la [m:Shoah].",
+   "img": "hitler",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est le chef du gouvernement britannique pendant presque toute la guerre ?",
+   "rep": [
+    "Winston Churchill",
+    "Joseph Staline",
+    "Charles de Gaulle",
+    "La reine Victoria"
+   ],
+   "ind": "On le reconnaît à son cigare et au V de la victoire.",
+   "syn": "[p:Winston Churchill] encourage les Britanniques sous les [m:bombardements]. Il fait souvent le signe [m:V], comme « victoire ». Il accueille [p:de Gaulle] à [l:Londres].",
+   "img": "churchill",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel président des États-Unis entre dans la Seconde Guerre mondiale ?",
+   "rep": [
+    "Franklin Roosevelt",
+    "Abraham Lincoln",
+    "George Washington",
+    "John Kennedy"
+   ],
+   "ind": "Il se déplaçait en fauteuil roulant.",
+   "syn": "[p:Franklin Roosevelt] dirige les [l:États-Unis] de [d:1933 à 1945]. Son pays entre en guerre après l’attaque japonaise de [l:Pearl Harbor], en [d:décembre 1941].",
+   "img": "roosevelt",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui a uni les mouvements de la Résistance ?",
+   "rep": [
+    "Jean Moulin",
+    "Georges Guynemer",
+    "Ferdinand Foch",
+    "Victor Hugo"
+   ],
+   "ind": "Ses photos le montrent avec un chapeau et une écharpe.",
+   "syn": "[p:Jean Moulin] rassemble les résistants pour le général [p:de Gaulle]. Arrêté en [d:1943], il est torturé, mais il ne parle pas. Il repose au [l:Panthéon].",
+   "img": "moulin",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel général français libère Paris, puis Strasbourg ?",
+   "rep": [
+    "Le général Leclerc",
+    "Le général Bonaparte",
+    "Le maréchal Foch",
+    "Le général Joffre"
+   ],
+   "ind": "Des chars et beaucoup d’avenues portent son nom.",
+   "syn": "Le général [p:Leclerc] commande la [m:2e division blindée]. Son vrai nom est [p:Philippe de Hauteclocque] : il l’a changé pour protéger sa famille. Il est nommé [m:maréchal] après sa mort.",
+   "img": "leclerc",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui dirige l’Union soviétique pendant la Seconde Guerre mondiale ?",
+   "rep": [
+    "Joseph Staline",
+    "Winston Churchill",
+    "Adolf Hitler",
+    "Le tsar Nicolas II"
+   ],
+   "ind": "Son nom veut dire « l’homme d’acier ».",
+   "syn": "[p:Joseph Staline] est aussi un [m:dictateur]. Son pays, l’[l:URSS], perd plus de 20 millions d’habitants. Ses soldats prennent [l:Berlin] en [d:1945].",
+   "img": "staline",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle artiste célèbre était aussi une espionne de la Résistance ?",
+   "rep": [
+    "Joséphine Baker",
+    "Édith Piaf",
+    "Sarah Bernhardt",
+    "Coco Chanel"
+   ],
+   "ind": "Née aux États-Unis, elle dansait à Paris.",
+   "syn": "[p:Joséphine Baker] cachait des messages dans ses partitions de musique. Elle est entrée au [l:Panthéon] en [d:2021].",
+   "img": "baker",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle savante a équipé des voitures pour soigner les blessés de 14-18 ?",
+   "rep": [
+    "Marie Curie",
+    "Jeanne d’Arc",
+    "Lucie Aubrac",
+    "George Sand"
+   ],
+   "ind": "Elle a reçu deux prix Nobel.",
+   "syn": "[p:Marie Curie] a installé des appareils de [m:radiographie] dans des camions. On voyait ainsi les balles dans le corps. On les appelait les « [m:petites Curies] ».",
+   "img": "curie",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-12"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui a écrit un journal, cachée dans une maison d’Amsterdam ?",
+   "rep": [
+    "Anne Frank",
+    "Marie Curie",
+    "Joséphine Baker",
+    "La comtesse de Ségur"
+   ],
+   "ind": "C’est une jeune fille juive. Son journal est lu dans le monde entier.",
+   "syn": "[p:Anne Frank] se cache pendant deux ans avec sa famille, à [l:Amsterdam]. Elle est arrêtée en [d:1944] et meurt dans un [m:camp]. Son père publie son [m:journal].",
+   "img": "frank",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-13"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel général américain commande le Débarquement ?",
+   "rep": [
+    "Dwight Eisenhower",
+    "George Washington",
+    "John Pershing",
+    "Charles de Gaulle"
+   ],
+   "ind": "Il devient ensuite président des États-Unis.",
+   "syn": "[p:Dwight Eisenhower] décide de la date du [m:Débarquement]. À cause de la tempête, il le retarde d’un jour : du 5 au [d:6 juin 1944].",
+   "img": "eisenhower",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Pourquoi Georges Guynemer est-il célèbre ?",
+   "rep": [
+    "C’était un grand aviateur",
+    "Il a inventé le téléphone",
+    "Il a peint la Joconde",
+    "Il a gagné le Tour de France"
+   ],
+   "ind": "On appelait ces pilotes les « as ».",
+   "syn": "[p:Georges Guynemer] est un [m:as] de l’aviation : il gagne plus de 50 combats aériens. Il disparaît dans le ciel en [d:1917], à 22 ans.",
+   "img": "guynemer",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-15"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque chef à son pays.",
+   "paires": [
+    [
+     "Churchill",
+     "Royaume-Uni"
+    ],
+    [
+     "Roosevelt",
+     "États-Unis"
+    ],
+    [
+     "Hitler",
+     "Allemagne"
+    ],
+    [
+     "Staline",
+     "URSS"
+    ]
+   ],
+   "ind": "Churchill parlait à la radio de Londres.",
+   "syn": "Le [l:Royaume-Uni], les [l:États-Unis] et l’[l:URSS] sont [m:alliés] contre l’Allemagne nazie. La [m:France libre] se bat avec eux.",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-16"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle résistante a organisé l’évasion de son mari, à Lyon ?",
+   "rep": [
+    "Lucie Aubrac",
+    "Anne Frank",
+    "Marie Curie",
+    "Olympe de Gouges"
+   ],
+   "ind": "Beaucoup d’écoles portent son nom.",
+   "syn": "[p:Lucie Aubrac] était professeure d’histoire. En [d:1943], elle aide à libérer son mari, prisonnier des Allemands. Après la guerre, elle racontait la [m:Résistance] dans les écoles.",
+   "img": "aubrac",
+   "c": [
+    "fig"
+   ],
+   "id": "fig-17"
+  },
+  {
+   "t": "qcm",
+   "q": "De quelle couleur est le pantalon des soldats français en août 1914 ?",
+   "rep": [
+    "Rouge",
+    "Vert",
+    "Noir",
+    "Jaune"
+   ],
+   "ind": "Une couleur très facile à voir de loin…",
+   "syn": "Le pantalon est rouge : on dit [m:garance]. Il se voit beaucoup trop. En [d:1915], l’armée choisit un uniforme plus discret, le [m:bleu horizon].",
+   "img": "garance",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle la nouvelle couleur de l’uniforme français, en 1915 ?",
+   "rep": [
+    "Le bleu horizon",
+    "Le rouge cerise",
+    "Le vert pomme",
+    "Le bleu marine"
+   ],
+   "ind": "C’est la couleur du ciel, au loin.",
+   "syn": "Le [m:bleu horizon] se confond un peu avec le ciel. Il remplace le pantalon rouge à partir de [d:1915].",
+   "img": "ble-horizon",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel casque protège les soldats français à partir de 1915 ?",
+   "rep": [
+    "Le casque Adrian",
+    "Le casque à pointe",
+    "Le casque romain",
+    "Le casque de moto"
+   ],
+   "ind": "Il porte le nom d’un officier.",
+   "syn": "Avant, les soldats portent un simple [m:képi] en tissu. Le [m:casque Adrian], en acier, protège mieux la tête des éclats.",
+   "img": "adrian",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle armée portait ce casque à pointe ?",
+   "rep": [
+    "L’armée allemande",
+    "L’armée française",
+    "L’armée américaine",
+    "L’armée romaine"
+   ],
+   "ind": "Il est surtout porté au début de la guerre de 14.",
+   "syn": "Le [m:casque à pointe] allemand est en cuir. Il protège mal. En [d:1916], l’armée allemande le remplace par un casque en acier.",
+   "img": "pointe",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel pays utilisait ce casque plat, comme une assiette ?",
+   "rep": [
+    "Le Royaume-Uni",
+    "L’Allemagne",
+    "Le Japon",
+    "L’Italie"
+   ],
+   "ind": "Ses soldats parlent anglais. On les surnomme les « Tommies ».",
+   "syn": "Ce casque plat s’appelle le [m:casque Brodie]. Sa forme large protège des éclats qui tombent du ciel. Les Britanniques, puis les Américains, le portent.",
+   "img": "brodie",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Ce petit char français de 1917 a été fabriqué par une marque de voitures. Laquelle ?",
+   "rep": [
+    "Renault",
+    "Ferrari",
+    "Peugeot",
+    "Toyota"
+   ],
+   "ind": "Cette marque existe toujours. Son logo est un losange.",
+   "syn": "Le [m:Renault FT] est très moderne : sa [m:tourelle] tourne sur elle-même. Presque tous les chars l’ont copiée ensuite.",
+   "img": "ft17",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel pays utilise les premiers chars d’assaut, en 1916 ?",
+   "rep": [
+    "Le Royaume-Uni",
+    "L’Espagne",
+    "La Grèce",
+    "Le Canada"
+   ],
+   "ind": "Leur nom de code était « tank », comme un réservoir d’eau.",
+   "syn": "Les premiers [m:chars] apparaissent pendant la bataille de la [l:Somme], en [d:septembre 1916]. Pour garder le secret, les Britanniques parlent de « [m:tanks] », c’est-à-dire de réservoirs.",
+   "img": "mark1",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-7"
+  },
+  {
+   "t": "vf",
+   "q": "Pendant la guerre de 14, certains avions avaient trois ailes superposées.",
+   "vrai": true,
+   "syn": "C’est vrai. On les appelle des [m:triplans]. Le plus connu est celui du pilote allemand [p:Manfred von Richthofen], surnommé le [m:Baron rouge].",
+   "img": "triplan",
+   "c": [
+    "mac",
+    "vf"
+   ],
+   "id": "uni-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel char américain a libéré beaucoup de villes de France ?",
+   "rep": [
+    "Le Sherman",
+    "Le Tigre",
+    "Le Panda",
+    "Le Renault FT"
+   ],
+   "ind": "Il porte le nom d’un général américain.",
+   "syn": "Le [m:Sherman] est fabriqué à près de 50 000 exemplaires. La division du général [p:Leclerc] en utilise aussi.",
+   "img": "sherman",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-9"
+  },
+  {
+   "t": "qcm",
+   "q": "À quel pays appartient ce char, le Tigre ?",
+   "rep": [
+    "L’Allemagne",
+    "La France",
+    "Les États-Unis",
+    "La Chine"
+   ],
+   "ind": "Il est énorme, lourd et redouté des Alliés.",
+   "syn": "Le [m:Tigre] allemand pèse plus de 50 tonnes. Il est puissant, mais lent, rare, et il tombe souvent en panne.",
+   "img": "tigre",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel avion a défendu l’Angleterre en 1940 ?",
+   "rep": [
+    "Le Spitfire",
+    "Le Concorde",
+    "Le Stuka",
+    "La montgolfière"
+   ],
+   "ind": "Son nom veut dire à peu près « cracheur de feu ».",
+   "syn": "Pendant la [m:bataille d’Angleterre], les pilotes des [m:Spitfire] et des Hurricane empêchent l’Allemagne d’envahir le pays, à l’été [d:1940].",
+   "img": "spitfire",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle petite voiture américaine passe partout ?",
+   "rep": [
+    "La Jeep",
+    "La 2 CV",
+    "La Coccinelle",
+    "La Twingo"
+   ],
+   "ind": "Ce nom est encore celui d’une marque de voitures.",
+   "syn": "La [m:Jeep] roule dans la boue, le sable et la neige. Les Alliés en fabriquent plus de 600 000.",
+   "img": "jeep",
+   "c": [
+    "mac"
+   ],
+   "id": "uni-12"
+  },
+  {
+   "t": "paires",
+   "q": "À quelle armée appartient chaque casque ?",
+   "paires": [
+    [
+     "Casque Adrian",
+     "France"
+    ],
+    [
+     "Casque plat Brodie",
+     "Royaume-Uni"
+    ],
+    [
+     "Casque à pointe",
+     "Allemagne"
+    ],
+    [
+     "Casque M1",
+     "États-Unis en 1944"
+    ]
+   ],
+   "ind": "Le casque à pointe est allemand.",
+   "syn": "On reconnaît souvent un soldat à son [m:casque]. Sur une photo ancienne, regarde-le en premier : il t’indique le [m:pays] et parfois l’[m:époque].",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-13"
+  },
+  {
+   "t": "qcm",
+   "q": "D’où venaient les « tirailleurs sénégalais » ?",
+   "rep": [
+    "De plusieurs pays d’Afrique",
+    "Du Canada",
+    "D’Australie",
+    "De Bretagne"
+   ],
+   "ind": "Leur nom est trompeur : ils ne venaient pas tous du même pays.",
+   "syn": "Ces soldats venaient des [m:colonies] françaises d’Afrique de l’Ouest. Environ 200 000 ont servi la France en [d:14-18]. Beaucoup se sont battus aussi en [d:39-45].",
+   "img": "tirailleurs",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Le 6 juin 1944, un parachutiste reste accroché au clocher de quelle ville ?",
+   "rep": [
+    "Sainte-Mère-Église",
+    "Marseille",
+    "Strasbourg",
+    "Chamonix"
+   ],
+   "ind": "C’est un village de Normandie.",
+   "syn": "Le parachute de [p:John Steele] se prend dans le clocher de [l:Sainte-Mère-Église]. Il fait le mort pendant des heures. Un mannequin rappelle son histoire.",
+   "img": "ste-mere",
+   "c": [
+    "uni"
+   ],
+   "id": "uni-15"
+  },
+  {
+   "t": "vf",
+   "q": "Les soldats américains de 1944 étaient habillés en rouge.",
+   "vrai": false,
+   "syn": "C’est faux. Ils portent des couleurs discrètes : brun, vert et kaki. C’est le [m:camouflage]. Le rouge, c’était le pantalon français de [d:1914] !",
+   "img": "us44",
+   "c": [
+    "uni",
+    "vf"
+   ],
+   "id": "uni-16"
+  },
+  {
+   "t": "carte",
+   "q": "Place Verdun sur la carte.",
+   "fond": "france",
+   "nom": "Verdun",
+   "lat": 49.16,
+   "lon": 5.38,
+   "ind": "C’est au nord-est, entre Reims et Metz.",
+   "syn": "[l:Verdun] se trouve en [l:Lorraine], au bord de la Meuse. La bataille y dure presque toute l’année [d:1916].",
+   "img": "fort",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-1"
+  },
+  {
+   "t": "carte",
+   "q": "Place Vichy sur la carte.",
+   "fond": "france",
+   "nom": "Vichy",
+   "lat": 46.13,
+   "lon": 3.43,
+   "ind": "C’est au centre de la France, au nord-ouest de Lyon.",
+   "syn": "[l:Vichy] est une ville d’eaux. De [d:1940 à 1944], le gouvernement de [p:Pétain] s’y installe. On dit le [m:régime de Vichy].",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-2"
+  },
+  {
+   "t": "carte",
+   "q": "Où a eu lieu le débarquement du 6 juin 1944 ?",
+   "fond": "france",
+   "nom": "Les plages du Débarquement",
+   "lat": 49.36,
+   "lon": -0.8,
+   "ind": "C’est en Normandie, au bord de la Manche.",
+   "syn": "Les Alliés débarquent sur cinq plages de [l:Normandie] : [m:Utah], [m:Omaha], [m:Gold], [m:Juno] et [m:Sword].",
+   "img": "mulberry",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-3"
+  },
+  {
+   "t": "carte",
+   "q": "Place Oradour-sur-Glane.",
+   "fond": "france",
+   "nom": "Oradour-sur-Glane",
+   "lat": 45.93,
+   "lon": 1.04,
+   "ind": "C’est près de Limoges, entre Bordeaux et le centre.",
+   "syn": "[l:Oradour-sur-Glane] est un village du [l:Limousin]. Il est détruit le [d:10 juin 1944]. On visite ses ruines pour se souvenir.",
+   "img": "oradour",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-4"
+  },
+  {
+   "t": "carte",
+   "q": "Où a-t-on signé l’armistice du 11 novembre 1918 ?",
+   "fond": "france",
+   "nom": "La clairière de Rethondes",
+   "lat": 49.43,
+   "lon": 2.91,
+   "ind": "C’est dans une forêt, au nord-est de Paris.",
+   "syn": "L’[m:armistice] est signé dans un wagon, dans une clairière près de [l:Compiègne]. En [d:juin 1940], Hitler choisit le même endroit pour humilier la France.",
+   "img": "rethondes",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-5"
+  },
+  {
+   "t": "carte",
+   "q": "Place Dunkerque sur la carte.",
+   "fond": "france",
+   "nom": "Dunkerque",
+   "lat": 51.04,
+   "lon": 2.38,
+   "ind": "C’est tout au nord, presque en Belgique.",
+   "syn": "En [d:mai et juin 1940], plus de 330 000 soldats britanniques et français sont encerclés à [l:Dunkerque]. Des bateaux les sauvent en les emmenant en [l:Angleterre].",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-6"
+  },
+  {
+   "t": "carte",
+   "q": "Place Strasbourg sur la carte.",
+   "fond": "france",
+   "nom": "Strasbourg",
+   "lat": 48.58,
+   "lon": 7.75,
+   "ind": "C’est tout à l’est, au bord du Rhin.",
+   "syn": "[l:Strasbourg] et l’[l:Alsace] ont changé plusieurs fois de pays. La ville redevient française en [d:1918]. Le général [p:Leclerc] la libère le [d:23 novembre 1944].",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-7"
+  },
+  {
+   "t": "carte",
+   "q": "Où se trouve la Somme, célèbre pour sa bataille de 1916 ?",
+   "fond": "france",
+   "nom": "La bataille de la Somme",
+   "lat": 50.0,
+   "lon": 2.75,
+   "ind": "C’est au nord de Paris, avant Lille.",
+   "syn": "La bataille de la [l:Somme] commence le [d:1er juillet 1916]. Des soldats du monde entier s’y battent : Britanniques, Australiens, Canadiens, Français et Allemands.",
+   "img": "mark1",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-8"
+  },
+  {
+   "t": "carte",
+   "q": "Où le général de Gaulle est-il enterré ?",
+   "fond": "france",
+   "nom": "Colombey-les-Deux-Églises",
+   "lat": 48.22,
+   "lon": 4.89,
+   "ind": "C’est un village de Haute-Marne, à l’est de Paris.",
+   "syn": "[p:De Gaulle] vivait à [l:Colombey-les-Deux-Églises]. Une immense [m:croix de Lorraine] s’y dresse. C’était l’emblème de la France libre.",
+   "img": "lorraine",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-9"
+  },
+  {
+   "t": "carte",
+   "q": "Place Berlin sur la carte de l’Europe.",
+   "fond": "europe",
+   "nom": "Berlin",
+   "lat": 52.52,
+   "lon": 13.4,
+   "ind": "C’est la capitale de l’Allemagne, à l’est du pays.",
+   "syn": "[l:Berlin] est la capitale de l’[l:Allemagne]. L’armée soviétique la prend en [d:mai 1945]. C’est la fin de la guerre en Europe.",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-10"
+  },
+  {
+   "t": "carte",
+   "q": "Place Londres sur la carte de l’Europe.",
+   "fond": "europe",
+   "nom": "Londres",
+   "lat": 51.51,
+   "lon": -0.13,
+   "ind": "C’est sur une île, au nord-ouest de Paris.",
+   "syn": "[l:Londres] est bombardée pendant des mois : c’est le [m:Blitz]. Des enfants sont envoyés à la campagne pour être protégés. [p:De Gaulle] y dirige la France libre.",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-11"
+  },
+  {
+   "t": "carte",
+   "q": "Place Sarajevo, où tout a commencé en 1914.",
+   "fond": "europe",
+   "nom": "Sarajevo",
+   "lat": 43.86,
+   "lon": 18.41,
+   "ind": "C’est dans les Balkans, de l’autre côté de la mer Adriatique, face à l’Italie.",
+   "syn": "L’attentat du [d:28 juin 1914] a lieu à [l:Sarajevo]. Aujourd’hui, c’est la capitale de la [l:Bosnie-Herzégovine].",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-12"
+  },
+  {
+   "t": "carte",
+   "q": "Place Varsovie, capitale de la Pologne.",
+   "fond": "europe",
+   "nom": "Varsovie",
+   "lat": 52.23,
+   "lon": 21.01,
+   "ind": "C’est à l’est de Berlin.",
+   "syn": "La [l:Pologne] est attaquée le [d:1er septembre 1939]. [l:Varsovie] est presque entièrement détruite pendant la guerre, puis reconstruite.",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-13"
+  },
+  {
+   "t": "carte",
+   "q": "Place Stalingrad, une très grande bataille de 1942.",
+   "fond": "europe",
+   "nom": "Stalingrad (Volgograd)",
+   "lat": 48.71,
+   "lon": 44.51,
+   "ind": "C’est très loin à l’est, en Russie.",
+   "syn": "À [l:Stalingrad], l’armée allemande est battue en [d:février 1943]. C’est un [m:tournant] : elle commence à reculer. La ville s’appelle aujourd’hui [l:Volgograd].",
+   "c": [
+    "carte"
+   ],
+   "id": "carte-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Que veut dire « Call of Duty » en français ?",
+   "rep": [
+    "L’appel du devoir",
+    "La cour de récré",
+    "Le téléphone du soldat",
+    "Le jour de la victoire"
+   ],
+   "ind": "« Call », c’est un appel.",
+   "syn": "« [m:Call] » veut dire « appel » et « [m:duty] » veut dire « devoir ». L’expression parle des soldats qui font leur devoir, même quand ils ont peur.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-1"
+  },
+  {
+   "t": "annee",
+   "q": "En quelle année sort le tout premier Call of Duty ?",
+   "annee": 2003,
+   "min": 1995,
+   "max": 2015,
+   "ind": "C’est au début des années 2000.",
+   "syn": "Le premier jeu sort en [d:2003], sur ordinateur. On y joue un soldat américain, britannique ou soviétique.",
+   "c": [
+    "cod",
+    "dat"
+   ],
+   "id": "cod-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quelle guerre se passe le premier Call of Duty ?",
+   "rep": [
+    "La Seconde Guerre mondiale",
+    "La guerre de Cent Ans",
+    "La Première Guerre mondiale",
+    "La guerre des étoiles"
+   ],
+   "ind": "Pense au Débarquement et à Stalingrad.",
+   "syn": "Les premiers épisodes racontent la [m:Seconde Guerre mondiale]. On y voit la [l:Normandie] et [l:Stalingrad].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-3"
+  },
+  {
+   "t": "ordre",
+   "q": "Range ces jeux du plus ancien au plus récent.",
+   "items": [
+    [
+     "Call of Duty",
+     "2003"
+    ],
+    [
+     "Call of Duty 2",
+     "2005"
+    ],
+    [
+     "World at War",
+     "2008"
+    ],
+    [
+     "Call of Duty: WWII",
+     "2017"
+    ],
+    [
+     "Vanguard",
+     "2021"
+    ]
+   ],
+   "ind": "« WWII » et « Vanguard » sont les deux plus récents.",
+   "syn": "Ces cinq jeux parlent de la [m:Seconde Guerre mondiale]. « [m:WWII] » veut dire « World War Two », c’est-à-dire « Seconde Guerre mondiale » en anglais.",
+   "c": [
+    "cod",
+    "dat"
+   ],
+   "id": "cod-4"
+  },
+  {
+   "t": "vf",
+   "q": "Tous les Call of Duty se passent pendant la Seconde Guerre mondiale.",
+   "vrai": false,
+   "syn": "C’est faux. À partir de « [m:Modern Warfare] », en [d:2007], beaucoup d’épisodes racontent des guerres modernes inventées.",
+   "c": [
+    "cod",
+    "vf"
+   ],
+   "id": "cod-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Scène : des soldats sautent d’une barge et courent sur une plage normande. Quel jeu de 2017 commence ainsi ?",
+   "rep": [
+    "Call of Duty: WWII",
+    "Mario Kart",
+    "Modern Warfare",
+    "Black Ops"
+   ],
+   "ind": "Son titre contient les lettres de « World War Two ».",
+   "syn": "« Call of Duty: [m:WWII] » commence par le [m:Débarquement] du [d:6 juin 1944]. La vraie plage s’appelle [l:Omaha]. On la visite aujourd’hui dans le silence.",
+   "img": "dday",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-6"
+  },
+  {
+   "t": "qcm",
+   "q": "« World at War » montre deux endroits de la guerre. Lesquels ?",
+   "rep": [
+    "Le Pacifique et l’Est de l’Europe",
+    "La Lune et Mars",
+    "L’Espagne et le Portugal",
+    "Le Canada et le Mexique"
+   ],
+   "ind": "On y combat contre l’armée japonaise, et à Berlin.",
+   "syn": "La guerre était [m:mondiale]. Dans le [l:Pacifique], Américains et Japonais se battent d’île en île. À l’Est, l’armée soviétique avance jusqu’à [l:Berlin].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-7"
+  },
+  {
+   "t": "vf",
+   "q": "Il y a eu de vrais zombies pendant la guerre.",
+   "vrai": false,
+   "syn": "C’est faux, bien sûr ! Le mode « [m:Zombies] » est une invention du jeu. Un jeu vidéo mélange le [m:vrai] et l’[m:imaginaire]. Pour connaître l’Histoire, il faut vérifier.",
+   "c": [
+    "cod",
+    "vf"
+   ],
+   "id": "cod-8"
+  },
+  {
+   "t": "vf",
+   "q": "Dans une vraie guerre, un soldat touché peut recommencer comme dans un jeu.",
+   "vrai": false,
+   "syn": "C’est faux. Dans un jeu, on appuie sur un bouton et on recommence. Dans la réalité, on n’a [m:qu’une vie]. C’est pour cela que la [m:paix] est si précieuse.",
+   "c": [
+    "cod",
+    "vf"
+   ],
+   "id": "cod-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Que veut dire « PEGI 18 » sur la boîte d’un jeu ?",
+   "rep": [
+    "Ce jeu est pour les adultes",
+    "Le jeu a 18 niveaux",
+    "On peut y jouer à 18",
+    "Il coûte 18 euros"
+   ],
+   "ind": "Ce logo donne un âge conseillé.",
+   "syn": "Le logo [m:PEGI] protège les enfants. Les Call of Duty sont souvent classés [m:PEGI 16 ou 18] : ils ne sont pas faits pour les écoliers. Ici, on parle seulement d’Histoire.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans ces jeux, on voit souvent le Panzerschreck. Qu’est-ce que c’est ?",
+   "rep": [
+    "Un lance-roquettes allemand",
+    "Une moto",
+    "Un gâteau",
+    "Un sous-marin"
+   ],
+   "ind": "Tu peux le voir en 3D dans « Les armes allemandes ».",
+   "syn": "Le [m:Panzerschreck] servait à arrêter les chars. Son nom veut dire « la terreur des chars ». Les développeurs copient de vraies armes de musée.",
+   "img": "panzerschreck",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-11"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette image ?",
+   "rep": 1,
+   "ind": "Regarde le long fossé dans la terre.",
+   "syn": "[m:WW1]. Les soldats français tirent depuis une [m:tranchée]. Dans cette guerre, on se bat pendant des mois au même endroit.",
+   "img": "poilus",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-1"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette image ?",
+   "rep": 1,
+   "ind": "Ce soldat monte la garde dans un fossé très étroit.",
+   "syn": "[m:WW1]. Un soldat français surveille l’ennemi depuis sa [m:tranchée]. Il y fait froid, humide, et il y a des rats.",
+   "img": "tranchee",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-2"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette image ?",
+   "rep": 1,
+   "ind": "Les soldats portent un casque plat, dans un fossé.",
+   "syn": "[m:WW1]. Ces soldats britanniques sont dans une tranchée de la [l:Somme], en [d:1916]. Leur casque plat s’appelle le [m:casque Brodie].",
+   "img": "brodie",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-3"
+  },
+  {
+   "t": "ww",
+   "q": "Ce casque bleu porte une crête sur le dessus. Quelle guerre ?",
+   "rep": 1,
+   "ind": "Il arrive dans l’armée française en 1915.",
+   "syn": "[m:WW1]. Le [m:casque Adrian] est donné aux soldats français à partir de [d:1915]. Il a encore servi en 1940.",
+   "img": "adrian",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-4"
+  },
+  {
+   "t": "ww",
+   "q": "Ce casque à pointe rappelle quelle guerre ?",
+   "rep": 1,
+   "ind": "Il est en cuir. Il disparaît du front en 1916.",
+   "syn": "[m:WW1]. Les soldats allemands de [d:1914] portent ce [m:casque à pointe]. Il est remplacé par un casque en acier.",
+   "img": "pointe",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-5"
+  },
+  {
+   "t": "ww",
+   "q": "Ce char est l’un des tout premiers du monde. Quelle guerre ?",
+   "rep": 1,
+   "ind": "Il a la forme d’un losange, sans tourelle sur le toit.",
+   "syn": "[m:WW1]. Le [m:Mark I] britannique roule pour la première fois au combat en [d:1916]. Il avance à la vitesse d’un marcheur.",
+   "img": "mark1",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-6"
+  },
+  {
+   "t": "ww",
+   "q": "Ce petit char français a une tourelle qui tourne. De quelle guerre date-t-il ?",
+   "rep": 1,
+   "ind": "Il est fabriqué par Renault, à partir de 1917.",
+   "syn": "[m:WW1]. Le [m:Renault FT] sert dès [d:1918]. Il est si réussi que certains roulaient encore en 1940.",
+   "img": "ft17",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-7"
+  },
+  {
+   "t": "ww",
+   "q": "Ces femmes fabriquent des obus. L’image date de 1917. Quelle guerre ?",
+   "rep": 1,
+   "ind": "1917, c’est entre 1914 et 1918.",
+   "syn": "[m:WW1]. On les appelle les [m:munitionnettes]. Elles remplacent à l’usine les hommes partis au front.",
+   "img": "munitionnettes",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-8"
+  },
+  {
+   "t": "ww",
+   "q": "Cet avion a trois ailes. De quelle guerre vient-il ?",
+   "rep": 1,
+   "ind": "Les premiers avions de combat sont en bois et en toile.",
+   "syn": "[m:WW1]. Ce [m:triplan] allemand, le Fokker, est celui du [p:Baron rouge].",
+   "img": "triplan",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-9"
+  },
+  {
+   "t": "ww",
+   "q": "Ce masque protège des gaz. Le premier grand usage des gaz au combat, c’est quelle guerre ?",
+   "rep": 1,
+   "ind": "Cela commence en 1915.",
+   "syn": "[m:WW1]. En [d:1915], les armées utilisent des gaz très dangereux. Les soldats reçoivent un [m:masque].",
+   "img": "gaz",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-10"
+  },
+  {
+   "t": "ww",
+   "q": "Ce lieu garde les os de soldats morts à Verdun. Quelle guerre ?",
+   "rep": 1,
+   "ind": "La bataille de Verdun a lieu en 1916.",
+   "syn": "[m:WW1]. L’[m:ossuaire de Douaumont] rassemble les restes d’environ 130 000 soldats inconnus, français et allemands.",
+   "img": "ossuaire",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-11"
+  },
+  {
+   "t": "ww",
+   "q": "Cette fleur bleue rappelle les soldats de quelle guerre ?",
+   "rep": 1,
+   "ind": "Elle poussait dans la terre des tranchées.",
+   "syn": "[m:WW1]. Le [m:bleuet] est la fleur du souvenir en France. On le porte le [d:11 novembre].",
+   "img": "bleuet",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-12"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 1,
+   "ind": "Son numéro est un indice : MG 08, comme 1908.",
+   "syn": "[m:WW1]. La [m:MG 08] est une mitrailleuse allemande très lourde. À cause d’elle, il fallait s’abriter dans les tranchées.",
+   "objet": "mg08",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-13"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 1,
+   "ind": "Son numéro est un indice : MP 18, comme 1918.",
+   "syn": "[m:WW1]. Le [m:MP 18] arrive à la fin de la guerre, en [d:1918]. C’est l’un des tout premiers pistolets-mitrailleurs.",
+   "objet": "mp18",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-14"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette image ?",
+   "rep": 2,
+   "ind": "Des soldats descendent d’un bateau, dans la mer.",
+   "syn": "[m:WW2]. C’est le [m:Débarquement] du [d:6 juin 1944], en [l:Normandie]. Les soldats américains arrivent sur la plage d’Omaha.",
+   "img": "dday",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-15"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette image ?",
+   "rep": 2,
+   "ind": "Il y a des centaines de bateaux et de camions sur une plage.",
+   "syn": "[m:WW2]. Après le Débarquement de [d:juin 1944], les Alliés apportent du matériel sur les plages de [l:Normandie].",
+   "img": "mulberry",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-16"
+  },
+  {
+   "t": "ww",
+   "q": "Ce char américain a libéré la France. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Il débarque en Normandie en 1944.",
+   "syn": "[m:WW2]. Le [m:Sherman] est le char le plus utilisé par les Alliés à l’Ouest.",
+   "img": "sherman",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-17"
+  },
+  {
+   "t": "ww",
+   "q": "Cet énorme char allemand s’appelle le Tigre. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Il a une grande tourelle et un très long canon.",
+   "syn": "[m:WW2]. Le [m:Tigre] apparaît en [d:1942]. Il pèse plus de 50 tonnes.",
+   "img": "tigre",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-18"
+  },
+  {
+   "t": "ww",
+   "q": "Cet avion a défendu l’Angleterre. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Une seule paire d’ailes, tout en métal : il est plus moderne.",
+   "syn": "[m:WW2]. Le [m:Spitfire] se bat dans le ciel anglais à l’été [d:1940].",
+   "img": "spitfire",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-19"
+  },
+  {
+   "t": "ww",
+   "q": "Cette petite voiture passe partout. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Les soldats américains la conduisent en 1944.",
+   "syn": "[m:WW2]. La [m:Jeep] est inventée en [d:1940-1941] pour l’armée américaine.",
+   "img": "jeep",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-20"
+  },
+  {
+   "t": "ww",
+   "q": "Cette machine à écrire allemande cache des messages secrets. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Le mathématicien Alan Turing a aidé à percer son secret.",
+   "syn": "[m:WW2]. La machine [m:Enigma] mélange les lettres. Les Alliés arrivent à lire ses messages : cela raccourcit la guerre.",
+   "img": "enigma",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-21"
+  },
+  {
+   "t": "ww",
+   "q": "Ces ruines sont celles d’un village détruit en juin 1944. Quelle guerre ?",
+   "rep": 2,
+   "ind": "Le village s’appelle Oradour-sur-Glane.",
+   "syn": "[m:WW2]. [l:Oradour-sur-Glane] est resté en ruines depuis le [d:10 juin 1944], pour que personne n’oublie.",
+   "img": "oradour",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-22"
+  },
+  {
+   "t": "ww",
+   "q": "Ce bunker surveille la mer. De quelle guerre date-t-il ?",
+   "rep": 2,
+   "ind": "Il fait partie du « mur de l’Atlantique ».",
+   "syn": "[m:WW2]. L’armée allemande construit des milliers d’abris en béton. C’est le [m:mur de l’Atlantique].",
+   "img": "mur",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-23"
+  },
+  {
+   "t": "ww",
+   "q": "Ce monument d’Hiroshima est resté en ruines. Quelle guerre ?",
+   "rep": 2,
+   "ind": "La bombe atomique est utilisée en août 1945.",
+   "syn": "[m:WW2]. Ce bâtiment a résisté à la [m:bombe atomique] du [d:6 août 1945]. Il est devenu un symbole de paix.",
+   "img": "hiroshima",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-24"
+  },
+  {
+   "t": "ww",
+   "q": "Ce ticket donne droit à un peu de pain. Quelle guerre ?",
+   "rep": 2,
+   "ind": "En France, on en a eu besoin de 1940 à 1949.",
+   "syn": "[m:WW2]. C’est un ticket de [m:rationnement]. La nourriture manque, alors chacun a droit à une petite part.",
+   "img": "ticket",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-25",
+   "besoin": 1
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 2,
+   "ind": "Son nom veut dire « fusil d’assaut 44 », comme 1944.",
+   "syn": "[m:WW2]. Le [m:Sturmgewehr 44] est l’ancêtre des fusils d’assaut modernes.",
+   "objet": "stg44",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-26"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 2,
+   "ind": "Son numéro est un indice : MP 40, comme 1940.",
+   "syn": "[m:WW2]. Le [m:MP 40] équipe des soldats allemands à partir de [d:1940].",
+   "objet": "mp40",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-27"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 2,
+   "ind": "Son numéro est un indice : MG 42, comme 1942.",
+   "syn": "[m:WW2]. La [m:MG 42] est une mitrailleuse allemande très rapide, créée en [d:1942].",
+   "objet": "mg42",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-28"
+  },
+  {
+   "t": "ww",
+   "q": "Cette arme arrête les chars. De quelle guerre vient-elle ?",
+   "rep": 2,
+   "ind": "Les gros chars en acier sont partout à cette époque.",
+   "syn": "[m:WW2]. Le [m:Panzerfaust] est une arme allemande contre les chars. On ne peut l’utiliser qu’une fois.",
+   "objet": "panzerfaust",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-29"
+  },
+  {
+   "t": "ww",
+   "q": "De quelle guerre vient cette arme ?",
+   "rep": 2,
+   "ind": "C’est le fusil des soldats américains de 1944.",
+   "syn": "[m:WW2]. Le [m:Garand] est le fusil des soldats américains du [m:Débarquement].",
+   "objet": "garand",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-30"
+  },
+  {
+   "t": "ww",
+   "q": "Les taxis de la Marne, c’est quelle guerre ?",
+   "rep": 1,
+   "ind": "C’est en septembre 1914.",
+   "syn": "[m:WW1]. En [d:septembre 1914], des [m:taxis] parisiens emmènent des soldats vers la bataille de la [l:Marne].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-31"
+  },
+  {
+   "t": "ww",
+   "q": "Le surnom « poilus », c’est quelle guerre ?",
+   "rep": 1,
+   "ind": "Dans les tranchées, on se rase peu.",
+   "syn": "[m:WW1]. Les [m:poilus] sont les soldats français de [d:14-18].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-32"
+  },
+  {
+   "t": "ww",
+   "q": "Le pantalon rouge des soldats français, c’est quelle guerre ?",
+   "rep": 1,
+   "ind": "Il disparaît en 1915.",
+   "syn": "[m:WW1]. En [d:août 1914], les Français portent un pantalon [m:garance]. Il se voit de trop loin.",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-33"
+  },
+  {
+   "t": "ww",
+   "q": "Le 11 novembre rappelle la fin de quelle guerre ?",
+   "rep": 1,
+   "ind": "C’était en 1918.",
+   "syn": "[m:WW1]. L’[m:armistice] arrête les combats le [d:11 novembre 1918].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-34"
+  },
+  {
+   "t": "ww",
+   "q": "Verdun, c’est la bataille de quelle guerre ?",
+   "rep": 1,
+   "ind": "Elle a lieu en 1916.",
+   "syn": "[m:WW1]. La bataille de [l:Verdun] dure 300 jours, en [d:1916].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-35"
+  },
+  {
+   "t": "ww",
+   "q": "Le 8 mai rappelle la victoire de quelle guerre ?",
+   "rep": 2,
+   "ind": "C’était en 1945.",
+   "syn": "[m:WW2]. L’Allemagne nazie capitule. La fin de la guerre en Europe est fêtée le [d:8 mai 1945].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-36"
+  },
+  {
+   "t": "ww",
+   "q": "Les résistants comme Jean Moulin, c’est quelle guerre ?",
+   "rep": 2,
+   "ind": "La France est occupée par l’armée allemande.",
+   "syn": "[m:WW2]. Les [m:résistants] luttent en secret contre l’occupant. [p:Jean Moulin] les aide à s’unir.",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-37"
+  },
+  {
+   "t": "ww",
+   "q": "L’appel du général de Gaulle à la radio, c’est quelle guerre ?",
+   "rep": 2,
+   "ind": "C’est le 18 juin 1940.",
+   "syn": "[m:WW2]. Depuis [l:Londres], [p:de Gaulle] demande de continuer le combat. C’est l’[m:appel du 18 juin].",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-38"
+  },
+  {
+   "t": "ww",
+   "q": "L’étoile jaune imposée aux Juifs, c’est quelle guerre ?",
+   "rep": 2,
+   "ind": "C’est une loi des nazis.",
+   "syn": "[m:WW2]. Les [m:nazis] obligent les Juifs à la porter pour les mettre à l’écart. C’est une grande injustice.",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-39"
+  },
+  {
+   "t": "ww",
+   "q": "La bataille de Stalingrad, c’est quelle guerre ?",
+   "rep": 2,
+   "ind": "Elle se termine en février 1943.",
+   "syn": "[m:WW2]. À [l:Stalingrad], l’armée soviétique arrête l’armée allemande. C’est un [m:tournant] de la guerre.",
+   "c": [
+    "ww"
+   ],
+   "id": "ww-40"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment les soldats de 14-18 donnaient-ils des nouvelles à leur famille ?",
+   "rep": [
+    "Avec des lettres",
+    "Avec un téléphone portable",
+    "Avec la télévision",
+    "Avec un tableau"
+   ],
+   "ind": "Le facteur les apportait.",
+   "syn": "Les soldats écrivent des millions de [m:lettres]. L’armée les lit parfois avant, pour cacher les secrets : c’est la [m:censure].",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Qu’est-ce que le « marché noir » pendant la guerre de 39-45 ?",
+   "rep": [
+    "Vendre en cachette, très cher",
+    "Un marché ouvert la nuit",
+    "Un magasin de charbon",
+    "Une fête foraine"
+   ],
+   "ind": "C’est interdit, et cela se fait en secret.",
+   "syn": "La nourriture manque. Certains la vendent en cachette et beaucoup plus cher : c’est le [m:marché noir].",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Pourquoi éteignait-on toutes les lumières le soir, pendant la guerre de 39-45 ?",
+   "rep": [
+    "Pour que les avions ne voient pas la ville",
+    "Pour dormir plus tôt",
+    "Pour regarder les étoiles",
+    "Pour fêter Noël"
+   ],
+   "ind": "Le danger vient du ciel.",
+   "syn": "On appelle cela la [m:défense passive]. Dans le noir, les avions ont plus de mal à trouver les villes.",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Que faut-il faire quand la sirène sonne, pendant la guerre de 39-45 ?",
+   "rep": [
+    "Descendre dans un abri",
+    "Aller à la plage",
+    "Monter sur le toit",
+    "Allumer les lumières"
+   ],
+   "ind": "Il faut se protéger des bombes.",
+   "syn": "La [m:sirène] prévient que des avions arrivent. Les familles descendent à la [m:cave] ou dans un abri.",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Que trouve-t-on sur le monument aux morts d’une commune ?",
+   "rep": [
+    "Le nom des soldats morts",
+    "Le nom des maires",
+    "Le nom des écoles",
+    "Le nom des rues"
+   ],
+   "ind": "Il y en a un dans presque chaque village.",
+   "syn": "Le [m:monument aux morts] garde le nom des habitants tués à la guerre. Va voir celui de ta commune : tu y verras souvent plusieurs personnes de la même famille.",
+   "img": "monument",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui repose sous l’Arc de Triomphe, à Paris ?",
+   "rep": [
+    "Un soldat inconnu",
+    "Napoléon",
+    "Le roi Louis XIV",
+    "Victor Hugo"
+   ],
+   "ind": "Personne ne connaît son nom.",
+   "syn": "Le [m:Soldat inconnu] représente tous les soldats morts sans être retrouvés. Une flamme brûle sur sa tombe depuis [d:1923].",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-6"
+  },
+  {
+   "t": "vf",
+   "q": "Pendant la guerre de 39-45, les enfants n’allaient plus du tout à l’école.",
+   "vrai": false,
+   "syn": "C’est faux. Beaucoup d’[m:écoles] restent ouvertes. Mais il fait froid, on a faim, et certaines ferment à cause des [m:bombardements].",
+   "c": [
+    "vie",
+    "vf"
+   ],
+   "id": "vie-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment appelle-t-on les gens qui ont sauvé des Juifs au péril de leur vie ?",
+   "rep": [
+    "Les Justes",
+    "Les Rapides",
+    "Les Grands",
+    "Les Anciens"
+   ],
+   "ind": "Ce mot vient de « justice ».",
+   "syn": "Les [m:Justes] ont caché des familles juives. Le village du [l:Chambon-sur-Lignon] a protégé de très nombreux enfants.",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-8"
+  },
+  {
+   "t": "qcm",
+   "q": "À quoi sert un musée ou un mémorial de la guerre ?",
+   "rep": [
+    "À comprendre et à ne pas oublier",
+    "À vendre des armes",
+    "À jouer à la guerre",
+    "À apprendre à conduire"
+   ],
+   "ind": "C’est un lieu de mémoire.",
+   "syn": "Un [m:mémorial] garde des objets et des témoignages. Il aide à comprendre le passé pour protéger la [m:paix].",
+   "c": [
+    "vie"
+   ],
+   "id": "vie-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty",
+    "Call of Duty 2",
+    "World at War",
+    "Black Ops"
+   ],
+   "ind": "Il est sorti en 2003.",
+   "syn": "C’est « [m:Call of Duty] », sorti en [d:2003]. Il raconte la [m:Seconde Guerre mondiale].",
+   "img": "cod1",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-12"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2003",
+    "2005",
+    "2008",
+    "2010"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Call of Duty] » est sorti en [d:2003]. Il raconte la [m:Seconde Guerre mondiale].",
+   "img": "cod1",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-13"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty 2",
+    "Call of Duty 3",
+    "Modern Warfare",
+    "Call of Duty: WWII"
+   ],
+   "ind": "Il est sorti en 2005.",
+   "syn": "C’est « [m:Call of Duty 2] », sorti en [d:2005]. Il raconte la [m:Seconde Guerre mondiale].",
+   "img": "cod2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-14"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2005",
+    "2006",
+    "2007",
+    "2017"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Call of Duty 2] » est sorti en [d:2005]. Il raconte la [m:Seconde Guerre mondiale].",
+   "img": "cod2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty 3",
+    "World at War",
+    "Black Ops",
+    "Vanguard"
+   ],
+   "ind": "Il est sorti en 2006.",
+   "syn": "C’est « [m:Call of Duty 3] », sorti en [d:2006]. Il raconte la libération de la [l:Normandie], en [d:1944].",
+   "img": "cod3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-16"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2006",
+    "2008",
+    "2010",
+    "2021"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Call of Duty 3] » est sorti en [d:2006]. Il raconte la libération de la [l:Normandie], en [d:1944].",
+   "img": "cod3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-17"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "World at War",
+    "Modern Warfare",
+    "Call of Duty: WWII",
+    "Call of Duty"
+   ],
+   "ind": "Il est sorti en 2008.",
+   "syn": "C’est « [m:World at War] », sorti en [d:2008]. Il raconte la guerre dans le [l:Pacifique] et jusqu’à [l:Berlin].",
+   "img": "cod-waw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-18"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2008",
+    "2007",
+    "2017",
+    "2003"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:World at War] » est sorti en [d:2008]. Il raconte la guerre dans le [l:Pacifique] et jusqu’à [l:Berlin].",
+   "img": "cod-waw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-19"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare",
+    "Black Ops",
+    "Vanguard",
+    "Call of Duty 2"
+   ],
+   "ind": "Il est sorti en 2007.",
+   "syn": "C’est « [m:Modern Warfare] », sorti en [d:2007]. Il raconte une guerre moderne, inventée.",
+   "img": "cod-mw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-20"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2007",
+    "2010",
+    "2021",
+    "2005"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Modern Warfare] » est sorti en [d:2007]. Il raconte une guerre moderne, inventée.",
+   "img": "cod-mw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-21"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops",
+    "Call of Duty: WWII",
+    "Call of Duty",
+    "Call of Duty 3"
+   ],
+   "ind": "Il est sorti en 2010.",
+   "syn": "C’est « [m:Black Ops] », sorti en [d:2010]. Il raconte la [m:guerre froide], après 1945.",
+   "img": "cod-bo",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-22"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2010",
+    "2017",
+    "2003",
+    "2006"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Black Ops] » est sorti en [d:2010]. Il raconte la [m:guerre froide], après 1945.",
+   "img": "cod-bo",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-23"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty: WWII",
+    "Vanguard",
+    "Call of Duty 2",
+    "World at War"
+   ],
+   "ind": "Il est sorti en 2017.",
+   "syn": "C’est « [m:Call of Duty: WWII] », sorti en [d:2017]. Il raconte la [m:Seconde Guerre mondiale], du Débarquement au Rhin.",
+   "img": "cod-ww2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-24"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2017",
+    "2021",
+    "2005",
+    "2008"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Call of Duty: WWII] » est sorti en [d:2017]. Il raconte la [m:Seconde Guerre mondiale], du Débarquement au Rhin.",
+   "img": "cod-ww2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-25"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Vanguard",
+    "Call of Duty",
+    "Call of Duty 3",
+    "Modern Warfare"
+   ],
+   "ind": "Il est sorti en 2021.",
+   "syn": "C’est « [m:Vanguard] », sorti en [d:2021]. Il raconte la [m:Seconde Guerre mondiale], sur plusieurs fronts.",
+   "img": "cod-van",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-26"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2021",
+    "2003",
+    "2006",
+    "2007"
+   ],
+   "ind": "Regarde le soldat, l’arme et le style de l’image.",
+   "syn": "« [m:Vanguard] » est sorti en [d:2021]. Il raconte la [m:Seconde Guerre mondiale], sur plusieurs fronts.",
+   "img": "cod-van",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-27"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty",
+    "Modern Warfare",
+    "Black Ops",
+    "Vanguard"
+   ],
+   "ind": "On y voit une traversée du fleuve, à Stalingrad.",
+   "syn": "C’est « [m:Call of Duty] » : une traversée du fleuve, à Stalingrad. Le vrai fleuve s’appelle la [l:Volga]. La vraie bataille dure de [d:1942 à 1943].",
+   "img": "scene-stalingrad",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-28"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty 2",
+    "Modern Warfare",
+    "Black Ops",
+    "Vanguard"
+   ],
+   "ind": "On y voit l’assaut de la pointe du Hoc.",
+   "syn": "C’est « [m:Call of Duty 2] » : l’assaut de la pointe du Hoc. La vraie [l:pointe du Hoc] est en Normandie. Des soldats américains ont grimpé la falaise le [d:6 juin 1944].",
+   "img": "scene-hoc",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-29"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "World at War",
+    "Modern Warfare",
+    "Black Ops",
+    "Vanguard"
+   ],
+   "ind": "On y voit la prise du Reichstag, à Berlin.",
+   "syn": "C’est « [m:World at War] » : la prise du Reichstag, à Berlin. Le [m:Reichstag] est le parlement allemand. L’armée soviétique le prend en [d:1945].",
+   "img": "scene-reichstag",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-30"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty: WWII",
+    "Modern Warfare",
+    "Black Ops",
+    "Vanguard"
+   ],
+   "ind": "On y voit le Débarquement sur la plage d’Omaha.",
+   "syn": "C’est « [m:Call of Duty: WWII] » : le Débarquement sur la plage d’Omaha. [l:Omaha] est la plage la plus meurtrière du [d:6 juin 1944].",
+   "img": "scene-omaha",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-31"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel jour a eu lieu le Débarquement en Normandie ?",
+   "rep": [
+    "Le 6 juin 1944",
+    "Le 14 juillet 1789",
+    "Le 11 novembre 1918",
+    "Le 8 mai 1945"
+   ],
+   "ind": "C’est au début de l’été 1944.",
+   "syn": "Le [d:6 juin 1944], plus de 150 000 soldats alliés arrivent en [l:Normandie], par la mer et par les airs. On l’appelle le [m:jour J].",
+   "c": [
+    "dat"
+   ],
+   "id": "dat-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Combien d’années séparent la fin de la Première et le début de la Seconde Guerre mondiale ?",
+   "rep": [
+    "21 ans",
+    "2 ans",
+    "50 ans",
+    "100 ans"
+   ],
+   "ind": "Calcule : 1939 − 1918.",
+   "syn": "De [d:1918] à [d:1939], il y a 21 ans. Des soldats de 14 ont vu leurs propres enfants partir à la guerre. On appelle cette période l’[m:entre-deux-guerres].",
+   "c": [
+    "dat"
+   ],
+   "id": "dat-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel jour la France et l’Allemagne signent-elles l’armistice de la Première Guerre mondiale ?",
+   "rep": [
+    "Le 11 novembre 1918",
+    "Le 1er janvier 1914",
+    "Le 6 juin 1944",
+    "Le 25 décembre 1916"
+   ],
+   "ind": "C’est un jour férié, en automne.",
+   "syn": "L’[m:armistice] est signé au petit matin du [d:11 novembre 1918]. Les armes se taisent à 11 heures.",
+   "c": [
+    "dat"
+   ],
+   "id": "dat-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Quand Paris est-elle libérée ?",
+   "rep": [
+    "Le 25 août 1944",
+    "Le 25 août 1914",
+    "Le 1er mai 1950",
+    "Le 18 juin 1940"
+   ],
+   "ind": "C’est l’été, deux mois après le Débarquement.",
+   "syn": "[l:Paris] est libérée le [d:25 août 1944]. Les Parisiens se sont soulevés, et la division du général [p:Leclerc] est arrivée.",
+   "c": [
+    "dat"
+   ],
+   "id": "dat-4"
+  },
+  {
+   "t": "ordre",
+   "q": "Range ces événements du plus ancien au plus récent.",
+   "items": [
+    [
+     "Bataille de Verdun",
+     "1916"
+    ],
+    [
+     "Traité de Versailles",
+     "1919"
+    ],
+    [
+     "Appel du 18 juin",
+     "1940"
+    ],
+    [
+     "Débarquement",
+     "juin 1944"
+    ],
+    [
+     "Libération de Paris",
+     "août 1944"
+    ]
+   ],
+   "ind": "Commence par la guerre de 14-18.",
+   "syn": "Deux guerres, une seule ligne du temps. Entre [l:Verdun] et la libération de [l:Paris], il s’est passé [d:28 ans].",
+   "c": [
+    "dat"
+   ],
+   "id": "dat-5"
+  }
+ ]
+}

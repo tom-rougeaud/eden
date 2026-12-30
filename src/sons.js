@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.8.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.9.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : jouer les sons du jeu et la musique, et les placer dans l’espace. Les tirs, le bois et la musique sont de vrais
@@ -153,3 +153,6 @@ export function boss() { if (!ctx) return; note(sortie, { freq: 44, fin: 60, dur
 export function ping() { if (ctx) for (const f of [2637, 3951, 5274]) note(sortie, { freq: f, duree: 0.5, vol: 0.1, retard: 0.12, reverb: true }); }
 /** Balle arrêtée par un gilet : un choc sourd et métallique. */
 export function gilet() { if (ctx) { note(sortie, { freq: 210, fin: 90, duree: 0.12, vol: 0.4, onde: "square" }); note(sortie, { freq: 1900, fin: 1300, duree: 0.09, vol: 0.12, retard: 0.01 }); } }
+/* ----- Quiz ----- */
+export function quizJuste(serie) { if (ctx) [523, 659, 784, 1047].slice(0, 2 + Math.min(2, serie)).forEach((f, i) => note(sortie, { freq: f, duree: 0.3, vol: 0.2, onde: "triangle", retard: i * 0.08, reverb: true })); }
+export function quizFaux() { if (ctx) note(sortie, { freq: 262, fin: 196, duree: 0.3, vol: 0.18, onde: "triangle" }); }
