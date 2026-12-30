@@ -1,5 +1,5 @@
 /*
- * Projet : Le QG d’Eden  ·  Version : 2.9.0  ·  Date : 30/12/2026
+ * Projet : Le QG d’Eden  ·  Version : 2.10.0  ·  Date : 30/12/2026
  * Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
  * Réalisé avec l’aide de l’IA : Claude Opus 5.6 (Anthropic)
  * Rôle : le quiz des deux guerres, en catégories. Sept sortes de questions, un indice à la première erreur, une synthèse après chaque réponse.
@@ -61,14 +61,25 @@ async function garder(cle, fichier) {
   const b = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)); if (!b || !(await base("readwrite", (s) => s.put(b, cle)))) throw new Error("stockage"); await lireImages();
 }
 const jouable = (q) => !q.besoin || miennes[q.img] || photos[q.img];
+const simplifier = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/** Ajoute plusieurs images d’un coup : le nom du fichier doit contenir le nom de la personne, du jeu ou de la map. */
+async function garderPlusieurs(fichiers) {
+  // Les noms les plus longs passent d’abord : « Black Ops II » avant « Black Ops ».
+  const noms = donnees.images.flatMap(([, , l]) => l).map(([cle, nom]) => { const n = simplifier(nom.replace(/\(\d{4}\)/, "")); return [cle, donnees.images[0][2].some((x) => x[0] === cle) ? n.split(" ").at(-1) : n]; }).sort((a, b) => b[1].length - a[1].length); let bons = 0; const rates = [];
+  for (const f of fichiers) { const n = " " + simplifier(f.name.replace(/\.[a-z]+$/i, "")) + " ", t = noms.find(([, x]) => n.includes(" " + x + " ")); try { if (!t) throw new Error("nom"); await garder(t[0], f); bons++; } catch (e) { rates.push(f.name); } }
+  mesImages(); boite.querySelector(".q-lot").textContent = bons + (bons > 1 ? " images ajoutées." : " image ajoutée.") + (rates.length ? " Non reconnues : " + rates.join(", ") + "." : "");
+}
 /** Liste des images à ajouter, avec un bouton par image. */
 function mesImages(ouverte) {
   partie = null; const groupes = donnees.images.map(([titre, note, liste], n) => {
+    const libre = !titre.includes("Call of Duty");
     const faites = liste.filter(([c]) => miennes[c]).length, d = el("details", { open: ouverte === n }, el("summary", { textContent: titre + " (" + faites + " sur " + liste.length + ")" }), el("p", { className: "q-aide", textContent: note }), el("div", { className: "q-images" }, ...liste.map(([cle, nom]) => {
       const choix = el("input", { type: "file", accept: "image/*", hidden: true, onchange: async () => { const f = choix.files[0]; if (!f) return; try { await garder(cle, f); mesImages(n); } catch (e) { info.textContent = "Cette image ne s’ouvre pas. Choisis une photo JPG ou PNG."; } } }), info = el("small", { textContent: miennes[cle] ? "Image ajoutée" : "Aucune image" });
-      return el("div", { className: "q-mienne" }, miennes[cle] ? el("img", { src: miennes[cle], alt: "" }) : el("span", { className: "vide" }), el("span", {}, el("b", { textContent: nom }), info), choix, el("button", { textContent: miennes[cle] ? "Changer" : "Choisir", onclick: () => choix.click() }), miennes[cle] ? el("button", { textContent: "Retirer", onclick: async () => { await base("readwrite", (s) => s.delete(cle)); await lireImages(); mesImages(n); } }) : null);
+      const chercher = libre && !miennes[cle] ? el("a", { className: "q-chercher", target: "_blank", rel: "noopener", href: "https://commons.wikimedia.org/w/index.php?ns6=1&search=" + encodeURIComponent(nom), textContent: "Chercher" }) : null;
+      return el("div", { className: "q-mienne" }, miennes[cle] ? el("img", { src: miennes[cle], alt: "" }) : el("span", { className: "vide" }), el("span", {}, el("b", { textContent: nom }), info), choix, chercher ?? "", el("button", { textContent: miennes[cle] ? "Changer" : "Choisir", onclick: () => choix.click() }), miennes[cle] ? el("button", { textContent: "Retirer", onclick: async () => { await base("readwrite", (s) => s.delete(cle)); await lireImages(); mesImages(n); } }) : null);
     }))); return d; });
-  boite.replaceChildren(tete(el("h2", { textContent: "Mes images" }), accueil), el("div", { className: "q-corps" }, el("p", { className: "q-intro", textContent: "Pour un(e) adulte. Les images choisies ici restent sur cet appareil. Elles ne sont ni publiées, ni envoyées." }), ...groupes)); boite.scrollTop = 0;
+  const lot = el("input", { type: "file", accept: "image/*", multiple: true, hidden: true, onchange: () => { if (lot.files.length) garderPlusieurs([...lot.files]); } });
+  boite.replaceChildren(tete(el("h2", { textContent: "Mes images" }), accueil), el("div", { className: "q-corps" }, el("p", { className: "q-intro", textContent: "Pour un(e) adulte. Les images choisies ici restent sur cet appareil. Elles ne sont ni publiées, ni envoyées." }), lot, el("button", { className: "primaire q-large", textContent: "Ajouter plusieurs images", onclick: () => lot.click() }), el("p", { className: "q-aide q-lot", textContent: "Le nom du fichier doit contenir le nom attendu, par exemple « clemenceau.jpg » ou « nuketown.png »." }), ...groupes)); boite.scrollTop = 0;
 }
 
 /* ===== SECTION : Accueil du quiz ===== */
@@ -82,11 +93,13 @@ function tete(titre, retour) { const b = el("button", { className: "rond", oncli
 function accueil() {
   o.taire(); partie = null; const p = lireProgres(), revoir = (p.revoir || []).filter((i) => donnees.questions.some((q) => q.id === i));
   const etoiles = (n) => { const s = el("span", { className: "etoiles" }, ...[1, 2, 3].map((i) => { const e = icone("M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z"); if (i <= n) e.setAttribute("class", "pleine"); return e; })); s.setAttribute("aria-label", n + (n > 1 ? " étoiles" : " étoile") + " sur 3"); return s; };
+  const grille = (cod) => el("div", { className: "q-themes" }, ...donnees.categories.filter((t) => t.id.startsWith("cod") === cod).map((t) => { const q = donnees.questions.filter((x) => x.c.includes(t.id)); return el("button", { className: "q-theme t-" + t.id, onclick: () => lancer(t.id, q, 10) }, el("b", { textContent: t.nom }), el("small", { textContent: t.sous + " · " + q.filter(jouable).length + " questions" }), etoiles(p.etoiles?.[t.id] || 0)); }));
   boite.replaceChildren(tete(el("h2", { textContent: "Le grand quiz" }), fermerQuiz), el("div", { className: "q-corps" },
-    el("p", { className: "q-intro", textContent: "Choisis une catégorie. Après chaque réponse, tu découvres une petite histoire vraie." }),
-    el("button", { className: "primaire q-large", onclick: () => lancer("tout", donnees.questions.filter((q) => q.c[0] !== "cod"), ORDRE_MAXI) }, "Tout mélanger : 20 questions"),
+    el("p", { className: "q-intro", textContent: "Choisis une catégorie. Une courte explication suit chaque réponse." }),
+    el("button", { className: "primaire q-large", onclick: () => lancer("tout", donnees.questions.filter((q) => !q.c[0].startsWith("cod")), ORDRE_MAXI) }, "Mélanger l’Histoire : 20 questions"),
     revoir.length ? el("button", { className: "q-large", onclick: () => lancer("revoir", donnees.questions.filter((q) => revoir.includes(q.id)), 10) }, "Revoir mes erreurs (" + revoir.length + ")") : null,
-    el("div", { className: "q-themes" }, ...donnees.categories.map((t) => { const q = donnees.questions.filter((x) => x.c.includes(t.id)); return el("button", { className: "q-theme t-" + t.id, onclick: () => lancer(t.id, q, 10) }, el("b", { textContent: t.nom }), el("small", { textContent: t.sous + " · " + q.filter(jouable).length + " questions" }), etoiles(p.etoiles?.[t.id] || 0)); })),
+    el("h3", { className: "q-groupe", textContent: "Les deux guerres mondiales" }), grille(false),
+    el("h3", { className: "q-groupe", textContent: "Call of Duty" }), el("button", { className: "q-large", onclick: () => lancer("cod-tout", donnees.questions.filter((q) => q.c[0].startsWith("cod")), ORDRE_MAXI) }, "Mélanger Call of Duty : 20 questions"), grille(true),
     legende(), el("button", { className: "q-large", textContent: "Mes images", onclick: () => mesImages() }),
     el("details", { className: "q-credits" }, el("summary", { textContent: "Crédits des photos" }), ...Object.values(photos).map((x) => el("p", {}, el("a", { href: x.page, target: "_blank", rel: "noopener", textContent: x.titre }), " — " + x.credit)))));
   boite.scrollTop = 0;
@@ -102,7 +115,9 @@ function lancer(theme, liste, maxi) {
   partie = { theme, liste, maxi, file, n: 0, points: 0, serie: 0, bonnes: 0, vues: [], revoir: [] }; poser();
 }
 function poser() {
-  o.taire(); const q = partie.file[partie.n]; partie.essai = 0; partie.vues.push(q.id);
+  o.taire(); let q = partie.file[partie.n]; partie.essai = 0;
+  if (q.c[0] === "por" && (miennes[q.img] || photos[q.img])) q = { ...q, q: "Qui est-ce ?", ind: q.q.replace("Qui est-ce ? ", "") };      // avec le portrait, le rôle devient l’indice
+  partie.vues.push(q.id);
   const barre = el("div", { className: "q-barre" }, el("i")); barre.firstChild.style.width = (partie.n / partie.file.length) * 100 + "%";
   const zone = el("div", { className: "q-zone z-" + q.t }), retour = el("div", { className: "q-retour" }); retour.setAttribute("aria-live", "polite");
   const enonce = el("h3", { className: "q-question", textContent: q.q }), ecouter = el("button", { className: "rond q-ecouter", onclick: () => o.lireTexte(ecouter, q.q + ". " + (q.t === "qcm" ? partie.ordre.join(" ? ") + " ?" : "")) }, icone("M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11")); ecouter.setAttribute("aria-label", "Écouter la question");
@@ -115,7 +130,7 @@ function juger(q, zone, retour, juste, detail = "") {
   if (!juste && !partie.essai && q.ind && q.t !== "ww") { partie.essai = 1; Son.quizFaux(); retour.replaceChildren(el("p", { className: "q-indice" }, el("b", { textContent: "Indice. " }), q.ind)); retour.scrollIntoView({ behavior: "smooth", block: "nearest" }); return false; }
   const gain = juste ? POINTS[partie.essai] : POINTS[2]; partie.points += gain; partie.serie = juste && !partie.essai ? partie.serie + 1 : 0; if (juste) partie.bonnes++; if (!juste || partie.essai) partie.revoir.push(q.id);
   zone.classList.add("finie"); zone.querySelectorAll("button,input").forEach((b) => { b.disabled = true; }); if (juste) Son.quizJuste(partie.serie); else Son.quizFaux();
-  const verdict = juste ? (partie.essai ? "Oui, au second essai !" : ["Bravo !", "Exact !", "Bien joué !", "Parfait !"][partie.n % 4]) : "Pas cette fois.", lire = el("button", { className: "voix", onclick: () => o.lireTexte(lire, verdict + " " + detail + ". " + brut(q.syn)) }, icone("M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"), "Lire à voix haute");
+  const verdict = juste ? (partie.essai ? "Oui, au second essai !" : ["Bravo !", "Exact !", "Bien joué !", "Parfait !"][partie.n % 4]) : "Mauvaise réponse.", lire = el("button", { className: "voix", onclick: () => o.lireTexte(lire, verdict + " " + detail + ". " + brut(q.syn)) }, icone("M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"), "Lire à voix haute");
   const suite = el("button", { className: "primaire q-large", textContent: partie.n + 1 < partie.file.length ? "Question suivante" : "Voir mon résultat", onclick: () => { partie.n++; if (partie.n < partie.file.length) poser(); else bilan(); } });
   retour.replaceChildren(el("section", { className: "q-carte " + (juste ? "juste" : "faux") }, el("div", { className: "q-verdict" }, icone(juste ? "M5 13l4.5 4.5L19 7" : "M12 7v6M12 17h.01"), el("b", { textContent: verdict }), gain ? el("span", { textContent: "+" + gain }) : null, partie.serie > 2 ? el("span", { className: "serie", textContent: partie.serie + " d’affilée" }) : null), detail ? el("p", { className: "q-detail", textContent: detail }) : null, riche(q.syn), q.t === "carte" ? photo(q) : null, lire), suite);
   setTimeout(() => retour.scrollIntoView({ behavior: "smooth", block: "start" }), 250); return true;
@@ -123,7 +138,7 @@ function juger(q, zone, retour, juste, detail = "") {
 function bilan() {
   const n = partie.file.length, part = partie.points / (n * 10); noter(partie.theme, part, partie.revoir); Son.fin(part >= 0.65); const { theme, liste, maxi, points, bonnes, revoir } = partie, fautes = donnees.questions.filter((q) => revoir.includes(q.id));
   partie = null; boite.replaceChildren(tete(el("h2", { textContent: "Quiz terminé" }), accueil), el("div", { className: "q-corps q-bilan" },
-    el("p", { className: "q-score" }, el("b", { textContent: points }), " points sur " + n * 10), el("p", { className: "q-intro", textContent: bonnes + (bonnes > 1 ? " bonnes réponses" : " bonne réponse") + " sur " + n + ". " + (part >= 0.9 ? "Tu connais vraiment ton Histoire !" : part >= 0.65 ? "Très beau travail." : part >= 0.35 ? "C’est un bon début. Rejoue pour progresser." : "Tu viens d’apprendre plein de choses. Essaie encore !") }),
+    el("p", { className: "q-score" }, el("b", { textContent: points }), " points sur " + n * 10), el("p", { className: "q-intro", textContent: bonnes + (bonnes > 1 ? " bonnes réponses" : " bonne réponse") + " sur " + n + ". " + (part >= 0.9 ? "Excellent niveau." : part >= 0.65 ? "Bon résultat." : part >= 0.35 ? "Résultat moyen. Relis les explications ci-dessous." : "Relis les explications ci-dessous, puis rejoue.") }),
     fautes.length ? el("section", { className: "q-revoir" }, el("h3", { textContent: "À retenir" }), ...fautes.map((q) => el("details", {}, ...[el("summary", { textContent: q.q }), photo(q), riche(q.syn)].filter(Boolean)))) : null,
     el("button", { className: "primaire q-large", textContent: "Rejouer", onclick: () => lancer(theme, liste, maxi) }), el("button", { className: "q-large", textContent: "Choisir une autre catégorie", onclick: accueil }))); boite.scrollTop = 0;
 }

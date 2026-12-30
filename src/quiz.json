@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "images": [
   [
    "Grandes figures",
@@ -11,23 +11,55 @@
     ],
     [
      "foch",
-     "Maréchal Foch"
+     "Ferdinand Foch"
+    ],
+    [
+     "joffre",
+     "Joseph Joffre"
     ],
     [
      "petain",
      "Philippe Pétain"
     ],
     [
+     "guillaume2",
+     "Guillaume II"
+    ],
+    [
+     "nicolas2",
+     "Nicolas II"
+    ],
+    [
+     "wilson",
+     "Woodrow Wilson"
+    ],
+    [
+     "richthofen",
+     "Manfred von Richthofen"
+    ],
+    [
+     "guynemer",
+     "Georges Guynemer"
+    ],
+    [
+     "curie",
+     "Marie Curie"
+    ],
+    [
      "de-gaulle",
-     "Général de Gaulle"
+     "Charles de Gaulle"
     ],
     [
      "leclerc",
-     "Général Leclerc"
+     "Philippe Leclerc"
     ],
     [
      "moulin",
      "Jean Moulin"
+    ],
+    [
+     "manouchian",
+     "Missak Manouchian"
     ],
     [
      "aubrac",
@@ -38,12 +70,8 @@
      "Joséphine Baker"
     ],
     [
-     "curie",
-     "Marie Curie"
-    ],
-    [
-     "guynemer",
-     "Georges Guynemer"
+     "veil",
+     "Simone Veil"
     ],
     [
      "frank",
@@ -62,12 +90,32 @@
      "Dwight Eisenhower"
     ],
     [
+     "patton",
+     "George Patton"
+    ],
+    [
+     "montgomery",
+     "Bernard Montgomery"
+    ],
+    [
+     "turing",
+     "Alan Turing"
+    ],
+    [
      "staline",
      "Joseph Staline"
     ],
     [
      "hitler",
      "Adolf Hitler"
+    ],
+    [
+     "mussolini",
+     "Benito Mussolini"
+    ],
+    [
+     "rommel",
+     "Erwin Rommel"
     ]
    ]
   ],
@@ -88,24 +136,156 @@
      "Call of Duty 3 (2006)"
     ],
     [
+     "cod-mw",
+     "Call of Duty 4: Modern Warfare (2007)"
+    ],
+    [
      "cod-waw",
      "World at War (2008)"
     ],
     [
-     "cod-mw",
-     "Modern Warfare (2007)"
+     "cod-mw2",
+     "Modern Warfare 2 (2009)"
     ],
     [
      "cod-bo",
      "Black Ops (2010)"
     ],
     [
+     "cod-mw3",
+     "Modern Warfare 3 (2011)"
+    ],
+    [
+     "cod-bo2",
+     "Black Ops II (2012)"
+    ],
+    [
+     "cod-ghosts",
+     "Ghosts (2013)"
+    ],
+    [
+     "cod-aw",
+     "Advanced Warfare (2014)"
+    ],
+    [
+     "cod-bo3",
+     "Black Ops III (2015)"
+    ],
+    [
+     "cod-iw",
+     "Infinite Warfare (2016)"
+    ],
+    [
      "cod-ww2",
      "Call of Duty: WWII (2017)"
     ],
     [
+     "cod-bo4",
+     "Black Ops 4 (2018)"
+    ],
+    [
+     "cod-mw19",
+     "Modern Warfare (2019)"
+    ],
+    [
+     "cod-cw",
+     "Black Ops Cold War (2020)"
+    ],
+    [
      "cod-van",
      "Vanguard (2021)"
+    ],
+    [
+     "cod-mwii",
+     "Modern Warfare II (2022)"
+    ],
+    [
+     "cod-mwiii",
+     "Modern Warfare III (2023)"
+    ],
+    [
+     "cod-bo6",
+     "Black Ops 6 (2024)"
+    ],
+    [
+     "cod-bo7",
+     "Black Ops 7 (2025)"
+    ]
+   ]
+  ],
+  [
+   "Maps de Call of Duty",
+   "Des captures faites avec ton jeu, sans combat.",
+   [
+    [
+     "map-nuketown",
+     "Nuketown"
+    ],
+    [
+     "map-rust",
+     "Rust"
+    ],
+    [
+     "map-terminal",
+     "Terminal"
+    ],
+    [
+     "map-shipment",
+     "Shipment"
+    ],
+    [
+     "map-crash",
+     "Crash"
+    ],
+    [
+     "map-firing",
+     "Firing Range"
+    ],
+    [
+     "map-hijacked",
+     "Hijacked"
+    ],
+    [
+     "map-raid",
+     "Raid"
+    ],
+    [
+     "map-kino",
+     "Kino der Toten"
+    ],
+    [
+     "map-verdansk",
+     "Verdansk"
+    ]
+   ]
+  ],
+  [
+   "Armes de Call of Duty",
+   "Des captures du menu des armes.",
+   [
+    [
+     "arme-intervention",
+     "Intervention"
+    ],
+    [
+     "arme-raygun",
+     "Ray Gun"
+    ],
+    [
+     "arme-acr",
+     "ACR"
+    ],
+    [
+     "arme-ppsh",
+     "PPSh-41"
+    ],
+    [
+     "arme-mp5",
+     "MP5"
+    ],
+    [
+     "arme-commando",
+     "Commando"
     ]
    ]
   ],
@@ -184,9 +364,14 @@
    "sous": "1939 – 1945"
   },
   {
+   "id": "por",
+   "nom": "Qui est-ce ?",
+   "sous": "Portraits des grandes figures"
+  },
+  {
    "id": "fig",
    "nom": "Grandes figures",
-   "sous": "Qui a fait quoi ?"
+   "sous": "Leur rôle pendant la guerre"
   },
   {
    "id": "uni",
@@ -220,8 +405,23 @@
   },
   {
    "id": "cod",
-   "nom": "Call of Duty et l’Histoire",
-   "sous": "Le vrai et le faux"
+   "nom": "Call of Duty : jeux et dates",
+   "sous": "Jaquettes, sorties, studios"
+  },
+  {
+   "id": "coda",
+   "nom": "Call of Duty : les armes",
+   "sous": "De l’AK-47 au Ray Gun"
+  },
+  {
+   "id": "codm",
+   "nom": "Call of Duty : maps et zombies",
+   "sous": "De Nuketown à Verdansk"
+  },
+  {
+   "id": "codp",
+   "nom": "Call of Duty : personnages",
+   "sous": "Price, Ghost et les autres"
   }
  ],
  "questions": [
@@ -258,12 +458,12 @@
   },
   {
    "t": "qcm",
-   "q": "Comment appelle-t-on les soldats français de 14-18 ?",
+   "q": "Quel surnom donne-t-on aux soldats français de la Première Guerre mondiale ?",
    "rep": [
     "Les poilus",
-    "Les chevaliers",
-    "Les mousquetaires",
-    "Les grognards"
+    "Les grognards",
+    "Les bleus",
+    "Les hussards"
    ],
    "ind": "Dans les tranchées, il est difficile de se raser.",
    "syn": "On les appelle les [m:poilus]. Le mot voulait dire « courageux ». Et beaucoup portaient aussi la barbe ou la moustache !",
@@ -275,14 +475,14 @@
   },
   {
    "t": "qcm",
-   "q": "Où les soldats s’abritent-ils pendant des mois ?",
+   "q": "Comment appelle-t-on les fossés où les soldats se protègent ?",
    "rep": [
-    "Dans des tranchées",
-    "Dans des châteaux forts",
-    "Dans des bateaux",
-    "Dans des immeubles"
+    "Les tranchées",
+    "Les casemates",
+    "Les remparts",
+    "Les douves"
    ],
-   "ind": "C’est un long fossé creusé dans la terre.",
+   "ind": "Ils sont creusés dans la terre, sur des centaines de kilomètres.",
    "syn": "Une [m:tranchée] est un long fossé qui protège des balles. Les soldats y vivent dans la [m:boue], le froid, avec les rats et les poux.",
    "img": "tranchee",
    "c": [
@@ -304,14 +504,14 @@
   },
   {
    "t": "qcm",
-   "q": "En septembre 1914, à quoi servent les taxis de Paris ?",
+   "q": "En septembre 1914, à quoi ont servi les taxis parisiens ?",
    "rep": [
     "À transporter des soldats",
-    "À livrer du pain",
-    "À promener les touristes",
-    "À éteindre les incendies"
+    "À évacuer les blessés",
+    "À livrer des obus",
+    "À distribuer le courrier"
    ],
-   "ind": "L’armée allemande s’approche de Paris. Il faut faire vite.",
+   "ind": "C’était pendant la bataille de la Marne.",
    "syn": "Des centaines de [m:taxis] conduisent des soldats vers la bataille de la [l:Marne]. L’armée allemande est arrêtée près de [l:Paris]. On parle des « taxis de la Marne ».",
    "img": "taxi",
    "c": [
@@ -321,7 +521,7 @@
   },
   {
    "t": "vf",
-   "q": "Des animaux ont aidé les soldats pendant la guerre.",
+   "q": "Des animaux ont été utilisés par les armées pendant la guerre.",
    "vrai": true,
    "syn": "C’est vrai. Les [m:chevaux] tirent les canons. Les [m:pigeons] portent des messages. Les [m:chiens] cherchent les blessés. Beaucoup sont morts, eux aussi.",
    "img": "chien",
@@ -333,14 +533,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel événement met le feu aux poudres, le 28 juin 1914 ?",
+   "q": "Quel événement déclenche la crise de l’été 1914 ?",
    "rep": [
-    "L’assassinat d’un archiduc à Sarajevo",
-    "Le naufrage d’un paquebot",
-    "Une éruption volcanique",
-    "Un match de football"
+    "L’assassinat de François-Ferdinand à Sarajevo",
+    "L’invasion de la Pologne",
+    "La révolution russe",
+    "Le naufrage du Lusitania"
    ],
-   "ind": "Un prince d’Autriche-Hongrie est en voyage dans une ville des Balkans.",
+   "ind": "Il a lieu le 28 juin 1914, dans les Balkans.",
    "syn": "L’archiduc [p:François-Ferdinand] est tué à [l:Sarajevo]. L’[l:Autriche-Hongrie] attaque la Serbie. Par le jeu des [m:alliances], les pays entrent en guerre les uns après les autres.",
    "c": [
     "14"
@@ -349,12 +549,12 @@
   },
   {
    "t": "qcm",
-   "q": "Pourquoi le 11 novembre est-il un jour férié ?",
+   "q": "Que commémore-t-on le 11 novembre ?",
    "rep": [
-    "On se souvient de l’armistice de 1918",
-    "C’est la fête des écoles",
-    "C’est l’anniversaire de Napoléon",
-    "C’est le premier jour de l’hiver"
+    "L’armistice de 1918",
+    "Le Débarquement",
+    "La victoire de 1945",
+    "La bataille de Verdun"
    ],
    "ind": "Ce jour-là, les armes se sont tues.",
    "syn": "Un [m:armistice] est un accord pour arrêter les combats. Celui de 1918 est signé le [d:11 novembre]. Chaque année, on se réunit devant le [m:monument aux morts].",
@@ -367,12 +567,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel grand pays rejoint la France en 1917 ?",
+   "q": "Quel pays entre en guerre aux côtés de la France en 1917 ?",
    "rep": [
     "Les États-Unis",
-    "Le Brésil",
+    "L’Italie",
     "L’Espagne",
-    "La Suisse"
+    "Le Japon"
    ],
    "ind": "Ses soldats traversent l’océan Atlantique.",
    "syn": "Les [l:États-Unis] entrent en guerre en [d:avril 1917]. Leurs soldats, surnommés les [m:Sammies], arrivent peu à peu et aident à gagner la guerre.",
@@ -383,14 +583,14 @@
   },
   {
    "t": "qcm",
-   "q": "Que font beaucoup de femmes pendant que les hommes sont au front ?",
+   "q": "Quel rôle beaucoup de femmes jouent-elles pendant la guerre ?",
    "rep": [
-    "Elles travaillent dans les usines et les champs",
-    "Elles partent en vacances",
-    "Elles arrêtent toutes de travailler",
-    "Elles construisent des pyramides"
+    "Elles remplacent les hommes dans les usines et les champs",
+    "Elles combattent en première ligne",
+    "Elles dirigent les armées",
+    "Elles pilotent les chars"
    ],
-   "ind": "Il faut bien remplacer ceux qui sont partis.",
+   "ind": "On a besoin de bras à l’arrière.",
    "syn": "Les femmes font tourner le pays. Elles labourent, soignent les blessés et fabriquent des obus. Celles qui travaillent dans les usines d’armes s’appellent les [m:munitionnettes].",
    "img": "munitionnettes",
    "c": [
@@ -401,7 +601,7 @@
   },
   {
    "t": "ordre",
-   "q": "Remets la Première Guerre mondiale dans l’ordre.",
+   "q": "Range ces événements de la Première Guerre mondiale.",
    "items": [
     [
      "Attentat de Sarajevo",
@@ -434,14 +634,14 @@
   },
   {
    "t": "qcm",
-   "q": "En France, quelle fleur rappelle les soldats de 14-18 ?",
+   "q": "Quelle fleur est le symbole français des soldats de 14-18 ?",
    "rep": [
     "Le bleuet",
-    "La rose",
-    "Le tournesol",
-    "La tulipe"
+    "Le coquelicot",
+    "La marguerite",
+    "Le lys"
    ],
-   "ind": "Sa couleur est dans son nom.",
+   "ind": "Le coquelicot est le symbole britannique.",
    "syn": "Le [m:bleuet] poussait encore dans la terre retournée par les obus. Au [l:Royaume-Uni], on porte plutôt un [m:coquelicot].",
    "img": "bleuet",
    "c": [
@@ -452,7 +652,7 @@
   },
   {
    "t": "vf",
-   "q": "En 1914, tout le monde pense que la guerre durera quatre ans.",
+   "q": "En 1914, la plupart des gens s’attendaient à une guerre longue.",
    "vrai": false,
    "syn": "C’est faux. Beaucoup de soldats croient rentrer avant [d:Noël]. Mais les deux armées s’enterrent dans les [m:tranchées], et la guerre dure quatre ans.",
    "c": [
@@ -463,14 +663,14 @@
   },
   {
    "t": "qcm",
-   "q": "Dans quel château signe-t-on le traité de paix, en 1919 ?",
+   "q": "Où le traité de paix avec l’Allemagne est-il signé en 1919 ?",
    "rep": [
-    "Versailles",
-    "Chambord",
-    "Chenonceau",
-    "Fontainebleau"
+    "À Versailles",
+    "À Verdun",
+    "À Genève",
+    "À Berlin"
    ],
-   "ind": "C’était le château de Louis XIV.",
+   "ind": "C’est l’ancien château de Louis XIV.",
    "syn": "Le [m:traité de Versailles] est signé le [d:28 juin 1919], dans la galerie des Glaces. L’[l:Allemagne] doit payer très cher. Beaucoup d’Allemands trouvent ce traité injuste.",
    "c": [
     "14"
@@ -479,14 +679,14 @@
   },
   {
    "t": "qcm",
-   "q": "À quoi sert ce masque ?",
+   "q": "De quoi ce masque protège-t-il ?",
    "rep": [
-    "À se protéger des gaz",
-    "À nager sous l’eau",
-    "À faire peur aux chevaux",
-    "À se déguiser"
+    "Des gaz de combat",
+    "De la fumée des usines",
+    "Du froid",
+    "De la poussière"
    ],
-   "ind": "Une arme nouvelle rend l’air dangereux à respirer.",
+   "ind": "Cette arme est utilisée massivement à partir de 1915.",
    "syn": "En [d:1915], l’armée allemande utilise des [m:gaz toxiques] à [l:Ypres], en Belgique. Les deux camps en lancent ensuite. Chaque soldat reçoit alors un masque.",
    "img": "gaz",
    "c": [
@@ -496,7 +696,7 @@
   },
   {
    "t": "paires",
-   "q": "Associe chaque mot à sa définition.",
+   "q": "Associe chaque mot de la période 1940-1944 à sa définition.",
    "paires": [
     [
      "Armistice",
@@ -515,7 +715,7 @@
      "Gros projectile tiré par un canon"
     ]
    ],
-   "ind": "L’armistice, c’est le 11 novembre.",
+   "ind": "L’armistice arrête les combats.",
    "syn": "Le [m:front] est la ligne où les armées se battent. Loin du front, on parle de [m:l’arrière] : c’est là que vivent les familles.",
    "c": [
     "14"
@@ -524,12 +724,12 @@
   },
   {
    "t": "qcm",
-   "q": "Combien de soldats français sont morts pendant cette guerre ?",
+   "q": "Combien de soldats français sont morts pendant la Première Guerre mondiale ?",
    "rep": [
     "Environ 1,4 million",
-    "Environ 1 000",
-    "Environ 20 000",
-    "Aucun"
+    "Environ 100 000",
+    "Environ 400 000",
+    "Environ 5 millions"
    ],
    "ind": "Presque chaque village a perdu des habitants.",
    "syn": "Environ [m:1,4 million] de soldats français sont morts. C’est pour cela que presque chaque commune a son [m:monument aux morts], avec la liste des noms.",
@@ -570,12 +770,12 @@
   },
   {
    "t": "qcm",
-   "q": "Que se passe-t-il le 6 juin 1944 ?",
+   "q": "Quel événement a lieu le 6 juin 1944 ?",
    "rep": [
     "Le débarquement en Normandie",
-    "La prise de la Bastille",
-    "Le premier pas sur la Lune",
-    "La construction de la tour Eiffel"
+    "La libération de Paris",
+    "La capitulation de l’Allemagne",
+    "L’appel du général de Gaulle"
    ],
    "ind": "Des milliers de bateaux traversent la Manche.",
    "syn": "Le [d:6 juin 1944], plus de 150 000 soldats alliés arrivent par la mer et par les airs en [l:Normandie]. C’est le [m:Débarquement], aussi appelé le [m:jour J]. La libération de la France commence.",
@@ -587,14 +787,14 @@
   },
   {
    "t": "qcm",
-   "q": "Que font les résistants ?",
+   "q": "Quel est le but de la Résistance ?",
    "rep": [
-    "Ils luttent en secret contre l’occupant",
-    "Ils fabriquent des ampoules",
-    "Ils jouent au théâtre",
-    "Ils partent en croisière"
+    "Lutter en secret contre l’occupant",
+    "Aider l’armée allemande",
+    "Négocier la paix",
+    "Organiser le rationnement"
    ],
-   "ind": "Ils agissent cachés, souvent la nuit.",
+   "ind": "Ses membres risquent leur vie.",
    "syn": "La [m:Résistance], c’est le refus d’obéir à l’occupant. Les résistants cachent des gens, impriment des journaux et sabotent des trains. Ils risquent la prison et la mort.",
    "c": [
     "39"
@@ -603,14 +803,14 @@
   },
   {
    "t": "qcm",
-   "q": "Comment le général de Gaulle appelle-t-il à continuer le combat, le 18 juin 1940 ?",
+   "q": "Comment le général de Gaulle lance-t-il son appel du 18 juin 1940 ?",
    "rep": [
-    "Par la radio, depuis Londres",
-    "Par la télévision, depuis Paris",
-    "Par une lettre à chaque Français",
-    "Par un message sur Internet"
+    "À la radio, depuis Londres",
+    "À la télévision, depuis Paris",
+    "Dans un journal, à Vichy",
+    "Par affiche, à Marseille"
    ],
-   "ind": "À cette époque, presque personne n’a la télévision.",
+   "ind": "La BBC lui ouvre son antenne.",
    "syn": "[p:Charles de Gaulle] parle à la radio anglaise, la [m:BBC], à [l:Londres]. Peu de gens l’entendent ce jour-là. Mais l’[m:appel du 18 juin] est devenu célèbre : il donne de l’espoir.",
    "img": "radio",
    "c": [
@@ -620,7 +820,7 @@
   },
   {
    "t": "vf",
-   "q": "Paris est libérée avant le Débarquement en Normandie.",
+   "q": "Paris a été libérée avant le débarquement en Normandie.",
    "vrai": false,
    "syn": "C’est faux. Paris est libérée deux mois après. Le peuple de Paris se soulève. Les soldats du général [p:Leclerc] et les Américains arrivent. [l:Paris] est libre le [d:25 août 1944].",
    "img": "paris44",
@@ -632,14 +832,14 @@
   },
   {
    "t": "qcm",
-   "q": "À quoi servent les tickets de rationnement ?",
+   "q": "À quoi servaient les tickets de rationnement ?",
    "rep": [
-    "À acheter un peu de nourriture",
-    "À prendre le train gratuitement",
-    "À aller au cinéma",
-    "À gagner un cadeau"
+    "À limiter la nourriture achetée par chacun",
+    "À voyager en zone libre",
+    "À payer les impôts",
+    "À s’inscrire dans l’armée"
    ],
-   "ind": "Pendant la guerre, on manque de tout.",
+   "ind": "Les produits manquaient dans les magasins.",
    "syn": "Pendant l’[m:Occupation], la nourriture est rare. Avec des [m:tickets], chacun a droit à une petite part de pain, de viande ou de sucre. C’est le [m:rationnement].",
    "img": "ticket",
    "c": [
@@ -650,12 +850,12 @@
   },
   {
    "t": "qcm",
-   "q": "Qui est obligé de porter une étoile jaune ?",
+   "q": "Qui les nazis obligeaient-ils à porter une étoile jaune ?",
    "rep": [
     "Les Juifs",
-    "Les facteurs",
-    "Les médecins",
-    "Les maîtres d’école"
+    "Les prisonniers de guerre",
+    "Les résistants",
+    "Les soldats alliés"
    ],
    "ind": "Les nazis veulent les mettre à l’écart et les humilier.",
    "syn": "En [d:1942], dans la zone occupée, les nazis obligent les [m:Juifs] de plus de six ans à porter une étoile jaune. C’est du [m:racisme] et de l’[m:antisémitisme], la haine des Juifs. Aujourd’hui, la loi l’interdit.",
@@ -667,14 +867,14 @@
   },
   {
    "t": "qcm",
-   "q": "Que veut dire le mot « Shoah » ?",
+   "q": "Que désigne le mot « Shoah » ?",
    "rep": [
-    "Le meurtre de millions de Juifs par les nazis",
-    "Une bataille navale",
-    "Un traité de paix",
-    "Une chanson de soldats"
+    "Le génocide des Juifs d’Europe",
+    "La bataille de Stalingrad",
+    "La défaite de 1940",
+    "L’occupation de la France"
    ],
-   "ind": "C’est un crime immense, que l’on n’oublie pas.",
+   "ind": "Environ six millions de personnes ont été tuées.",
    "syn": "Les [m:nazis] et leurs complices ont assassiné environ [m:six millions] de Juifs d’Europe, dont beaucoup d’enfants. Ils ont aussi tué des Tsiganes. C’est un [m:génocide]. On en parle pour que cela ne recommence jamais.",
    "img": "auschwitz",
    "c": [
@@ -695,7 +895,7 @@
   },
   {
    "t": "ordre",
-   "q": "Remets la Seconde Guerre mondiale dans l’ordre.",
+   "q": "Range ces événements de la Seconde Guerre mondiale.",
    "items": [
     [
      "Attaque de la Pologne",
@@ -728,14 +928,14 @@
   },
   {
    "t": "qcm",
-   "q": "Que fête-t-on le 8 mai ?",
+   "q": "Que commémore-t-on le 8 mai ?",
    "rep": [
     "La victoire de 1945 en Europe",
-    "La fête du Travail",
-    "La rentrée des classes",
-    "L’arrivée du printemps"
+    "L’armistice de 1918",
+    "Le débarquement en Normandie",
+    "La libération de Paris"
    ],
-   "ind": "C’est la fin d’une guerre.",
+   "ind": "L’Allemagne nazie vient de capituler.",
    "syn": "Le [d:8 mai 1945], l’[l:Allemagne] nazie a perdu. La guerre s’arrête en Europe. En France, c’est un [m:jour férié].",
    "c": [
     "39"
@@ -744,14 +944,14 @@
   },
   {
    "t": "qcm",
-   "q": "En 1940, comment s’appelle la ligne qui coupe la France en deux ?",
+   "q": "Comment s’appelle la limite qui sépare la France en deux zones, en 1940 ?",
    "rep": [
     "La ligne de démarcation",
-    "La ligne d’arrivée",
-    "L’équateur",
-    "La ligne de chemin de fer"
+    "La ligne Maginot",
+    "La ligne Siegfried",
+    "Le mur de l’Atlantique"
    ],
-   "ind": "Son nom ressemble au mot « marquer ».",
+   "ind": "Il fallait un laissez-passer pour la franchir.",
    "syn": "Au nord, les soldats allemands occupent le pays : c’est la [m:zone occupée]. Au sud, c’est la [m:zone libre], dirigée par le régime de [l:Vichy]. En [d:novembre 1942], les Allemands occupent aussi le sud.",
    "c": [
     "39"
@@ -760,14 +960,14 @@
   },
   {
    "t": "qcm",
-   "q": "En mai et juin 1940, pourquoi des millions de gens sont-ils sur les routes ?",
+   "q": "Comment appelle-t-on la fuite de millions de civils en mai et juin 1940 ?",
    "rep": [
-    "Ils fuient l’armée allemande",
-    "Ils partent en vacances",
-    "Ils vont voir un match",
-    "Ils déménagent pour l’école"
+    "L’exode",
+    "La débâcle",
+    "La Libération",
+    "La mobilisation"
    ],
-   "ind": "Ils emportent ce qu’ils peuvent, sur des charrettes ou des vélos.",
+   "ind": "Ce mot désigne un départ en masse.",
    "syn": "C’est l’[m:exode]. Des millions de personnes quittent leur maison et partent vers le sud. Beaucoup d’enfants perdent leurs parents en chemin.",
    "img": "exode",
    "c": [
@@ -789,14 +989,14 @@
   },
   {
    "t": "qcm",
-   "q": "Pourquoi garde-t-on les ruines d’Oradour-sur-Glane ?",
+   "q": "Pourquoi les ruines d’Oradour-sur-Glane ont-elles été conservées ?",
    "rep": [
-    "Pour ne pas oublier",
-    "Pour tourner des films",
-    "Parce qu’on manque de camions",
-    "Pour jouer à cache-cache"
+    "Pour garder la mémoire du massacre",
+    "Par manque d’argent",
+    "Pour servir de terrain militaire",
+    "À cause des mines"
    ],
-   "ind": "C’est un village martyr.",
+   "ind": "Le général de Gaulle l’a demandé.",
    "syn": "Le [d:10 juin 1944], des soldats SS tuent presque tous les habitants d’[l:Oradour-sur-Glane]. On a laissé les ruines comme elles étaient. C’est un [m:lieu de mémoire].",
    "img": "oradour",
    "c": [
@@ -806,12 +1006,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quelle arme nouvelle détruit Hiroshima en août 1945 ?",
+   "q": "Quelle arme est utilisée pour la première fois sur Hiroshima, en août 1945 ?",
    "rep": [
-    "Une bombe atomique",
-    "Une catapulte",
-    "Un sous-marin",
-    "Une épée laser"
+    "La bombe atomique",
+    "Le missile V2",
+    "Le gaz moutarde",
+    "Le bombardier à réaction"
    ],
    "ind": "Une seule bombe détruit presque toute la ville.",
    "syn": "Le [d:6 août 1945], les [l:États-Unis] lancent une [m:bombe atomique] sur [l:Hiroshima], au [l:Japon]. Ce bâtiment est resté debout. Il rappelle le danger de cette arme.",
@@ -823,14 +1023,14 @@
   },
   {
    "t": "qcm",
-   "q": "À quoi sert la machine Enigma ?",
+   "q": "À quoi servait la machine Enigma ?",
    "rep": [
-    "À écrire des messages secrets",
-    "À faire du café",
-    "À taper des recettes",
-    "À compter les avions"
+    "À coder des messages",
+    "À diriger des missiles",
+    "À détecter les avions",
+    "À imprimer des journaux"
    ],
-   "ind": "Elle ressemble à une machine à écrire, mais elle mélange les lettres.",
+   "ind": "Alan Turing a aidé à percer son secret.",
    "syn": "L’armée allemande codait ses messages avec [m:Enigma]. Des savants polonais, puis britanniques comme [p:Alan Turing], ont percé le secret. Ils ont aidé à raccourcir la guerre.",
    "img": "enigma",
    "c": [
@@ -841,12 +1041,12 @@
   },
   {
    "t": "qcm",
-   "q": "Qui a construit ces abris en béton sur les plages ?",
+   "q": "Qui a construit ces bunkers, sur la côte atlantique ?",
    "rep": [
     "L’armée allemande",
-    "Les Romains",
-    "Les pirates",
-    "Les Vikings"
+    "L’armée française",
+    "L’armée britannique",
+    "L’armée américaine"
    ],
    "ind": "Ils devaient empêcher un débarquement.",
    "syn": "L’Allemagne nazie construit le [m:mur de l’Atlantique], de la Norvège à la frontière espagnole. Un abri en béton s’appelle un [m:blockhaus] ou un bunker.",
@@ -858,14 +1058,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quelle organisation naît en 1945 pour défendre la paix ?",
+   "q": "Quelle organisation internationale est créée en 1945 pour maintenir la paix ?",
    "rep": [
     "L’ONU",
-    "La FIFA",
-    "La SNCF",
-    "La NASA"
+    "L’OTAN",
+    "L’Union européenne",
+    "La Croix-Rouge"
    ],
-   "ind": "Son nom veut dire « Organisation des Nations unies ».",
+   "ind": "Son nom complet : Organisation des Nations unies.",
    "syn": "L’[m:ONU] réunit presque tous les pays du monde. Son but : discuter au lieu de se battre. Son siège est à [l:New York].",
    "c": [
     "39"
@@ -893,7 +1093,7 @@
      "Le pays redevient libre"
     ]
    ],
-   "ind": "Résister, c’est dire non.",
+   "ind": "Résister et collaborer sont deux choix opposés.",
    "syn": "Pendant l’[m:Occupation], certains ont choisi la [m:Collaboration], d’autres la [m:Résistance]. Beaucoup essayaient surtout de vivre et de se nourrir.",
    "c": [
     "39"
@@ -904,12 +1104,12 @@
    "t": "qcm",
    "q": "Quel était le but de la ligne Maginot ?",
    "rep": [
-    "Protéger la frontière de la France",
-    "Relier Paris à Marseille",
-    "Transporter l’électricité",
-    "Arrêter les inondations"
+    "Défendre la frontière avec l’Allemagne",
+    "Protéger les plages de Normandie",
+    "Relier Paris à la mer",
+    "Séparer les deux zones"
    ],
-   "ind": "Ce sont des forts, enterrés près de l’Allemagne.",
+   "ind": "Elle est construite dans les années 1930.",
    "syn": "La [m:ligne Maginot] est une suite de forts souterrains, à l’est de la France. En [d:1940], l’armée allemande passe surtout ailleurs, par les [l:Ardennes].",
    "img": "maginot",
    "c": [
@@ -922,9 +1122,9 @@
    "q": "Quel homme politique français surnommait-on « le Tigre » ?",
    "rep": [
     "Georges Clemenceau",
-    "Napoléon",
-    "Jules Ferry",
-    "Louis XIV"
+    "Raymond Poincaré",
+    "Jean Jaurès",
+    "Aristide Briand"
    ],
    "ind": "Il dirige la France à la fin de la Première Guerre mondiale.",
    "syn": "[p:Georges Clemenceau] devient chef du gouvernement en [d:1917]. Il rend visite aux soldats dans les [m:tranchées]. On l’appelle aussi « le Père la Victoire ».",
@@ -936,14 +1136,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel maréchal commande les Alliés à la fin de la guerre de 14-18 ?",
+   "q": "Quel maréchal commande les armées alliées en 1918 ?",
    "rep": [
     "Ferdinand Foch",
-    "Vercingétorix",
-    "Le général Leclerc",
-    "Napoléon"
+    "Joseph Joffre",
+    "Philippe Pétain",
+    "Robert Nivelle"
    ],
-   "ind": "C’est lui qui reçoit les Allemands dans un wagon, le 11 novembre 1918.",
+   "ind": "L’armistice est signé dans son wagon.",
    "syn": "[p:Ferdinand Foch] dirige toutes les armées alliées en [d:1918]. L’[m:armistice] est signé dans son wagon, en forêt de [l:Compiègne].",
    "img": "foch",
    "c": [
@@ -953,7 +1153,7 @@
   },
   {
    "t": "vf",
-   "q": "Philippe Pétain a eu deux rôles très différents pendant les deux guerres.",
+   "q": "Philippe Pétain, héros de Verdun, a ensuite dirigé le régime de Vichy.",
    "vrai": true,
    "syn": "C’est vrai. En [d:1916], [p:Pétain] commande à [l:Verdun] : on le voit comme un héros. En [d:1940], il dirige le régime de [l:Vichy], qui [m:collabore] avec les nazis. En [d:1945], il est condamné.",
    "img": "petain",
@@ -965,7 +1165,7 @@
   },
   {
    "t": "qcm",
-   "q": "Qui parle à la radio de Londres le 18 juin 1940 ?",
+   "q": "Qui lance l’appel du 18 juin 1940 ?",
    "rep": [
     "Charles de Gaulle",
     "Winston Churchill",
@@ -982,14 +1182,14 @@
   },
   {
    "t": "qcm",
-   "q": "Qui dirige l’Allemagne nazie ?",
+   "q": "Qui dirige l’Allemagne de 1933 à 1945 ?",
    "rep": [
     "Adolf Hitler",
-    "Winston Churchill",
-    "Franklin Roosevelt",
-    "Guillaume II"
+    "Guillaume II",
+    "Erwin Rommel",
+    "Konrad Adenauer"
    ],
-   "ind": "Il prend le pouvoir en 1933.",
+   "ind": "Il est le chef du parti nazi.",
    "syn": "[p:Adolf Hitler] est un [m:dictateur] : il décide seul et interdit de le critiquer. Il est raciste et [m:antisémite]. Il a déclenché la guerre en Europe et ordonné la [m:Shoah].",
    "img": "hitler",
    "c": [
@@ -999,12 +1199,12 @@
   },
   {
    "t": "qcm",
-   "q": "Qui est le chef du gouvernement britannique pendant presque toute la guerre ?",
+   "q": "Qui est Premier ministre du Royaume-Uni de 1940 à 1945 ?",
    "rep": [
     "Winston Churchill",
-    "Joseph Staline",
-    "Charles de Gaulle",
-    "La reine Victoria"
+    "Neville Chamberlain",
+    "George VI",
+    "Bernard Montgomery"
    ],
    "ind": "On le reconnaît à son cigare et au V de la victoire.",
    "syn": "[p:Winston Churchill] encourage les Britanniques sous les [m:bombardements]. Il fait souvent le signe [m:V], comme « victoire ». Il accueille [p:de Gaulle] à [l:Londres].",
@@ -1016,12 +1216,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel président des États-Unis entre dans la Seconde Guerre mondiale ?",
+   "q": "Qui est président des États-Unis lors de leur entrée en guerre, en 1941 ?",
    "rep": [
     "Franklin Roosevelt",
-    "Abraham Lincoln",
-    "George Washington",
-    "John Kennedy"
+    "Harry Truman",
+    "Woodrow Wilson",
+    "Dwight Eisenhower"
    ],
    "ind": "Il se déplaçait en fauteuil roulant.",
    "syn": "[p:Franklin Roosevelt] dirige les [l:États-Unis] de [d:1933 à 1945]. Son pays entre en guerre après l’attaque japonaise de [l:Pearl Harbor], en [d:décembre 1941].",
@@ -1033,14 +1233,14 @@
   },
   {
    "t": "qcm",
-   "q": "Qui a uni les mouvements de la Résistance ?",
+   "q": "Qui a unifié les mouvements de la Résistance en France ?",
    "rep": [
     "Jean Moulin",
-    "Georges Guynemer",
-    "Ferdinand Foch",
-    "Victor Hugo"
+    "Pierre Brossolette",
+    "Charles de Gaulle",
+    "Raymond Aubrac"
    ],
-   "ind": "Ses photos le montrent avec un chapeau et une écharpe.",
+   "ind": "Sa photo avec un chapeau et une écharpe est très connue.",
    "syn": "[p:Jean Moulin] rassemble les résistants pour le général [p:de Gaulle]. Arrêté en [d:1943], il est torturé, mais il ne parle pas. Il repose au [l:Panthéon].",
    "img": "moulin",
    "c": [
@@ -1050,14 +1250,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel général français libère Paris, puis Strasbourg ?",
+   "q": "Quel général commande la 2ᵉ division blindée, qui entre dans Paris en août 1944 ?",
    "rep": [
-    "Le général Leclerc",
-    "Le général Bonaparte",
-    "Le maréchal Foch",
-    "Le général Joffre"
+    "Philippe Leclerc",
+    "Jean de Lattre de Tassigny",
+    "George Patton",
+    "Ferdinand Foch"
    ],
-   "ind": "Des chars et beaucoup d’avenues portent son nom.",
+   "ind": "Il libère ensuite Strasbourg.",
    "syn": "Le général [p:Leclerc] commande la [m:2e division blindée]. Son vrai nom est [p:Philippe de Hauteclocque] : il l’a changé pour protéger sa famille. Il est nommé [m:maréchal] après sa mort.",
    "img": "leclerc",
    "c": [
@@ -1070,9 +1270,9 @@
    "q": "Qui dirige l’Union soviétique pendant la Seconde Guerre mondiale ?",
    "rep": [
     "Joseph Staline",
-    "Winston Churchill",
-    "Adolf Hitler",
-    "Le tsar Nicolas II"
+    "Lénine",
+    "Gueorgui Joukov",
+    "Nicolas II"
    ],
    "ind": "Son nom veut dire « l’homme d’acier ».",
    "syn": "[p:Joseph Staline] est aussi un [m:dictateur]. Son pays, l’[l:URSS], perd plus de 20 millions d’habitants. Ses soldats prennent [l:Berlin] en [d:1945].",
@@ -1084,14 +1284,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quelle artiste célèbre était aussi une espionne de la Résistance ?",
+   "q": "Quelle artiste a travaillé pour les services secrets de la France libre ?",
    "rep": [
     "Joséphine Baker",
     "Édith Piaf",
-    "Sarah Bernhardt",
-    "Coco Chanel"
+    "Marlene Dietrich",
+    "Mistinguett"
    ],
-   "ind": "Née aux États-Unis, elle dansait à Paris.",
+   "ind": "Née aux États-Unis, elle est entrée au Panthéon en 2021.",
    "syn": "[p:Joséphine Baker] cachait des messages dans ses partitions de musique. Elle est entrée au [l:Panthéon] en [d:2021].",
    "img": "baker",
    "c": [
@@ -1101,12 +1301,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quelle savante a équipé des voitures pour soigner les blessés de 14-18 ?",
+   "q": "Quelle scientifique a créé des voitures de radiographie pendant la guerre de 14-18 ?",
    "rep": [
     "Marie Curie",
-    "Jeanne d’Arc",
-    "Lucie Aubrac",
-    "George Sand"
+    "Irène Joliot-Curie",
+    "Rosalind Franklin",
+    "Ada Lovelace"
    ],
    "ind": "Elle a reçu deux prix Nobel.",
    "syn": "[p:Marie Curie] a installé des appareils de [m:radiographie] dans des camions. On voyait ainsi les balles dans le corps. On les appelait les « [m:petites Curies] ».",
@@ -1118,14 +1318,14 @@
   },
   {
    "t": "qcm",
-   "q": "Qui a écrit un journal, cachée dans une maison d’Amsterdam ?",
+   "q": "Quelle adolescente a tenu un journal, cachée à Amsterdam ?",
    "rep": [
     "Anne Frank",
-    "Marie Curie",
-    "Joséphine Baker",
-    "La comtesse de Ségur"
+    "Sophie Scholl",
+    "Hélène Berr",
+    "Simone Veil"
    ],
-   "ind": "C’est une jeune fille juive. Son journal est lu dans le monde entier.",
+   "ind": "Son journal a été traduit dans des dizaines de langues.",
    "syn": "[p:Anne Frank] se cache pendant deux ans avec sa famille, à [l:Amsterdam]. Elle est arrêtée en [d:1944] et meurt dans un [m:camp]. Son père publie son [m:journal].",
    "img": "frank",
    "c": [
@@ -1135,12 +1335,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel général américain commande le Débarquement ?",
+   "q": "Quel général commande les forces alliées lors du Débarquement ?",
    "rep": [
     "Dwight Eisenhower",
-    "George Washington",
-    "John Pershing",
-    "Charles de Gaulle"
+    "George Patton",
+    "Bernard Montgomery",
+    "Douglas MacArthur"
    ],
    "ind": "Il devient ensuite président des États-Unis.",
    "syn": "[p:Dwight Eisenhower] décide de la date du [m:Débarquement]. À cause de la tempête, il le retarde d’un jour : du 5 au [d:6 juin 1944].",
@@ -1154,12 +1354,12 @@
    "t": "qcm",
    "q": "Pourquoi Georges Guynemer est-il célèbre ?",
    "rep": [
-    "C’était un grand aviateur",
-    "Il a inventé le téléphone",
-    "Il a peint la Joconde",
-    "Il a gagné le Tour de France"
+    "C’était un as de l’aviation",
+    "Il a inventé le char d’assaut",
+    "Il a commandé à Verdun",
+    "Il a signé l’armistice"
    ],
-   "ind": "On appelait ces pilotes les « as ».",
+   "ind": "Il a disparu en 1917.",
    "syn": "[p:Georges Guynemer] est un [m:as] de l’aviation : il gagne plus de 50 combats aériens. Il disparaît dans le ciel en [d:1917], à 22 ans.",
    "img": "guynemer",
    "c": [
@@ -1200,9 +1400,9 @@
    "q": "Quelle résistante a organisé l’évasion de son mari, à Lyon ?",
    "rep": [
     "Lucie Aubrac",
-    "Anne Frank",
-    "Marie Curie",
-    "Olympe de Gouges"
+    "Germaine Tillion",
+    "Danielle Casanova",
+    "Geneviève de Gaulle"
    ],
    "ind": "Beaucoup d’écoles portent son nom.",
    "syn": "[p:Lucie Aubrac] était professeure d’histoire. En [d:1943], elle aide à libérer son mari, prisonnier des Allemands. Après la guerre, elle racontait la [m:Résistance] dans les écoles.",
@@ -1214,14 +1414,490 @@
   },
   {
    "t": "qcm",
+   "q": "Qui est-ce ? Chef du gouvernement français en 1917, surnommé « le Tigre ».",
+   "rep": [
+    "Georges Clemenceau",
+    "Ferdinand Foch",
+    "Philippe Pétain",
+    "Joseph Joffre"
+   ],
+   "ind": "Signe distinctif : moustache blanche.",
+   "syn": "[p:Georges Clemenceau]. Chef du gouvernement français en 1917, surnommé « le Tigre ».",
+   "img": "clemenceau",
+   "c": [
+    "por"
+   ],
+   "id": "por-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Maréchal français, chef des armées alliées en 1918.",
+   "rep": [
+    "Ferdinand Foch",
+    "Joseph Joffre",
+    "Philippe Pétain",
+    "Georges Clemenceau"
+   ],
+   "ind": "Signe distinctif : képi et moustache.",
+   "syn": "[p:Ferdinand Foch]. Maréchal français, chef des armées alliées en 1918.",
+   "img": "foch",
+   "c": [
+    "por"
+   ],
+   "id": "por-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général en chef français, vainqueur de la Marne en 1914.",
+   "rep": [
+    "Joseph Joffre",
+    "Ferdinand Foch",
+    "Robert Nivelle",
+    "Philippe Pétain"
+   ],
+   "ind": "Signe distinctif : forte carrure.",
+   "syn": "[p:Joseph Joffre]. Général en chef français, vainqueur de la Marne en 1914.",
+   "img": "joffre",
+   "c": [
+    "por"
+   ],
+   "id": "por-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général à Verdun en 1916, puis chef du régime de Vichy en 1940.",
+   "rep": [
+    "Philippe Pétain",
+    "Ferdinand Foch",
+    "Charles de Gaulle",
+    "Joseph Joffre"
+   ],
+   "ind": "Son nom commence par « P ».",
+   "syn": "[p:Philippe Pétain]. Général à Verdun en 1916, puis chef du régime de Vichy en 1940.",
+   "img": "petain",
+   "c": [
+    "por"
+   ],
+   "id": "por-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Empereur d’Allemagne pendant la Première Guerre mondiale.",
+   "rep": [
+    "Guillaume II",
+    "François-Joseph",
+    "Nicolas II",
+    "George V"
+   ],
+   "ind": "Signe distinctif : moustache aux pointes relevées.",
+   "syn": "[p:Guillaume II]. Empereur d’Allemagne pendant la Première Guerre mondiale.",
+   "img": "guillaume2",
+   "c": [
+    "por"
+   ],
+   "id": "por-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Dernier tsar de Russie, renversé en 1917.",
+   "rep": [
+    "Nicolas II",
+    "Guillaume II",
+    "George V",
+    "Lénine"
+   ],
+   "ind": "Son nom commence par « I ».",
+   "syn": "[p:Nicolas II]. Dernier tsar de Russie, renversé en 1917.",
+   "img": "nicolas2",
+   "c": [
+    "por"
+   ],
+   "id": "por-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Président des États-Unis de 1913 à 1921.",
+   "rep": [
+    "Woodrow Wilson",
+    "Franklin Roosevelt",
+    "Harry Truman",
+    "Georges Clemenceau"
+   ],
+   "ind": "Son nom commence par « W ».",
+   "syn": "[p:Woodrow Wilson]. Président des États-Unis de 1913 à 1921.",
+   "img": "wilson",
+   "c": [
+    "por"
+   ],
+   "id": "por-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Pilote allemand surnommé « le Baron rouge ».",
+   "rep": [
+    "Manfred von Richthofen",
+    "Georges Guynemer",
+    "René Fonck",
+    "Erwin Rommel"
+   ],
+   "ind": "Son nom commence par « R ».",
+   "syn": "[p:Manfred von Richthofen]. Pilote allemand surnommé « le Baron rouge ».",
+   "img": "richthofen",
+   "c": [
+    "por"
+   ],
+   "id": "por-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? As de l’aviation française, disparu en 1917 à 22 ans.",
+   "rep": [
+    "Georges Guynemer",
+    "Manfred von Richthofen",
+    "René Fonck",
+    "Roland Garros"
+   ],
+   "ind": "Son nom commence par « G ».",
+   "syn": "[p:Georges Guynemer]. As de l’aviation française, disparu en 1917 à 22 ans.",
+   "img": "guynemer",
+   "c": [
+    "por"
+   ],
+   "id": "por-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Scientifique, deux prix Nobel, elle équipe des voitures de radiographie en 1914.",
+   "rep": [
+    "Marie Curie",
+    "Joséphine Baker",
+    "Lucie Aubrac",
+    "Simone Veil"
+   ],
+   "ind": "Son nom commence par « C ».",
+   "syn": "[p:Marie Curie]. Scientifique, deux prix Nobel, elle équipe des voitures de radiographie en 1914.",
+   "img": "curie",
+   "c": [
+    "por"
+   ],
+   "id": "por-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Chef de la France libre, auteur de l’appel du 18 juin 1940.",
+   "rep": [
+    "Charles de Gaulle",
+    "Philippe Leclerc",
+    "Jean Moulin",
+    "Philippe Pétain"
+   ],
+   "ind": "Signe distinctif : très grande taille.",
+   "syn": "[p:Charles de Gaulle]. Chef de la France libre, auteur de l’appel du 18 juin 1940.",
+   "img": "de-gaulle",
+   "c": [
+    "por"
+   ],
+   "id": "por-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général de la 2ᵉ division blindée, il entre dans Paris en août 1944.",
+   "rep": [
+    "Philippe Leclerc",
+    "Charles de Gaulle",
+    "Jean de Lattre de Tassigny",
+    "George Patton"
+   ],
+   "ind": "Son nom commence par « L ».",
+   "syn": "[p:Philippe Leclerc]. Général de la 2ᵉ division blindée, il entre dans Paris en août 1944.",
+   "img": "leclerc",
+   "c": [
+    "por"
+   ],
+   "id": "por-12"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Préfet et résistant, il unifie la Résistance en 1943.",
+   "rep": [
+    "Jean Moulin",
+    "Pierre Brossolette",
+    "Missak Manouchian",
+    "Raymond Aubrac"
+   ],
+   "ind": "Signe distinctif : chapeau et écharpe.",
+   "syn": "[p:Jean Moulin]. Préfet et résistant, il unifie la Résistance en 1943.",
+   "img": "moulin",
+   "c": [
+    "por"
+   ],
+   "id": "por-13"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Résistant et poète arménien, exécuté en 1944, entré au Panthéon en 2024.",
+   "rep": [
+    "Missak Manouchian",
+    "Jean Moulin",
+    "Pierre Brossolette",
+    "Philippe Leclerc"
+   ],
+   "ind": "Son nom commence par « M ».",
+   "syn": "[p:Missak Manouchian]. Résistant et poète arménien, exécuté en 1944, entré au Panthéon en 2024.",
+   "img": "manouchian",
+   "c": [
+    "por"
+   ],
+   "id": "por-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Résistante et professeure d’histoire, elle fait évader son mari en 1943.",
+   "rep": [
+    "Lucie Aubrac",
+    "Germaine Tillion",
+    "Simone Veil",
+    "Marie Curie"
+   ],
+   "ind": "Son nom commence par « A ».",
+   "syn": "[p:Lucie Aubrac]. Résistante et professeure d’histoire, elle fait évader son mari en 1943.",
+   "img": "aubrac",
+   "c": [
+    "por"
+   ],
+   "id": "por-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Artiste née aux États-Unis, agente de la France libre, entrée au Panthéon en 2021.",
+   "rep": [
+    "Joséphine Baker",
+    "Édith Piaf",
+    "Lucie Aubrac",
+    "Marie Curie"
+   ],
+   "ind": "Son nom commence par « B ».",
+   "syn": "[p:Joséphine Baker]. Artiste née aux États-Unis, agente de la France libre, entrée au Panthéon en 2021.",
+   "img": "baker",
+   "c": [
+    "por"
+   ],
+   "id": "por-16"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Survivante d’Auschwitz, elle devient ministre puis présidente du Parlement européen.",
+   "rep": [
+    "Simone Veil",
+    "Lucie Aubrac",
+    "Germaine Tillion",
+    "Anne Frank"
+   ],
+   "ind": "Son nom commence par « V ».",
+   "syn": "[p:Simone Veil]. Survivante d’Auschwitz, elle devient ministre puis présidente du Parlement européen.",
+   "img": "veil",
+   "c": [
+    "por"
+   ],
+   "id": "por-17"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Adolescente juive, autrice d’un journal écrit dans une cachette à Amsterdam.",
+   "rep": [
+    "Anne Frank",
+    "Simone Veil",
+    "Hélène Berr",
+    "Sophie Scholl"
+   ],
+   "ind": "Son nom commence par « F ».",
+   "syn": "[p:Anne Frank]. Adolescente juive, autrice d’un journal écrit dans une cachette à Amsterdam.",
+   "img": "frank",
+   "c": [
+    "por"
+   ],
+   "id": "por-18"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Premier ministre britannique de 1940 à 1945.",
+   "rep": [
+    "Winston Churchill",
+    "Franklin Roosevelt",
+    "Neville Chamberlain",
+    "Bernard Montgomery"
+   ],
+   "ind": "Signe distinctif : cigare et chapeau.",
+   "syn": "[p:Winston Churchill]. Premier ministre britannique de 1940 à 1945.",
+   "img": "churchill",
+   "c": [
+    "por"
+   ],
+   "id": "por-19"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Président des États-Unis de 1933 à 1945.",
+   "rep": [
+    "Franklin Roosevelt",
+    "Harry Truman",
+    "Winston Churchill",
+    "Dwight Eisenhower"
+   ],
+   "ind": "Son nom commence par « R ».",
+   "syn": "[p:Franklin Roosevelt]. Président des États-Unis de 1933 à 1945.",
+   "img": "roosevelt",
+   "c": [
+    "por"
+   ],
+   "id": "por-20"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général américain, commandant du Débarquement, puis président.",
+   "rep": [
+    "Dwight Eisenhower",
+    "George Patton",
+    "Douglas MacArthur",
+    "Franklin Roosevelt"
+   ],
+   "ind": "Son nom commence par « E ».",
+   "syn": "[p:Dwight Eisenhower]. Général américain, commandant du Débarquement, puis président.",
+   "img": "eisenhower",
+   "c": [
+    "por"
+   ],
+   "id": "por-21"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général américain des blindés, célèbre pour sa 3ᵉ armée.",
+   "rep": [
+    "George Patton",
+    "Dwight Eisenhower",
+    "Bernard Montgomery",
+    "Douglas MacArthur"
+   ],
+   "ind": "Signe distinctif : casque brillant à étoiles.",
+   "syn": "[p:George Patton]. Général américain des blindés, célèbre pour sa 3ᵉ armée.",
+   "img": "patton",
+   "c": [
+    "por"
+   ],
+   "id": "por-22"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Général britannique, vainqueur à El-Alamein en 1942.",
+   "rep": [
+    "Bernard Montgomery",
+    "Winston Churchill",
+    "George Patton",
+    "Erwin Rommel"
+   ],
+   "ind": "Signe distinctif : béret noir.",
+   "syn": "[p:Bernard Montgomery]. Général britannique, vainqueur à El-Alamein en 1942.",
+   "img": "montgomery",
+   "c": [
+    "por"
+   ],
+   "id": "por-23"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Mathématicien britannique, il aide à percer le code Enigma.",
+   "rep": [
+    "Alan Turing",
+    "Albert Einstein",
+    "Robert Oppenheimer",
+    "Bernard Montgomery"
+   ],
+   "ind": "Son nom commence par « T ».",
+   "syn": "[p:Alan Turing]. Mathématicien britannique, il aide à percer le code Enigma.",
+   "img": "turing",
+   "c": [
+    "por"
+   ],
+   "id": "por-24"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Dirigeant de l’Union soviétique pendant la Seconde Guerre mondiale.",
+   "rep": [
+    "Joseph Staline",
+    "Lénine",
+    "Gueorgui Joukov",
+    "Nicolas II"
+   ],
+   "ind": "Signe distinctif : grosse moustache.",
+   "syn": "[p:Joseph Staline]. Dirigeant de l’Union soviétique pendant la Seconde Guerre mondiale.",
+   "img": "staline",
+   "c": [
+    "por"
+   ],
+   "id": "por-25"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Dictateur de l’Allemagne nazie, responsable de la Shoah.",
+   "rep": [
+    "Adolf Hitler",
+    "Benito Mussolini",
+    "Erwin Rommel",
+    "Guillaume II"
+   ],
+   "ind": "Son nom commence par « H ».",
+   "syn": "[p:Adolf Hitler]. Dictateur de l’Allemagne nazie, responsable de la Shoah.",
+   "img": "hitler",
+   "c": [
+    "por"
+   ],
+   "id": "por-26"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Dictateur de l’Italie fasciste, allié de l’Allemagne nazie.",
+   "rep": [
+    "Benito Mussolini",
+    "Adolf Hitler",
+    "Francisco Franco",
+    "Joseph Staline"
+   ],
+   "ind": "Son nom commence par « M ».",
+   "syn": "[p:Benito Mussolini]. Dictateur de l’Italie fasciste, allié de l’Allemagne nazie.",
+   "img": "mussolini",
+   "c": [
+    "por"
+   ],
+   "id": "por-27"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est-ce ? Maréchal allemand surnommé « le Renard du désert ».",
+   "rep": [
+    "Erwin Rommel",
+    "Bernard Montgomery",
+    "Manfred von Richthofen",
+    "George Patton"
+   ],
+   "ind": "Son nom commence par « R ».",
+   "syn": "[p:Erwin Rommel]. Maréchal allemand surnommé « le Renard du désert ».",
+   "img": "rommel",
+   "c": [
+    "por"
+   ],
+   "id": "por-28"
+  },
+  {
+   "t": "qcm",
    "q": "De quelle couleur est le pantalon des soldats français en août 1914 ?",
    "rep": [
     "Rouge",
-    "Vert",
-    "Noir",
-    "Jaune"
+    "Bleu",
+    "Kaki",
+    "Gris"
    ],
-   "ind": "Une couleur très facile à voir de loin…",
+   "ind": "Cette couleur s’appelle « garance ».",
    "syn": "Le pantalon est rouge : on dit [m:garance]. Il se voit beaucoup trop. En [d:1915], l’armée choisit un uniforme plus discret, le [m:bleu horizon].",
    "img": "garance",
    "c": [
@@ -1231,14 +1907,14 @@
   },
   {
    "t": "qcm",
-   "q": "Comment s’appelle la nouvelle couleur de l’uniforme français, en 1915 ?",
+   "q": "Quel est le nom de la nouvelle couleur de l’uniforme français, en 1915 ?",
    "rep": [
-    "Le bleu horizon",
-    "Le rouge cerise",
-    "Le vert pomme",
-    "Le bleu marine"
+    "Bleu horizon",
+    "Bleu roi",
+    "Vert réséda",
+    "Gris de campagne"
    ],
-   "ind": "C’est la couleur du ciel, au loin.",
+   "ind": "Elle évoque le ciel.",
    "syn": "Le [m:bleu horizon] se confond un peu avec le ciel. Il remplace le pantalon rouge à partir de [d:1915].",
    "img": "ble-horizon",
    "c": [
@@ -1248,12 +1924,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel casque protège les soldats français à partir de 1915 ?",
+   "q": "Quel casque équipe les soldats français à partir de 1915 ?",
    "rep": [
     "Le casque Adrian",
-    "Le casque à pointe",
-    "Le casque romain",
-    "Le casque de moto"
+    "Le casque Brodie",
+    "Le Stahlhelm",
+    "Le casque M1"
    ],
    "ind": "Il porte le nom d’un officier.",
    "syn": "Avant, les soldats portent un simple [m:képi] en tissu. Le [m:casque Adrian], en acier, protège mieux la tête des éclats.",
@@ -1269,10 +1945,10 @@
    "rep": [
     "L’armée allemande",
     "L’armée française",
-    "L’armée américaine",
-    "L’armée romaine"
+    "L’armée russe",
+    "L’armée britannique"
    ],
-   "ind": "Il est surtout porté au début de la guerre de 14.",
+   "ind": "Il disparaît du front en 1916.",
    "syn": "Le [m:casque à pointe] allemand est en cuir. Il protège mal. En [d:1916], l’armée allemande le remplace par un casque en acier.",
    "img": "pointe",
    "c": [
@@ -1282,14 +1958,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel pays utilisait ce casque plat, comme une assiette ?",
+   "q": "Quelle armée a adopté ce casque plat en premier ?",
    "rep": [
-    "Le Royaume-Uni",
-    "L’Allemagne",
-    "Le Japon",
-    "L’Italie"
+    "L’armée britannique",
+    "L’armée allemande",
+    "L’armée française",
+    "L’armée italienne"
    ],
-   "ind": "Ses soldats parlent anglais. On les surnomme les « Tommies ».",
+   "ind": "On surnomme ses soldats les « Tommies ».",
    "syn": "Ce casque plat s’appelle le [m:casque Brodie]. Sa forme large protège des éclats qui tombent du ciel. Les Britanniques, puis les Américains, le portent.",
    "img": "brodie",
    "c": [
@@ -1299,14 +1975,14 @@
   },
   {
    "t": "qcm",
-   "q": "Ce petit char français de 1917 a été fabriqué par une marque de voitures. Laquelle ?",
+   "q": "Quel constructeur automobile a fabriqué ce char de 1917 ?",
    "rep": [
     "Renault",
-    "Ferrari",
     "Peugeot",
-    "Toyota"
+    "Citroën",
+    "Berliet"
    ],
-   "ind": "Cette marque existe toujours. Son logo est un losange.",
+   "ind": "Le char porte son nom, suivi de FT.",
    "syn": "Le [m:Renault FT] est très moderne : sa [m:tourelle] tourne sur elle-même. Presque tous les chars l’ont copiée ensuite.",
    "img": "ft17",
    "c": [
@@ -1316,14 +1992,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel pays utilise les premiers chars d’assaut, en 1916 ?",
+   "q": "Quelle armée utilise les premiers chars d’assaut, en 1916 ?",
    "rep": [
-    "Le Royaume-Uni",
-    "L’Espagne",
-    "La Grèce",
-    "Le Canada"
+    "L’armée britannique",
+    "L’armée allemande",
+    "L’armée française",
+    "L’armée américaine"
    ],
-   "ind": "Leur nom de code était « tank », comme un réservoir d’eau.",
+   "ind": "Leur nom de code était « tank ».",
    "syn": "Les premiers [m:chars] apparaissent pendant la bataille de la [l:Somme], en [d:septembre 1916]. Pour garder le secret, les Britanniques parlent de « [m:tanks] », c’est-à-dire de réservoirs.",
    "img": "mark1",
    "c": [
@@ -1333,7 +2009,7 @@
   },
   {
    "t": "vf",
-   "q": "Pendant la guerre de 14, certains avions avaient trois ailes superposées.",
+   "q": "Certains avions de la Première Guerre mondiale avaient trois ailes superposées.",
    "vrai": true,
    "syn": "C’est vrai. On les appelle des [m:triplans]. Le plus connu est celui du pilote allemand [p:Manfred von Richthofen], surnommé le [m:Baron rouge].",
    "img": "triplan",
@@ -1345,12 +2021,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel char américain a libéré beaucoup de villes de France ?",
+   "q": "Quel est le char le plus utilisé par les Américains en Europe, en 1944 ?",
    "rep": [
     "Le Sherman",
     "Le Tigre",
-    "Le Panda",
-    "Le Renault FT"
+    "Le Churchill",
+    "Le T-34"
    ],
    "ind": "Il porte le nom d’un général américain.",
    "syn": "Le [m:Sherman] est fabriqué à près de 50 000 exemplaires. La division du général [p:Leclerc] en utilise aussi.",
@@ -1362,14 +2038,14 @@
   },
   {
    "t": "qcm",
-   "q": "À quel pays appartient ce char, le Tigre ?",
+   "q": "À quelle armée appartient le char Tigre ?",
    "rep": [
-    "L’Allemagne",
-    "La France",
-    "Les États-Unis",
-    "La Chine"
+    "À l’armée allemande",
+    "À l’armée soviétique",
+    "À l’armée britannique",
+    "À l’armée américaine"
    ],
-   "ind": "Il est énorme, lourd et redouté des Alliés.",
+   "ind": "Il entre en service en 1942.",
    "syn": "Le [m:Tigre] allemand pèse plus de 50 tonnes. Il est puissant, mais lent, rare, et il tombe souvent en panne.",
    "img": "tigre",
    "c": [
@@ -1379,14 +2055,14 @@
   },
   {
    "t": "qcm",
-   "q": "Quel avion a défendu l’Angleterre en 1940 ?",
+   "q": "Quel avion britannique est devenu le symbole de la bataille d’Angleterre ?",
    "rep": [
     "Le Spitfire",
-    "Le Concorde",
     "Le Stuka",
-    "La montgolfière"
+    "Le Mustang",
+    "Le Messerschmitt 109"
    ],
-   "ind": "Son nom veut dire à peu près « cracheur de feu ».",
+   "ind": "Son nom signifie à peu près « cracheur de feu ».",
    "syn": "Pendant la [m:bataille d’Angleterre], les pilotes des [m:Spitfire] et des Hurricane empêchent l’Allemagne d’envahir le pays, à l’été [d:1940].",
    "img": "spitfire",
    "c": [
@@ -1396,12 +2072,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quelle petite voiture américaine passe partout ?",
+   "q": "Comment s’appelle ce véhicule tout-terrain de l’armée américaine ?",
    "rep": [
     "La Jeep",
-    "La 2 CV",
-    "La Coccinelle",
-    "La Twingo"
+    "Le Half-track",
+    "Le GMC",
+    "Le Kübelwagen"
    ],
    "ind": "Ce nom est encore celui d’une marque de voitures.",
    "syn": "La [m:Jeep] roule dans la boue, le sable et la neige. Les Alliés en fabriquent plus de 600 000.",
@@ -1413,7 +2089,7 @@
   },
   {
    "t": "paires",
-   "q": "À quelle armée appartient chaque casque ?",
+   "q": "Associe chaque casque à son armée.",
    "paires": [
     [
      "Casque Adrian",
@@ -1443,12 +2119,12 @@
    "t": "qcm",
    "q": "D’où venaient les « tirailleurs sénégalais » ?",
    "rep": [
-    "De plusieurs pays d’Afrique",
-    "Du Canada",
-    "D’Australie",
-    "De Bretagne"
+    "De plusieurs colonies d’Afrique",
+    "Du Sénégal uniquement",
+    "D’Afrique du Sud",
+    "Des Antilles"
    ],
-   "ind": "Leur nom est trompeur : ils ne venaient pas tous du même pays.",
+   "ind": "Leur nom est trompeur.",
    "syn": "Ces soldats venaient des [m:colonies] françaises d’Afrique de l’Ouest. Environ 200 000 ont servi la France en [d:14-18]. Beaucoup se sont battus aussi en [d:39-45].",
    "img": "tirailleurs",
    "c": [
@@ -1458,14 +2134,14 @@
   },
   {
    "t": "qcm",
-   "q": "Le 6 juin 1944, un parachutiste reste accroché au clocher de quelle ville ?",
+   "q": "Dans quel village un parachutiste est-il resté accroché au clocher, le 6 juin 1944 ?",
    "rep": [
     "Sainte-Mère-Église",
-    "Marseille",
-    "Strasbourg",
-    "Chamonix"
+    "Arromanches",
+    "Carentan",
+    "Bayeux"
    ],
-   "ind": "C’est un village de Normandie.",
+   "ind": "C’est dans la Manche.",
    "syn": "Le parachute de [p:John Steele] se prend dans le clocher de [l:Sainte-Mère-Église]. Il fait le mort pendant des heures. Un mannequin rappelle son histoire.",
    "img": "ste-mere",
    "c": [
@@ -1475,7 +2151,7 @@
   },
   {
    "t": "vf",
-   "q": "Les soldats américains de 1944 étaient habillés en rouge.",
+   "q": "En 1944, les soldats américains portaient un uniforme rouge.",
    "vrai": false,
    "syn": "C’est faux. Ils portent des couleurs discrètes : brun, vert et kaki. C’est le [m:camouflage]. Le rouge, c’était le pantalon français de [d:1914] !",
    "img": "us44",
@@ -1686,184 +2362,6 @@
     "carte"
    ],
    "id": "carte-14"
-  },
-  {
-   "t": "qcm",
-   "q": "Que veut dire « Call of Duty » en français ?",
-   "rep": [
-    "L’appel du devoir",
-    "La cour de récré",
-    "Le téléphone du soldat",
-    "Le jour de la victoire"
-   ],
-   "ind": "« Call », c’est un appel.",
-   "syn": "« [m:Call] » veut dire « appel » et « [m:duty] » veut dire « devoir ». L’expression parle des soldats qui font leur devoir, même quand ils ont peur.",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-1"
-  },
-  {
-   "t": "annee",
-   "q": "En quelle année sort le tout premier Call of Duty ?",
-   "annee": 2003,
-   "min": 1995,
-   "max": 2015,
-   "ind": "C’est au début des années 2000.",
-   "syn": "Le premier jeu sort en [d:2003], sur ordinateur. On y joue un soldat américain, britannique ou soviétique.",
-   "c": [
-    "cod",
-    "dat"
-   ],
-   "id": "cod-2"
-  },
-  {
-   "t": "qcm",
-   "q": "Dans quelle guerre se passe le premier Call of Duty ?",
-   "rep": [
-    "La Seconde Guerre mondiale",
-    "La guerre de Cent Ans",
-    "La Première Guerre mondiale",
-    "La guerre des étoiles"
-   ],
-   "ind": "Pense au Débarquement et à Stalingrad.",
-   "syn": "Les premiers épisodes racontent la [m:Seconde Guerre mondiale]. On y voit la [l:Normandie] et [l:Stalingrad].",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-3"
-  },
-  {
-   "t": "ordre",
-   "q": "Range ces jeux du plus ancien au plus récent.",
-   "items": [
-    [
-     "Call of Duty",
-     "2003"
-    ],
-    [
-     "Call of Duty 2",
-     "2005"
-    ],
-    [
-     "World at War",
-     "2008"
-    ],
-    [
-     "Call of Duty: WWII",
-     "2017"
-    ],
-    [
-     "Vanguard",
-     "2021"
-    ]
-   ],
-   "ind": "« WWII » et « Vanguard » sont les deux plus récents.",
-   "syn": "Ces cinq jeux parlent de la [m:Seconde Guerre mondiale]. « [m:WWII] » veut dire « World War Two », c’est-à-dire « Seconde Guerre mondiale » en anglais.",
-   "c": [
-    "cod",
-    "dat"
-   ],
-   "id": "cod-4"
-  },
-  {
-   "t": "vf",
-   "q": "Tous les Call of Duty se passent pendant la Seconde Guerre mondiale.",
-   "vrai": false,
-   "syn": "C’est faux. À partir de « [m:Modern Warfare] », en [d:2007], beaucoup d’épisodes racontent des guerres modernes inventées.",
-   "c": [
-    "cod",
-    "vf"
-   ],
-   "id": "cod-5"
-  },
-  {
-   "t": "qcm",
-   "q": "Scène : des soldats sautent d’une barge et courent sur une plage normande. Quel jeu de 2017 commence ainsi ?",
-   "rep": [
-    "Call of Duty: WWII",
-    "Mario Kart",
-    "Modern Warfare",
-    "Black Ops"
-   ],
-   "ind": "Son titre contient les lettres de « World War Two ».",
-   "syn": "« Call of Duty: [m:WWII] » commence par le [m:Débarquement] du [d:6 juin 1944]. La vraie plage s’appelle [l:Omaha]. On la visite aujourd’hui dans le silence.",
-   "img": "dday",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-6"
-  },
-  {
-   "t": "qcm",
-   "q": "« World at War » montre deux endroits de la guerre. Lesquels ?",
-   "rep": [
-    "Le Pacifique et l’Est de l’Europe",
-    "La Lune et Mars",
-    "L’Espagne et le Portugal",
-    "Le Canada et le Mexique"
-   ],
-   "ind": "On y combat contre l’armée japonaise, et à Berlin.",
-   "syn": "La guerre était [m:mondiale]. Dans le [l:Pacifique], Américains et Japonais se battent d’île en île. À l’Est, l’armée soviétique avance jusqu’à [l:Berlin].",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-7"
-  },
-  {
-   "t": "vf",
-   "q": "Il y a eu de vrais zombies pendant la guerre.",
-   "vrai": false,
-   "syn": "C’est faux, bien sûr ! Le mode « [m:Zombies] » est une invention du jeu. Un jeu vidéo mélange le [m:vrai] et l’[m:imaginaire]. Pour connaître l’Histoire, il faut vérifier.",
-   "c": [
-    "cod",
-    "vf"
-   ],
-   "id": "cod-8"
-  },
-  {
-   "t": "vf",
-   "q": "Dans une vraie guerre, un soldat touché peut recommencer comme dans un jeu.",
-   "vrai": false,
-   "syn": "C’est faux. Dans un jeu, on appuie sur un bouton et on recommence. Dans la réalité, on n’a [m:qu’une vie]. C’est pour cela que la [m:paix] est si précieuse.",
-   "c": [
-    "cod",
-    "vf"
-   ],
-   "id": "cod-9"
-  },
-  {
-   "t": "qcm",
-   "q": "Que veut dire « PEGI 18 » sur la boîte d’un jeu ?",
-   "rep": [
-    "Ce jeu est pour les adultes",
-    "Le jeu a 18 niveaux",
-    "On peut y jouer à 18",
-    "Il coûte 18 euros"
-   ],
-   "ind": "Ce logo donne un âge conseillé.",
-   "syn": "Le logo [m:PEGI] protège les enfants. Les Call of Duty sont souvent classés [m:PEGI 16 ou 18] : ils ne sont pas faits pour les écoliers. Ici, on parle seulement d’Histoire.",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-10"
-  },
-  {
-   "t": "qcm",
-   "q": "Dans ces jeux, on voit souvent le Panzerschreck. Qu’est-ce que c’est ?",
-   "rep": [
-    "Un lance-roquettes allemand",
-    "Une moto",
-    "Un gâteau",
-    "Un sous-marin"
-   ],
-   "ind": "Tu peux le voir en 3D dans « Les armes allemandes ».",
-   "syn": "Le [m:Panzerschreck] servait à arrêter les chars. Son nom veut dire « la terreur des chars ». Les développeurs copient de vraies armes de musée.",
-   "img": "panzerschreck",
-   "c": [
-    "cod"
-   ],
-   "id": "cod-11"
   },
   {
    "t": "ww",
@@ -2338,14 +2836,14 @@
   },
   {
    "t": "qcm",
-   "q": "Comment les soldats de 14-18 donnaient-ils des nouvelles à leur famille ?",
+   "q": "Quel était le principal moyen de communication entre les soldats de 14-18 et leur famille ?",
    "rep": [
-    "Avec des lettres",
-    "Avec un téléphone portable",
-    "Avec la télévision",
-    "Avec un tableau"
+    "Les lettres",
+    "Le téléphone",
+    "La radio",
+    "Le télégraphe"
    ],
-   "ind": "Le facteur les apportait.",
+   "ind": "On en a gardé des millions.",
    "syn": "Les soldats écrivent des millions de [m:lettres]. L’armée les lit parfois avant, pour cacher les secrets : c’est la [m:censure].",
    "c": [
     "vie"
@@ -2354,14 +2852,14 @@
   },
   {
    "t": "qcm",
-   "q": "Qu’est-ce que le « marché noir » pendant la guerre de 39-45 ?",
+   "q": "Qu’est-ce que le « marché noir » pendant l’Occupation ?",
    "rep": [
-    "Vendre en cachette, très cher",
+    "La vente illégale de produits, très chers",
     "Un marché ouvert la nuit",
-    "Un magasin de charbon",
-    "Une fête foraine"
+    "La vente de charbon",
+    "Un marché réservé à l’armée"
    ],
-   "ind": "C’est interdit, et cela se fait en secret.",
+   "ind": "C’était interdit.",
    "syn": "La nourriture manque. Certains la vendent en cachette et beaucoup plus cher : c’est le [m:marché noir].",
    "c": [
     "vie"
@@ -2370,14 +2868,14 @@
   },
   {
    "t": "qcm",
-   "q": "Pourquoi éteignait-on toutes les lumières le soir, pendant la guerre de 39-45 ?",
+   "q": "Pourquoi fallait-il cacher les lumières la nuit, pendant la guerre de 39-45 ?",
    "rep": [
-    "Pour que les avions ne voient pas la ville",
-    "Pour dormir plus tôt",
-    "Pour regarder les étoiles",
-    "Pour fêter Noël"
+    "Pour ne pas aider les bombardiers",
+    "Pour économiser le charbon",
+    "Pour respecter une loi de 1914",
+    "Pour aider les résistants"
    ],
-   "ind": "Le danger vient du ciel.",
+   "ind": "La menace vient du ciel.",
    "syn": "On appelle cela la [m:défense passive]. Dans le noir, les avions ont plus de mal à trouver les villes.",
    "c": [
     "vie"
@@ -2386,12 +2884,12 @@
   },
   {
    "t": "qcm",
-   "q": "Que faut-il faire quand la sirène sonne, pendant la guerre de 39-45 ?",
+   "q": "Où fallait-il aller quand la sirène d’alerte retentissait ?",
    "rep": [
-    "Descendre dans un abri",
-    "Aller à la plage",
-    "Monter sur le toit",
-    "Allumer les lumières"
+    "Dans un abri ou une cave",
+    "Dans la rue",
+    "À la mairie",
+    "À la gare"
    ],
    "ind": "Il faut se protéger des bombes.",
    "syn": "La [m:sirène] prévient que des avions arrivent. Les familles descendent à la [m:cave] ou dans un abri.",
@@ -2402,14 +2900,14 @@
   },
   {
    "t": "qcm",
-   "q": "Que trouve-t-on sur le monument aux morts d’une commune ?",
+   "q": "Quelle liste trouve-t-on sur un monument aux morts ?",
    "rep": [
-    "Le nom des soldats morts",
-    "Le nom des maires",
-    "Le nom des écoles",
-    "Le nom des rues"
+    "Les soldats de la commune morts à la guerre",
+    "Les maires de la commune",
+    "Les batailles gagnées",
+    "Les généraux français"
    ],
-   "ind": "Il y en a un dans presque chaque village.",
+   "ind": "Presque chaque commune a le sien.",
    "syn": "Le [m:monument aux morts] garde le nom des habitants tués à la guerre. Va voir celui de ta commune : tu y verras souvent plusieurs personnes de la même famille.",
    "img": "monument",
    "c": [
@@ -2423,10 +2921,10 @@
    "rep": [
     "Un soldat inconnu",
     "Napoléon",
-    "Le roi Louis XIV",
-    "Victor Hugo"
+    "Le maréchal Foch",
+    "Jean Moulin"
    ],
-   "ind": "Personne ne connaît son nom.",
+   "ind": "Son identité reste un mystère.",
    "syn": "Le [m:Soldat inconnu] représente tous les soldats morts sans être retrouvés. Une flamme brûle sur sa tombe depuis [d:1923].",
    "c": [
     "vie"
@@ -2435,7 +2933,7 @@
   },
   {
    "t": "vf",
-   "q": "Pendant la guerre de 39-45, les enfants n’allaient plus du tout à l’école.",
+   "q": "Pendant la guerre de 39-45, toutes les écoles françaises étaient fermées.",
    "vrai": false,
    "syn": "C’est faux. Beaucoup d’[m:écoles] restent ouvertes. Mais il fait froid, on a faim, et certaines ferment à cause des [m:bombardements].",
    "c": [
@@ -2446,14 +2944,14 @@
   },
   {
    "t": "qcm",
-   "q": "Comment appelle-t-on les gens qui ont sauvé des Juifs au péril de leur vie ?",
+   "q": "Quel titre honore les personnes qui ont sauvé des Juifs ?",
    "rep": [
-    "Les Justes",
-    "Les Rapides",
-    "Les Grands",
-    "Les Anciens"
+    "Juste parmi les nations",
+    "Compagnon de la Libération",
+    "Chevalier de la Légion d’honneur",
+    "Héros de la nation"
    ],
-   "ind": "Ce mot vient de « justice ».",
+   "ind": "Ce titre est décerné à Jérusalem.",
    "syn": "Les [m:Justes] ont caché des familles juives. Le village du [l:Chambon-sur-Lignon] a protégé de très nombreux enfants.",
    "c": [
     "vie"
@@ -2462,14 +2960,14 @@
   },
   {
    "t": "qcm",
-   "q": "À quoi sert un musée ou un mémorial de la guerre ?",
+   "q": "Quel est le rôle d’un mémorial ?",
    "rep": [
-    "À comprendre et à ne pas oublier",
-    "À vendre des armes",
-    "À jouer à la guerre",
-    "À apprendre à conduire"
+    "Transmettre la mémoire du passé",
+    "Entraîner des soldats",
+    "Conserver des armes en état",
+    "Organiser des élections"
    ],
-   "ind": "C’est un lieu de mémoire.",
+   "ind": "Des témoignages y sont conservés.",
    "syn": "Un [m:mémorial] garde des objets et des témoignages. Il aide à comprendre le passé pour protéger la [m:paix].",
    "c": [
     "vie"
@@ -2478,17 +2976,191 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quelle année est sorti « Call of Duty » ?",
    "rep": [
-    "Call of Duty",
-    "Call of Duty 2",
-    "World at War",
-    "Black Ops"
+    "2003",
+    "2002",
+    "2005",
+    "2006"
    ],
-   "ind": "Il est sorti en 2003.",
-   "syn": "C’est « [m:Call of Duty] », sorti en [d:2003]. Il raconte la [m:Seconde Guerre mondiale].",
-   "img": "cod1",
-   "besoin": 1,
+   "ind": "Le tout premier épisode, sorti sur PC.",
+   "syn": "« [m:Call of Duty] » sort le [d:29 octobre 2003]. Studio : [m:Infinity Ward]. Le tout premier épisode, sorti sur PC.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-1"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Call of Duty 2 » ?",
+   "rep": [
+    "2005",
+    "2004",
+    "2008",
+    "2007"
+   ],
+   "ind": "On y joue des soldats soviétiques, britanniques et américains.",
+   "syn": "« [m:Call of Duty 2] » sort le [d:25 octobre 2005]. Studio : [m:Infinity Ward]. On y joue des soldats soviétiques, britanniques et américains.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-2"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Call of Duty 3 » ?",
+   "rep": [
+    "2006",
+    "2009",
+    "2003",
+    "2007"
+   ],
+   "ind": "La campagne raconte la bataille de Normandie.",
+   "syn": "« [m:Call of Duty 3] » sort le [d:7 novembre 2006]. Studio : [m:Treyarch]. La campagne raconte la bataille de Normandie.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-3"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Call of Duty 4: Modern Warfare » ?",
+   "rep": [
+    "2007",
+    "2006",
+    "2008",
+    "2009"
+   ],
+   "ind": "Le premier épisode qui quitte la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty 4: Modern Warfare] » sort le [d:5 novembre 2007]. Studio : [m:Infinity Ward]. Le premier épisode qui quitte la Seconde Guerre mondiale.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-4"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « World at War » ?",
+   "rep": [
+    "2008",
+    "2009",
+    "2005",
+    "2007"
+   ],
+   "ind": "Le premier avec un mode Zombies.",
+   "syn": "« [m:World at War] » sort le [d:11 novembre 2008]. Studio : [m:Treyarch]. Le premier avec un mode Zombies.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-5"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Modern Warfare 2 » ?",
+   "rep": [
+    "2009",
+    "2007",
+    "2008",
+    "2011"
+   ],
+   "ind": "Celui de Rust, de Terminal et du fusil Intervention.",
+   "syn": "« [m:Modern Warfare 2] » sort le [d:10 novembre 2009]. Studio : [m:Infinity Ward]. Celui de Rust, de Terminal et du fusil Intervention.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-6"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Black Ops » ?",
+   "rep": [
+    "2010",
+    "2009",
+    "2013",
+    "2008"
+   ],
+   "ind": "Une histoire d’espions pendant la guerre froide.",
+   "syn": "« [m:Black Ops] » sort le [d:9 novembre 2010]. Studio : [m:Treyarch]. Une histoire d’espions pendant la guerre froide.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-7"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Modern Warfare 3 » ?",
+   "rep": [
+    "2011",
+    "2009",
+    "2013",
+    "2010"
+   ],
+   "ind": "La fin de la première trilogie Modern Warfare.",
+   "syn": "« [m:Modern Warfare 3] » sort le [d:8 novembre 2011]. Studio : [m:Infinity Ward et Sledgehammer Games]. La fin de la première trilogie Modern Warfare.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-8"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Black Ops II » ?",
+   "rep": [
+    "2012",
+    "2010",
+    "2009",
+    "2014"
+   ],
+   "ind": "La campagne alterne entre les années 1980 et 2025.",
+   "syn": "« [m:Black Ops II] » sort le [d:13 novembre 2012]. Studio : [m:Treyarch]. La campagne alterne entre les années 1980 et 2025.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-9"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Ghosts » ?",
+   "rep": [
+    "2013",
+    "2010",
+    "2015",
+    "2012"
+   ],
+   "ind": "Un chien, Riley, accompagne l’équipe.",
+   "syn": "« [m:Ghosts] » sort le [d:5 novembre 2013]. Studio : [m:Infinity Ward]. Un chien, Riley, accompagne l’équipe.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-10"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Advanced Warfare » ?",
+   "rep": [
+    "2014",
+    "2011",
+    "2017",
+    "2013"
+   ],
+   "ind": "Les soldats portent un exosquelette.",
+   "syn": "« [m:Advanced Warfare] » sort le [d:4 novembre 2014]. Studio : [m:Sledgehammer Games]. Les soldats portent un exosquelette.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-11"
+  },
+  {
+   "t": "qcm",
+   "q": "En quelle année est sorti « Black Ops III » ?",
+   "rep": [
+    "2015",
+    "2013",
+    "2016",
+    "2017"
+   ],
+   "ind": "Les « spécialistes » ont chacun un pouvoir.",
+   "syn": "« [m:Black Ops III] » sort le [d:6 novembre 2015]. Studio : [m:Treyarch]. Les « spécialistes » ont chacun un pouvoir.",
    "c": [
     "cod"
    ],
@@ -2496,17 +3168,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "En quelle année est sorti « Infinite Warfare » ?",
    "rep": [
-    "2003",
-    "2005",
-    "2008",
-    "2010"
+    "2016",
+    "2018",
+    "2017",
+    "2013"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Call of Duty] » est sorti en [d:2003]. Il raconte la [m:Seconde Guerre mondiale].",
-   "img": "cod1",
-   "besoin": 1,
+   "ind": "Une partie du jeu se passe dans l’espace.",
+   "syn": "« [m:Infinite Warfare] » sort le [d:4 novembre 2016]. Studio : [m:Infinity Ward]. Une partie du jeu se passe dans l’espace.",
    "c": [
     "cod"
    ],
@@ -2514,17 +3184,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quelle année est sorti « Call of Duty: WWII » ?",
    "rep": [
-    "Call of Duty 2",
-    "Call of Duty 3",
-    "Modern Warfare",
-    "Call of Duty: WWII"
+    "2017",
+    "2020",
+    "2014",
+    "2016"
    ],
-   "ind": "Il est sorti en 2005.",
-   "syn": "C’est « [m:Call of Duty 2] », sorti en [d:2005]. Il raconte la [m:Seconde Guerre mondiale].",
-   "img": "cod2",
-   "besoin": 1,
+   "ind": "Le retour à la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty: WWII] » sort le [d:3 novembre 2017]. Studio : [m:Sledgehammer Games]. Le retour à la Seconde Guerre mondiale.",
    "c": [
     "cod"
    ],
@@ -2532,17 +3200,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "En quelle année est sorti « Black Ops 4 » ?",
    "rep": [
-    "2005",
-    "2006",
-    "2007",
-    "2017"
+    "2018",
+    "2016",
+    "2015",
+    "2019"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Call of Duty 2] » est sorti en [d:2005]. Il raconte la [m:Seconde Guerre mondiale].",
-   "img": "cod2",
-   "besoin": 1,
+   "ind": "Il n’a pas de campagne solo classique.",
+   "syn": "« [m:Black Ops 4] » sort le [d:12 octobre 2018]. Studio : [m:Treyarch]. Il n’a pas de campagne solo classique.",
    "c": [
     "cod"
    ],
@@ -2550,17 +3216,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quel mois est sorti « Modern Warfare (2019) » ?",
    "rep": [
-    "Call of Duty 3",
-    "World at War",
-    "Black Ops",
-    "Vanguard"
+    "Octobre",
+    "Mars",
+    "Juin",
+    "Décembre"
    ],
-   "ind": "Il est sorti en 2006.",
-   "syn": "C’est « [m:Call of Duty 3] », sorti en [d:2006]. Il raconte la libération de la [l:Normandie], en [d:1944].",
-   "img": "cod3",
-   "besoin": 1,
+   "ind": "Les Call of Duty sortent presque toujours en automne.",
+   "syn": "« [m:Modern Warfare (2019)] » sort le [d:25 octobre 2019]. Studio : [m:Infinity Ward]. Il relance la série Modern Warfare.",
    "c": [
     "cod"
    ],
@@ -2568,17 +3232,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "En quelle année est sorti « Black Ops Cold War » ?",
    "rep": [
-    "2006",
-    "2008",
-    "2010",
-    "2021"
+    "2020",
+    "2022",
+    "2018",
+    "2019"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Call of Duty 3] » est sorti en [d:2006]. Il raconte la libération de la [l:Normandie], en [d:1944].",
-   "img": "cod3",
-   "besoin": 1,
+   "ind": "Il se passe au début des années 1980.",
+   "syn": "« [m:Black Ops Cold War] » sort le [d:13 novembre 2020]. Studio : [m:Treyarch et Raven Software]. Il se passe au début des années 1980.",
    "c": [
     "cod"
    ],
@@ -2586,17 +3248,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quelle année est sorti « Vanguard » ?",
    "rep": [
-    "World at War",
-    "Modern Warfare",
-    "Call of Duty: WWII",
-    "Call of Duty"
+    "2021",
+    "2022",
+    "2023",
+    "2019"
    ],
-   "ind": "Il est sorti en 2008.",
-   "syn": "C’est « [m:World at War] », sorti en [d:2008]. Il raconte la guerre dans le [l:Pacifique] et jusqu’à [l:Berlin].",
-   "img": "cod-waw",
-   "besoin": 1,
+   "ind": "Une équipe de soldats alliés pendant la Seconde Guerre mondiale.",
+   "syn": "« [m:Vanguard] » sort le [d:5 novembre 2021]. Studio : [m:Sledgehammer Games]. Une équipe de soldats alliés pendant la Seconde Guerre mondiale.",
    "c": [
     "cod"
    ],
@@ -2604,17 +3264,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "En quel mois est sorti « Modern Warfare II (2022) » ?",
    "rep": [
-    "2008",
-    "2007",
-    "2017",
-    "2003"
+    "Octobre",
+    "Mars",
+    "Juin",
+    "Décembre"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:World at War] » est sorti en [d:2008]. Il raconte la guerre dans le [l:Pacifique] et jusqu’à [l:Berlin].",
-   "img": "cod-waw",
-   "besoin": 1,
+   "ind": "Les Call of Duty sortent presque toujours en automne.",
+   "syn": "« [m:Modern Warfare II (2022)] » sort le [d:28 octobre 2022]. Studio : [m:Infinity Ward]. Son titre s’écrit avec un II en chiffres romains.",
    "c": [
     "cod"
    ],
@@ -2622,17 +3280,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quel mois est sorti « Modern Warfare III (2023) » ?",
    "rep": [
-    "Modern Warfare",
-    "Black Ops",
-    "Vanguard",
-    "Call of Duty 2"
+    "Novembre",
+    "Février",
+    "Mai",
+    "Août"
    ],
-   "ind": "Il est sorti en 2007.",
-   "syn": "C’est « [m:Modern Warfare] », sorti en [d:2007]. Il raconte une guerre moderne, inventée.",
-   "img": "cod-mw",
-   "besoin": 1,
+   "ind": "Les Call of Duty sortent presque toujours en automne.",
+   "syn": "« [m:Modern Warfare III (2023)] » sort le [d:10 novembre 2023]. Studio : [m:Sledgehammer Games]. Makarov y est de retour.",
    "c": [
     "cod"
    ],
@@ -2640,17 +3296,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "En quelle année est sorti « Black Ops 6 » ?",
    "rep": [
-    "2007",
-    "2010",
-    "2021",
-    "2005"
+    "2024",
+    "2025",
+    "2022",
+    "2023"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Modern Warfare] » est sorti en [d:2007]. Il raconte une guerre moderne, inventée.",
-   "img": "cod-mw",
-   "besoin": 1,
+   "ind": "Il se passe au début des années 1990.",
+   "syn": "« [m:Black Ops 6] » sort le [d:25 octobre 2024]. Studio : [m:Treyarch et Raven Software]. Il se passe au début des années 1990.",
    "c": [
     "cod"
    ],
@@ -2658,17 +3312,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "En quelle année est sorti « Black Ops 7 » ?",
    "rep": [
-    "Black Ops",
-    "Call of Duty: WWII",
-    "Call of Duty",
-    "Call of Duty 3"
+    "2025",
+    "2022",
+    "2024",
+    "2023"
    ],
-   "ind": "Il est sorti en 2010.",
-   "syn": "C’est « [m:Black Ops] », sorti en [d:2010]. Il raconte la [m:guerre froide], après 1945.",
-   "img": "cod-bo",
-   "besoin": 1,
+   "ind": "Il sort un an après Black Ops 6.",
+   "syn": "« [m:Black Ops 7] » sort le [d:14 novembre 2025]. Studio : [m:Treyarch et Raven Software]. Il sort un an après Black Ops 6.",
    "c": [
     "cod"
    ],
@@ -2676,17 +3328,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "Quel studio a développé « Call of Duty » (2003) ?",
    "rep": [
-    "2010",
-    "2017",
-    "2003",
-    "2006"
+    "Infinity Ward",
+    "Treyarch",
+    "Sledgehammer Games",
+    "Raven Software"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Black Ops] » est sorti en [d:2010]. Il raconte la [m:guerre froide], après 1945.",
-   "img": "cod-bo",
-   "besoin": 1,
+   "ind": "C’est le studio fondateur de la série.",
+   "syn": "« [m:Call of Duty] » est un jeu [m:Infinity Ward]. Trois studios se partagent surtout la série : [m:Infinity Ward], [m:Treyarch] et [m:Sledgehammer Games].",
    "c": [
     "cod"
    ],
@@ -2694,17 +3344,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "Quel studio a développé « World at War » (2008) ?",
    "rep": [
-    "Call of Duty: WWII",
-    "Vanguard",
-    "Call of Duty 2",
-    "World at War"
+    "Treyarch",
+    "Infinity Ward",
+    "Sledgehammer Games",
+    "Raven Software"
    ],
-   "ind": "Il est sorti en 2017.",
-   "syn": "C’est « [m:Call of Duty: WWII] », sorti en [d:2017]. Il raconte la [m:Seconde Guerre mondiale], du Débarquement au Rhin.",
-   "img": "cod-ww2",
-   "besoin": 1,
+   "ind": "C’est aussi le studio des Black Ops.",
+   "syn": "« [m:World at War] » est un jeu [m:Treyarch]. Trois studios se partagent surtout la série : [m:Infinity Ward], [m:Treyarch] et [m:Sledgehammer Games].",
    "c": [
     "cod"
    ],
@@ -2712,17 +3360,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "Quel studio a développé « Advanced Warfare » (2014) ?",
    "rep": [
-    "2017",
-    "2021",
-    "2005",
-    "2008"
+    "Sledgehammer Games",
+    "Infinity Ward",
+    "Treyarch",
+    "Raven Software"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Call of Duty: WWII] » est sorti en [d:2017]. Il raconte la [m:Seconde Guerre mondiale], du Débarquement au Rhin.",
-   "img": "cod-ww2",
-   "besoin": 1,
+   "ind": "Son nom veut dire « masse ».",
+   "syn": "« [m:Advanced Warfare] » est un jeu [m:Sledgehammer Games]. Trois studios se partagent surtout la série : [m:Infinity Ward], [m:Treyarch] et [m:Sledgehammer Games].",
    "c": [
     "cod"
    ],
@@ -2730,17 +3376,15 @@
   },
   {
    "t": "qcm",
-   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "q": "Quel studio a développé « Modern Warfare 2 » (2009) ?",
    "rep": [
-    "Vanguard",
-    "Call of Duty",
-    "Call of Duty 3",
-    "Modern Warfare"
+    "Infinity Ward",
+    "Treyarch",
+    "Sledgehammer Games",
+    "Raven Software"
    ],
-   "ind": "Il est sorti en 2021.",
-   "syn": "C’est « [m:Vanguard] », sorti en [d:2021]. Il raconte la [m:Seconde Guerre mondiale], sur plusieurs fronts.",
-   "img": "cod-van",
-   "besoin": 1,
+   "ind": "C’est aussi le studio du premier Call of Duty.",
+   "syn": "« [m:Modern Warfare 2] » est un jeu [m:Infinity Ward]. Trois studios se partagent surtout la série : [m:Infinity Ward], [m:Treyarch] et [m:Sledgehammer Games].",
    "c": [
     "cod"
    ],
@@ -2748,17 +3392,15 @@
   },
   {
    "t": "qcm",
-   "q": "En quelle année ce jeu est-il sorti ?",
+   "q": "Quelle entreprise édite Call of Duty ?",
    "rep": [
-    "2021",
-    "2003",
-    "2006",
-    "2007"
+    "Activision",
+    "Electronic Arts",
+    "Ubisoft",
+    "Rockstar Games"
    ],
-   "ind": "Regarde le soldat, l’arme et le style de l’image.",
-   "syn": "« [m:Vanguard] » est sorti en [d:2021]. Il raconte la [m:Seconde Guerre mondiale], sur plusieurs fronts.",
-   "img": "cod-van",
-   "besoin": 1,
+   "ind": "Son nom commence par un A.",
+   "syn": "[m:Activision] édite la série depuis [d:2003]. Microsoft a racheté l’entreprise en [d:octobre 2023].",
    "c": [
     "cod"
    ],
@@ -2766,17 +3408,15 @@
   },
   {
    "t": "qcm",
-   "q": "De quel jeu vient cette scène ?",
+   "q": "Que veut dire « Call of Duty » ?",
    "rep": [
-    "Call of Duty",
-    "Modern Warfare",
-    "Black Ops",
-    "Vanguard"
+    "L’appel du devoir",
+    "Le cri de la guerre",
+    "La force du soldat",
+    "Le prix de la victoire"
    ],
-   "ind": "On y voit une traversée du fleuve, à Stalingrad.",
-   "syn": "C’est « [m:Call of Duty] » : une traversée du fleuve, à Stalingrad. Le vrai fleuve s’appelle la [l:Volga]. La vraie bataille dure de [d:1942 à 1943].",
-   "img": "scene-stalingrad",
-   "besoin": 1,
+   "ind": "« Duty » se traduit par « devoir ».",
+   "syn": "« [m:Call] » veut dire « appel » et « [m:duty] » veut dire « devoir ».",
    "c": [
     "cod"
    ],
@@ -2784,17 +3424,15 @@
   },
   {
    "t": "qcm",
-   "q": "De quel jeu vient cette scène ?",
+   "q": "Quel épisode se passe en partie dans l’espace ?",
    "rep": [
-    "Call of Duty 2",
-    "Modern Warfare",
-    "Black Ops",
-    "Vanguard"
+    "Infinite Warfare",
+    "Advanced Warfare",
+    "Ghosts",
+    "Black Ops III"
    ],
-   "ind": "On y voit l’assaut de la pointe du Hoc.",
-   "syn": "C’est « [m:Call of Duty 2] » : l’assaut de la pointe du Hoc. La vraie [l:pointe du Hoc] est en Normandie. Des soldats américains ont grimpé la falaise le [d:6 juin 1944].",
-   "img": "scene-hoc",
-   "besoin": 1,
+   "ind": "Il est sorti en 2016.",
+   "syn": "« [m:Infinite Warfare] » sort en [d:2016]. On y pilote un vaisseau et on combat sur d’autres planètes.",
    "c": [
     "cod"
    ],
@@ -2802,17 +3440,15 @@
   },
   {
    "t": "qcm",
-   "q": "De quel jeu vient cette scène ?",
+   "q": "Quel épisode introduit les exosquelettes ?",
    "rep": [
-    "World at War",
-    "Modern Warfare",
-    "Black Ops",
-    "Vanguard"
+    "Advanced Warfare",
+    "Ghosts",
+    "Modern Warfare 3",
+    "Black Ops II"
    ],
-   "ind": "On y voit la prise du Reichstag, à Berlin.",
-   "syn": "C’est « [m:World at War] » : la prise du Reichstag, à Berlin. Le [m:Reichstag] est le parlement allemand. L’armée soviétique le prend en [d:1945].",
-   "img": "scene-reichstag",
-   "besoin": 1,
+   "ind": "Il est sorti en 2014.",
+   "syn": "Dans « [m:Advanced Warfare] » ([d:2014]), l’[m:exosquelette] permet de sauter plus haut et d’esquiver.",
    "c": [
     "cod"
    ],
@@ -2820,17 +3456,15 @@
   },
   {
    "t": "qcm",
-   "q": "De quel jeu vient cette scène ?",
+   "q": "Quel épisode est sorti sans campagne solo classique ?",
    "rep": [
-    "Call of Duty: WWII",
-    "Modern Warfare",
-    "Black Ops",
-    "Vanguard"
+    "Black Ops 4",
+    "Black Ops II",
+    "Vanguard",
+    "Ghosts"
    ],
-   "ind": "On y voit le Débarquement sur la plage d’Omaha.",
-   "syn": "C’est « [m:Call of Duty: WWII] » : le Débarquement sur la plage d’Omaha. [l:Omaha] est la plage la plus meurtrière du [d:6 juin 1944].",
-   "img": "scene-omaha",
-   "besoin": 1,
+   "ind": "Il est sorti en 2018.",
+   "syn": "« [m:Black Ops 4] » ([d:2018]) mise tout sur le multijoueur, les Zombies et le mode [m:Blackout].",
    "c": [
     "cod"
    ],
@@ -2838,12 +3472,2857 @@
   },
   {
    "t": "qcm",
-   "q": "Quel jour a eu lieu le Débarquement en Normandie ?",
+   "q": "Quel est le premier Call of Duty avec un mode Zombies ?",
+   "rep": [
+    "World at War",
+    "Black Ops",
+    "Modern Warfare 2",
+    "Call of Duty 3"
+   ],
+   "ind": "Il se passe pendant la Seconde Guerre mondiale.",
+   "syn": "Le mode [m:Zombies] apparaît dans « [m:World at War] », en [d:2008]. Il a été créé par [m:Treyarch].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-32"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel jeu de battle royale gratuit sort en mars 2020 ?",
+   "rep": [
+    "Warzone",
+    "Blackout",
+    "Fortnite",
+    "Apex Legends"
+   ],
+   "ind": "Il fait partie de la série Call of Duty.",
+   "syn": "« [m:Warzone] » sort le [d:10 mars 2020]. Il est gratuit et réunit jusqu’à 150 personnes par partie à son lancement.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-33"
+  },
+  {
+   "t": "qcm",
+   "q": "Que signifie la note PEGI 18 ?",
+   "rep": [
+    "Jeu réservé aux adultes",
+    "Jeu à 18 niveaux",
+    "Jeu pour 18 joueurs et joueuses",
+    "Jeu sorti en 2018"
+   ],
+   "ind": "C’est un âge.",
+   "syn": "[m:PEGI] indique l’âge conseillé. La plupart des Call of Duty sont classés [m:18], et quelques-uns [m:16].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-34"
+  },
+  {
+   "t": "vf",
+   "q": "« Black Ops » est sorti avant « Modern Warfare 2 ».",
+   "vrai": false,
+   "syn": "C’est faux. « [m:Modern Warfare 2] » sort en [d:2009], et « [m:Black Ops] » en [d:2010].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-35"
+  },
+  {
+   "t": "vf",
+   "q": "Il y a eu un nouveau Call of Duty chaque année de 2005 à 2025.",
+   "vrai": true,
+   "syn": "C’est vrai. Depuis [d:2005], un épisode principal sort [m:chaque année], presque toujours en automne.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-36"
+  },
+  {
+   "t": "vf",
+   "q": "« Call of Duty: WWII » est sorti avant « Infinite Warfare ».",
+   "vrai": false,
+   "syn": "C’est faux. « [m:Infinite Warfare] » date de [d:2016], et « [m:WWII] » de [d:2017].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-37"
+  },
+  {
+   "t": "ordre",
+   "q": "Range ces cinq premiers épisodes par date de sortie.",
+   "items": [
+    [
+     "Call of Duty",
+     "2003"
+    ],
+    [
+     "Call of Duty 2",
+     "2005"
+    ],
+    [
+     "Call of Duty 3",
+     "2006"
+    ],
+    [
+     "Call of Duty 4: Modern Warfare",
+     "2007"
+    ],
+    [
+     "World at War",
+     "2008"
+    ]
+   ],
+   "ind": "Le plus ancien : « Call of Duty ».",
+   "syn": "De [d:2003] à [d:2008] : « [m:Call of Duty] » ouvre la liste, « [m:World at War] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-38"
+  },
+  {
+   "t": "ordre",
+   "q": "Range les Black Ops du plus ancien au plus récent.",
+   "items": [
+    [
+     "Black Ops",
+     "2010"
+    ],
+    [
+     "Black Ops II",
+     "2012"
+    ],
+    [
+     "Black Ops III",
+     "2015"
+    ],
+    [
+     "Black Ops 4",
+     "2018"
+    ],
+    [
+     "Black Ops Cold War",
+     "2020"
+    ]
+   ],
+   "ind": "Le plus ancien : « Black Ops ».",
+   "syn": "De [d:2010] à [d:2020] : « [m:Black Ops] » ouvre la liste, « [m:Black Ops Cold War] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-39"
+  },
+  {
+   "t": "ordre",
+   "q": "Range ces épisodes par date de sortie.",
+   "items": [
+    [
+     "Modern Warfare 2",
+     "2009"
+    ],
+    [
+     "Black Ops",
+     "2010"
+    ],
+    [
+     "Modern Warfare 3",
+     "2011"
+    ],
+    [
+     "Black Ops II",
+     "2012"
+    ],
+    [
+     "Ghosts",
+     "2013"
+    ]
+   ],
+   "ind": "Le plus ancien : « Modern Warfare 2 ».",
+   "syn": "De [d:2009] à [d:2013] : « [m:Modern Warfare 2] » ouvre la liste, « [m:Ghosts] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-40"
+  },
+  {
+   "t": "ordre",
+   "q": "Du plus ancien au plus récent : range ces épisodes.",
+   "items": [
+    [
+     "Advanced Warfare",
+     "2014"
+    ],
+    [
+     "Black Ops III",
+     "2015"
+    ],
+    [
+     "Infinite Warfare",
+     "2016"
+    ],
+    [
+     "Call of Duty: WWII",
+     "2017"
+    ],
+    [
+     "Black Ops 4",
+     "2018"
+    ]
+   ],
+   "ind": "Le plus ancien : « Advanced Warfare ».",
+   "syn": "De [d:2014] à [d:2018] : « [m:Advanced Warfare] » ouvre la liste, « [m:Black Ops 4] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-41"
+  },
+  {
+   "t": "ordre",
+   "q": "Range les épisodes les plus récents.",
+   "items": [
+    [
+     "Vanguard",
+     "2021"
+    ],
+    [
+     "Modern Warfare II en chiffres romains",
+     "2022"
+    ],
+    [
+     "Modern Warfare III en chiffres romains",
+     "2023"
+    ],
+    [
+     "Black Ops 6",
+     "2024"
+    ],
+    [
+     "Black Ops 7",
+     "2025"
+    ]
+   ],
+   "ind": "Le plus ancien : « Vanguard ».",
+   "syn": "De [d:2021] à [d:2025] : « [m:Vanguard] » ouvre la liste, « [m:Black Ops 7] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-42"
+  },
+  {
+   "t": "ordre",
+   "q": "Range les Modern Warfare par date de sortie.",
+   "items": [
+    [
+     "Call of Duty 4: Modern Warfare",
+     "2007"
+    ],
+    [
+     "Modern Warfare 2",
+     "2009"
+    ],
+    [
+     "Modern Warfare 3",
+     "2011"
+    ],
+    [
+     "Modern Warfare, le reboot",
+     "2019"
+    ],
+    [
+     "Modern Warfare II en chiffres romains",
+     "2022"
+    ]
+   ],
+   "ind": "Le plus ancien : « Call of Duty 4: Modern Warfare ».",
+   "syn": "De [d:2007] à [d:2022] : « [m:Call of Duty 4: Modern Warfare] » ouvre la liste, « [m:Modern Warfare II (2022)] » la termine.",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-43"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque jeu à sa particularité.",
+   "paires": [
+    [
+     "Ghosts",
+     "Le chien Riley"
+    ],
+    [
+     "Advanced Warfare",
+     "Les exosquelettes"
+    ],
+    [
+     "Infinite Warfare",
+     "Les combats dans l’espace"
+    ],
+    [
+     "World at War",
+     "Les premiers zombies"
+    ]
+   ],
+   "ind": "Le chien porte un gilet dans l’épisode de 2013.",
+   "syn": "Chaque épisode a sa marque : un [m:chien], un [m:exosquelette], un vaisseau ou des [m:zombies].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-44"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque jeu à son année de sortie.",
+   "paires": [
+    [
+     "Modern Warfare 2",
+     "2009"
+    ],
+    [
+     "Black Ops II",
+     "2012"
+    ],
+    [
+     "WWII",
+     "2017"
+    ],
+    [
+     "Vanguard",
+     "2021"
+    ]
+   ],
+   "ind": "« WWII » sort dix ans après le premier Modern Warfare.",
+   "syn": "Des repères utiles : [d:2009], [d:2012], [d:2017] et [d:2021].",
+   "c": [
+    "cod"
+   ],
+   "id": "cod-45"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "AK-47",
+    "M16A4",
+    "SCAR-H",
+    "FAL"
+   ],
+   "ind": "Son chargeur est courbé, sa crosse souvent en bois.",
+   "syn": "L’[m:AK-47] est l’un des fusils les plus connus de la série. Il apparaît dans [m:Call of Duty 4], puis dans presque tous les épisodes modernes.",
+   "objet": "ak47",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "M4",
+    "AK-47",
+    "AUG",
+    "Galil"
+   ],
+   "ind": "C’est la carabine de l’armée américaine.",
+   "syn": "La [m:M4] est l’arme classique des [m:Modern Warfare]. Elle est précise et facile à contrôler.",
+   "objet": "m4a4",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "FAMAS",
+    "M16A4",
+    "G36C",
+    "SCAR-H"
+   ],
+   "ind": "Cette arme est française. On la surnomme « le clairon ».",
+   "syn": "Le [m:FAMAS] est un fusil français. Dans « [m:Black Ops] » ([d:2010]), beaucoup le considéraient comme le plus fort du jeu.",
+   "objet": "famas",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "M1 Garand",
+    "STG-44",
+    "Thompson",
+    "MP 40"
+   ],
+   "ind": "À la dernière balle, il fait un « ping » célèbre.",
+   "syn": "Le [m:M1 Garand] est le fusil américain des épisodes de la Seconde Guerre mondiale. Son [m:« ping »] signale que le chargeur est vide.",
+   "objet": "garand",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "Kar98k",
+    "STG-44",
+    "BAR",
+    "PPSh-41"
+   ],
+   "ind": "Un fusil à verrou allemand, célèbre dans Warzone.",
+   "syn": "Le [m:Kar98k] est présent dès le premier Call of Duty. Il a aussi dominé [m:Warzone] à ses débuts.",
+   "objet": "kar98k",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "MP 40",
+    "Thompson",
+    "PPSh-41",
+    "Sten"
+   ],
+   "ind": "Un pistolet-mitrailleur allemand à crosse repliable.",
+   "syn": "Le [m:MP 40] était redouté dans « [m:World at War] » ([d:2008]) : beaucoup le jugeaient trop puissant.",
+   "objet": "mp40",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "STG-44",
+    "BAR",
+    "M1 Garand",
+    "Thompson"
+   ],
+   "ind": "Ce fusil allemand a un long chargeur courbé.",
+   "syn": "Le [m:STG-44] est présent dès le premier jeu. Il apparaît aussi, par surprise, dans « [m:Call of Duty 4] », sous le nom de [m:MP44].",
+   "objet": "stg44",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "MG 42",
+    "BAR",
+    "Lewis",
+    "DP-28"
+   ],
+   "ind": "Une mitrailleuse allemande à tir très rapide.",
+   "syn": "La [m:MG 42] garde souvent les bunkers dans les épisodes de la [m:Seconde Guerre mondiale].",
+   "objet": "mg42",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "Panzerschreck",
+    "Javelin",
+    "RPG-7",
+    "Stinger"
+   ],
+   "ind": "Un lance-roquettes allemand muni d’un bouclier.",
+   "syn": "Le [m:Panzerschreck] sert à détruire les chars dans les épisodes de la [m:Seconde Guerre mondiale]. Les trois autres sont des armes [m:modernes].",
+   "objet": "panzerschreck",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "Luger",
+    "Desert Eagle",
+    "M1911",
+    ".44 Magnum"
+   ],
+   "ind": "Un pistolet allemand à la forme très inclinée.",
+   "syn": "Le [m:Luger] est le pistolet allemand des premiers épisodes.",
+   "objet": "p08",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "Vector",
+    "P90",
+    "MP7",
+    "UMP45"
+   ],
+   "ind": "Il est très compact, avec un chargeur droit.",
+   "syn": "Le [m:Vector] apparaît dans « [m:Modern Warfare 2] » ([d:2009]). En [d:2019], il revient sous le nom de [m:Fennec].",
+   "objet": "kriss",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "Five-seveN",
+    "Desert Eagle",
+    "M1911",
+    ".44 Magnum"
+   ],
+   "ind": "Un pistolet moderne, belge, presque tout en polymère.",
+   "syn": "Le [m:Five-seveN] est un pistolet courant des épisodes modernes, par exemple « [m:Black Ops II] ».",
+   "objet": "fiveseven",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-12"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme, que l’on retrouve dans Call of Duty ?",
+   "rep": [
+    "PP-19 Bizon",
+    "P90",
+    "MP7",
+    "MAC-10"
+   ],
+   "ind": "Son chargeur est un cylindre placé sous le canon.",
+   "syn": "Le [m:Bizon] a un chargeur en forme de tube. On le reconnaît dans « [m:Modern Warfare] » ([d:2019]).",
+   "objet": "bizon",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-13"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu l’arme « Intervention » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Modern Warfare 2 (2009)",
+    "Black Ops",
+    "Ghosts",
+    "WWII"
+   ],
+   "ind": "C’est aussi le jeu de la map Rust.",
+   "syn": "L’[m:Intervention] est un fusil de précision. Dans « [m:Modern Warfare 2] », elle devient l’arme des [m:trickshots] et des duels sur Rust.",
+   "img": "arme-intervention",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu l’arme « Ray Gun » apparaît-elle pour la première fois ?",
+   "rep": [
+    "World at War",
+    "Black Ops",
+    "Call of Duty 4: Modern Warfare",
+    "Advanced Warfare"
+   ],
+   "ind": "C’est le premier jeu avec un mode Zombies.",
+   "syn": "Le [m:Ray Gun] apparaît en [d:2008] dans le mode Zombies de « [m:World at War] ». Ce pistolet laser vert est devenu un symbole de la série.",
+   "img": "arme-raygun",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu l’arme « ACR » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Modern Warfare 2 (2009)",
+    "Call of Duty 3",
+    "Black Ops",
+    "World at War"
+   ],
+   "ind": "Il est sorti en 2009.",
+   "syn": "L’[m:ACR] est célèbre pour son recul presque nul. Il revient en [d:2023] dans « Modern Warfare III » sous le nom de [m:MCW].",
+   "img": "arme-acr",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-16"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel fusil à tir en rafale dominait le multijoueur de « Call of Duty 4 » ?",
+   "rep": [
+    "Le M16A4",
+    "Le FAMAS",
+    "L’AN-94",
+    "Le SCAR-H"
+   ],
+   "ind": "Il tire trois balles à la fois.",
+   "syn": "Le [m:M16A4] tire par rafales de [m:trois balles]. Dans « [m:Call of Duty 4] », une seule rafale suffisait souvent.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-17"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel pistolet-mitrailleur soviétique a marqué « World at War » ?",
+   "rep": [
+    "Le PPSh-41",
+    "Le MP 40",
+    "Le Sten",
+    "Le Thompson"
+   ],
+   "ind": "Son chargeur est un gros tambour rond.",
+   "syn": "Le [m:PPSh-41] tire très vite et contient beaucoup de balles. C’est l’une des armes préférées de « [m:World at War] ».",
+   "img": "arme-ppsh",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-18"
+  },
+  {
+   "t": "qcm",
+   "q": "Quels fusils à pompe, utilisés par deux, ont fait scandale dans « Modern Warfare 2 » (2009) ?",
+   "rep": [
+    "Les Model 1887",
+    "Les SPAS-12",
+    "Les Stakeout",
+    "Les KSG"
+   ],
+   "ind": "Leur nom contient une année.",
+   "syn": "Les [m:Model 1887] en [m:akimbo] touchaient beaucoup trop loin. Le studio a dû les corriger plusieurs fois.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-19"
+  },
+  {
+   "t": "qcm",
+   "q": "Que veut dire « akimbo » dans Call of Duty ?",
+   "rep": [
+    "Une arme dans chaque main",
+    "Tirer sans viser",
+    "Recharger en courant",
+    "Tirer accroupi"
+   ],
+   "ind": "Pense au chiffre deux.",
+   "syn": "En [m:akimbo], on tient [m:deux armes] à la fois. On tire plus, mais on ne peut plus viser.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-20"
+  },
+  {
+   "t": "qcm",
+   "q": "Qu’est-ce qu’un « quickscope » ?",
+   "rep": [
+    "Viser et tirer au fusil de précision en une fraction de seconde",
+    "Un viseur à point rouge",
+    "Un tir à travers un mur",
+    "Un rechargement rapide"
+   ],
+   "ind": "« Quick » veut dire rapide, « scope » veut dire lunette.",
+   "syn": "Le [m:quickscope] consiste à épauler et à tirer aussitôt. L’[m:Intervention] l’a rendu célèbre.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-21"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est l’effet principal d’un silencieux en multijoueur ?",
+   "rep": [
+    "Le tir n’apparaît plus sur la mini-carte",
+    "Les dégâts doublent",
+    "Le chargeur est plus grand",
+    "La portée augmente"
+   ],
+   "ind": "Il aide à rester discret(e).",
+   "syn": "Avec un [m:silencieux], on reste caché(e) de la [m:mini-carte]. En échange, la portée baisse souvent.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-22"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans « Modern Warfare 2 » (2009), quelle récompense arrête la partie après 25 éliminations d’affilée ?",
+   "rep": [
+    "La bombe nucléaire tactique",
+    "L’AC-130",
+    "Le Chopper Gunner",
+    "Le drone"
+   ],
+   "ind": "C’est la plus haute récompense du jeu.",
+   "syn": "La [m:Tactical Nuke] termine immédiatement la partie, et la personne qui la lance gagne. Il faut [m:25 éliminations] sans mourir.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-23"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans « Modern Warfare » (2019), sous quel nom retrouve-t-on le Vector ?",
+   "rep": [
+    "Fennec",
+    "MCW",
+    "Striker",
+    "Lachmann"
+   ],
+   "ind": "C’est aussi le nom d’un petit renard du désert.",
+   "syn": "Le [m:Vector] devient le [m:Fennec]. Les jeux récents changent souvent le nom des vraies armes.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-24"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque arme à sa catégorie.",
+   "paires": [
+    [
+     "Intervention",
+     "Fusil de précision"
+    ],
+    [
+     "MP5",
+     "Pistolet-mitrailleur"
+    ],
+    [
+     "Desert Eagle",
+     "Pistolet"
+    ],
+    [
+     "RPG-7",
+     "Lance-roquettes"
+    ]
+   ],
+   "ind": "« MP » veut dire pistolet-mitrailleur.",
+   "syn": "Connaître la [m:catégorie] aide à choisir : la [m:précision] de loin, le [m:pistolet-mitrailleur] de près.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-25"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque arme à son pays d’origine.",
+   "paires": [
+    [
+     "AK-47",
+     "Union soviétique"
+    ],
+    [
+     "FAMAS",
+     "France"
+    ],
+    [
+     "M1 Garand",
+     "États-Unis"
+    ],
+    [
+     "MP5",
+     "Allemagne"
+    ]
+   ],
+   "ind": "Le FAMAS a équipé l’armée française.",
+   "syn": "[m:AK-47] : [l:URSS]. [m:FAMAS] : [l:France]. [m:Garand] : [l:États-Unis]. [m:MP5] : [l:Allemagne].",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-26"
+  },
+  {
+   "t": "vf",
+   "q": "Le Ray Gun est une vraie arme utilisée pendant la guerre.",
+   "vrai": false,
+   "syn": "C’est faux. Le [m:Ray Gun] est un pistolet laser [m:inventé] pour le mode Zombies.",
+   "c": [
+    "coda"
+   ],
+   "id": "coda-27"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Nuketown » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops",
+    "Modern Warfare 2 (2009)",
+    "Call of Duty 4: Modern Warfare",
+    "Ghosts"
+   ],
+   "ind": "C’est une petite rue avec deux maisons, sur un site d’essais nucléaires.",
+   "syn": "[m:Nuketown] : une petite rue avec deux maisons, sur un site d’essais nucléaires. Elle apparaît dans « [m:Black Ops] ».",
+   "img": "map-nuketown",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Rust » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Modern Warfare 2 (2009)",
+    "Call of Duty 4: Modern Warfare",
+    "Black Ops",
+    "Modern Warfare 3 (2011)"
+   ],
+   "ind": "C’est une toute petite map dans le désert, autour d’une tour métallique.",
+   "syn": "[m:Rust] : une toute petite map dans le désert, autour d’une tour métallique. Elle apparaît dans « [m:Modern Warfare 2 (2009)] ».",
+   "img": "map-rust",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Terminal » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Modern Warfare 2 (2009)",
+    "Black Ops II",
+    "Call of Duty 4: Modern Warfare",
+    "Ghosts"
+   ],
+   "ind": "C’est un aéroport, avec un avion dans lequel on peut entrer.",
+   "syn": "[m:Terminal] : un aéroport, avec un avion dans lequel on peut entrer. Elle apparaît dans « [m:Modern Warfare 2 (2009)] ».",
+   "img": "map-terminal",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Highrise » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Modern Warfare 2 (2009)",
+    "Black Ops",
+    "Call of Duty 4: Modern Warfare",
+    "Advanced Warfare"
+   ],
+   "ind": "C’est le toit d’un gratte-ciel en construction.",
+   "syn": "[m:Highrise] : le toit d’un gratte-ciel en construction. Elle apparaît dans « [m:Modern Warfare 2 (2009)] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Shipment » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Call of Duty 4: Modern Warfare",
+    "World at War",
+    "Modern Warfare 2 (2009)",
+    "Black Ops"
+   ],
+   "ind": "C’est un carré minuscule rempli de conteneurs.",
+   "syn": "[m:Shipment] : un carré minuscule rempli de conteneurs. Elle apparaît dans « [m:Call of Duty 4: Modern Warfare] ».",
+   "img": "map-shipment",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Crash » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Call of Duty 4: Modern Warfare",
+    "Modern Warfare 2 (2009)",
+    "Modern Warfare 3 (2011)",
+    "Black Ops"
+   ],
+   "ind": "C’est une ville avec un hélicoptère écrasé au centre.",
+   "syn": "[m:Crash] : une ville avec un hélicoptère écrasé au centre. Elle apparaît dans « [m:Call of Duty 4: Modern Warfare] ».",
+   "img": "map-crash",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Vacant » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Call of Duty 4: Modern Warfare",
+    "Black Ops II",
+    "Ghosts",
+    "World at War"
+   ],
+   "ind": "C’est des bureaux abandonnés.",
+   "syn": "[m:Vacant] : des bureaux abandonnés. Elle apparaît dans « [m:Call of Duty 4: Modern Warfare] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Firing Range » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops",
+    "Modern Warfare 2 (2009)",
+    "Black Ops II",
+    "Ghosts"
+   ],
+   "ind": "C’est un terrain d’entraînement militaire, avec une tour en bois.",
+   "syn": "[m:Firing Range] : un terrain d’entraînement militaire, avec une tour en bois. Elle apparaît dans « [m:Black Ops] ».",
+   "img": "map-firing",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Summit » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops",
+    "Modern Warfare 3 (2011)",
+    "Call of Duty 4: Modern Warfare",
+    "Black Ops III"
+   ],
+   "ind": "C’est une base au sommet d’une montagne enneigée.",
+   "syn": "[m:Summit] : une base au sommet d’une montagne enneigée. Elle apparaît dans « [m:Black Ops] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Hijacked » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops II",
+    "Black Ops",
+    "Modern Warfare 2 (2009)",
+    "Ghosts"
+   ],
+   "ind": "C’est un yacht de luxe.",
+   "syn": "[m:Hijacked] : un yacht de luxe. Elle apparaît dans « [m:Black Ops II] ».",
+   "img": "map-hijacked",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Raid » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops II",
+    "Black Ops",
+    "Modern Warfare 3 (2011)",
+    "Infinite Warfare"
+   ],
+   "ind": "C’est une grande villa moderne à Los Angeles.",
+   "syn": "[m:Raid] : une grande villa moderne à Los Angeles. Elle apparaît dans « [m:Black Ops II] ».",
+   "img": "map-raid",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Standoff » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops II",
+    "World at War",
+    "Modern Warfare 2 (2009)",
+    "Advanced Warfare"
+   ],
+   "ind": "C’est un village près d’une frontière, avec une station-service.",
+   "syn": "[m:Standoff] : un village près d’une frontière, avec une station-service. Elle apparaît dans « [m:Black Ops II] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-12"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Castle » apparaît-elle pour la première fois ?",
+   "rep": [
+    "World at War",
+    "Call of Duty 4: Modern Warfare",
+    "Black Ops",
+    "Ghosts"
+   ],
+   "ind": "C’est un château japonais.",
+   "syn": "[m:Castle] : un château japonais. Elle apparaît dans « [m:World at War] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-13"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Combine » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Black Ops III",
+    "Black Ops II",
+    "Ghosts",
+    "Infinite Warfare"
+   ],
+   "ind": "C’est un centre de recherche en plein désert.",
+   "syn": "[m:Combine] : un centre de recherche en plein désert. Elle apparaît dans « [m:Black Ops III] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-14"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Octane » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Ghosts",
+    "Black Ops II",
+    "Modern Warfare 3 (2011)",
+    "Advanced Warfare"
+   ],
+   "ind": "C’est une station-service près de Las Vegas.",
+   "syn": "[m:Octane] : une station-service près de Las Vegas. Elle apparaît dans « [m:Ghosts] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu la map « Das Haus » apparaît-elle pour la première fois ?",
+   "rep": [
+    "Vanguard",
+    "WWII",
+    "World at War",
+    "Black Ops Cold War"
+   ],
+   "ind": "C’est un petit terrain d’entraînement qui imite un bâtiment.",
+   "syn": "[m:Das Haus] : un petit terrain d’entraînement qui imite un bâtiment. Elle apparaît dans « [m:Vanguard] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-16"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map se déroule sur un yacht ?",
+   "rep": [
+    "Hijacked",
+    "Shipment",
+    "Raid",
+    "Terminal"
+   ],
+   "ind": "Son nom veut dire « détourné ».",
+   "syn": "[m:Hijacked] se joue sur un yacht de luxe, dans « [m:Black Ops II] » ([d:2012]).",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-17"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map se déroule dans un aéroport ?",
+   "rep": [
+    "Terminal",
+    "Highrise",
+    "Crash",
+    "Summit"
+   ],
+   "ind": "C’est aussi le mot pour l’endroit où l’on embarque.",
+   "syn": "[m:Terminal] apparaît dans « [m:Modern Warfare 2] » ([d:2009]). Elle est revenue dans plusieurs épisodes.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-18"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map est peuplée de mannequins, autour de deux maisons ?",
+   "rep": [
+    "Nuketown",
+    "Vacant",
+    "Favela",
+    "Standoff"
+   ],
+   "ind": "C’est un faux quartier, construit pour un essai nucléaire.",
+   "syn": "[m:Nuketown] revient dans presque tous les jeux de [m:Treyarch]. De vraies fausses villes ont existé dans le désert du [l:Nevada], dans les années [d:1950].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-19"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map se situe à Rio de Janeiro ?",
+   "rep": [
+    "Favela",
+    "Rust",
+    "Crossfire",
+    "Castle"
+   ],
+   "ind": "Son nom désigne un quartier pauvre du Brésil.",
+   "syn": "[m:Favela] apparaît dans « [m:Modern Warfare 2] ». Elle se joue sur les toits et dans les ruelles de [l:Rio de Janeiro].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-20"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la toute première map de Warzone, en 2020 ?",
+   "rep": [
+    "Verdansk",
+    "Caldera",
+    "Al Mazrah",
+    "Urzikstan"
+   ],
+   "ind": "Cette ville imaginaire a un stade et un aéroport.",
+   "syn": "[m:Verdansk] ouvre [m:Warzone] en [d:mars 2020]. Elle est revenue en [d:avril 2025].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-21"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle petite map de Warzone s’inspire d’une île-prison ?",
+   "rep": [
+    "Rebirth Island",
+    "Caldera",
+    "Vondel",
+    "Verdansk"
+   ],
+   "ind": "Son nom veut dire « renaissance ».",
+   "syn": "[m:Rebirth Island] arrive en [d:décembre 2020]. Elle reprend une map de « Black Ops 4 » nommée [m:Alcatraz].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-22"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map de Warzone est une île du Pacifique ?",
+   "rep": [
+    "Caldera",
+    "Verdansk",
+    "Al Mazrah",
+    "Urzikstan"
+   ],
+   "ind": "Son nom désigne le cratère d’un volcan.",
+   "syn": "[m:Caldera] remplace Verdansk en [d:décembre 2021], avec « [m:Vanguard] ».",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-23"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la toute première map Zombies ?",
+   "rep": [
+    "Nacht der Untoten",
+    "Kino der Toten",
+    "Der Riese",
+    "Mob of the Dead"
+   ],
+   "ind": "Son nom allemand veut dire « la nuit des morts-vivants ».",
+   "syn": "[m:Nacht der Untoten] apparaît dans « [m:World at War] », en [d:2008]. C’est un simple bunker abandonné.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-24"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map Zombies se déroule dans un théâtre abandonné ?",
+   "rep": [
+    "Kino der Toten",
+    "Moon",
+    "Der Riese",
+    "Origins"
+   ],
+   "ind": "« Kino » veut dire cinéma en allemand.",
+   "syn": "[m:Kino der Toten] est la map de départ de « [m:Black Ops] » ([d:2010]). Son téléporteur mène à la salle de projection.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-25"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map Zombies se déroule dans la prison d’Alcatraz ?",
+   "rep": [
+    "Mob of the Dead",
+    "Shadows of Evil",
+    "Ascension",
+    "TranZit"
+   ],
+   "ind": "« Mob » désigne la mafia.",
+   "syn": "Dans [m:Mob of the Dead] (« [m:Black Ops II] »), quatre gangsters tentent de s’évader d’[l:Alcatraz].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-26"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle map Zombies se déroule pendant la Première Guerre mondiale ?",
+   "rep": [
+    "Origins",
+    "Buried",
+    "Kino der Toten",
+    "Moon"
+   ],
+   "ind": "Elle raconte le début de l’histoire.",
+   "syn": "[m:Origins], dans « [m:Black Ops II] », se passe dans les [m:tranchées], avec des robots géants.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-27"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu trouve-t-on la map Zombies « Shadows of Evil » ?",
+   "rep": [
+    "Black Ops III",
+    "Black Ops II",
+    "Black Ops 4",
+    "Black Ops"
+   ],
+   "ind": "Il est sorti en 2015.",
+   "syn": "[m:Shadows of Evil] ouvre les Zombies de « [m:Black Ops III] ». Elle se passe dans une ville des années [d:1940].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-28"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans quel jeu les zombies envahissent-ils un parc d’attractions spatial ?",
+   "rep": [
+    "Infinite Warfare",
+    "Black Ops 4",
+    "Advanced Warfare",
+    "WWII"
+   ],
+   "ind": "Il est sorti en 2016.",
+   "syn": "[m:Zombies in Spaceland] fait partie d’« [m:Infinite Warfare] » ([d:2016]). Le parc date des années [d:1980].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-29"
+  },
+  {
+   "t": "qcm",
+   "q": "En mode Zombies, à quoi sert la machine « Pack-a-Punch » ?",
+   "rep": [
+    "À améliorer son arme",
+    "À se soigner",
+    "À ouvrir une porte",
+    "À ralentir les zombies"
+   ],
+   "ind": "On y dépose son arme quelques secondes.",
+   "syn": "Le [m:Pack-a-Punch] rend l’arme bien plus puissante et change son [m:nom].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-30"
+  },
+  {
+   "t": "qcm",
+   "q": "En mode Zombies, quel atout augmente la résistance ?",
+   "rep": [
+    "Juggernog",
+    "Speed Cola",
+    "Quick Revive",
+    "Double Tap"
+   ],
+   "ind": "Sa machine est rouge.",
+   "syn": "[m:Juggernog] permet d’encaisser plus de coups. [m:Speed Cola] recharge plus vite, [m:Quick Revive] relève plus vite.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-31"
+  },
+  {
+   "t": "qcm",
+   "q": "En mode Zombies, que donne la « Mystery Box » ?",
+   "rep": [
+    "Une arme au hasard",
+    "Une vie",
+    "Une carte",
+    "Un raccourci"
+   ],
+   "ind": "On ne sait jamais ce qui va sortir.",
+   "syn": "La [m:Mystery Box] coûte 950 points et donne une [m:arme au hasard]. Avec de la chance, c’est le [m:Ray Gun].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-32"
+  },
+  {
+   "t": "ordre",
+   "q": "Range ces maps de Warzone par date d’arrivée.",
+   "items": [
+    [
+     "Verdansk",
+     "mars 2020"
+    ],
+    [
+     "Caldera",
+     "décembre 2021"
+    ],
+    [
+     "Al Mazrah",
+     "novembre 2022"
+    ],
+    [
+     "Urzikstan",
+     "décembre 2023"
+    ]
+   ],
+   "ind": "La première est la plus célèbre.",
+   "syn": "[m:Verdansk], [m:Caldera], [m:Al Mazrah], puis [m:Urzikstan] : une grande map par an, ou presque, de [d:2020 à 2023].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-33"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque map à son décor.",
+   "paires": [
+    [
+     "Hijacked",
+     "Un yacht"
+    ],
+    [
+     "Terminal",
+     "Un aéroport"
+    ],
+    [
+     "Summit",
+     "Une montagne enneigée"
+    ],
+    [
+     "Shipment",
+     "Des conteneurs"
+    ]
+   ],
+   "ind": "« Summit » veut dire sommet.",
+   "syn": "Le [m:nom] d’une map décrit souvent son [m:décor].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-34"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque map à son jeu d’origine.",
+   "paires": [
+    [
+     "Nuketown",
+     "Black Ops"
+    ],
+    [
+     "Rust",
+     "Modern Warfare 2"
+    ],
+    [
+     "Raid",
+     "Black Ops II"
+    ],
+    [
+     "Crash",
+     "Call of Duty 4"
+    ]
+   ],
+   "ind": "Rust et l’Intervention viennent du même jeu.",
+   "syn": "Quatre maps cultes : [m:Crash], [m:Rust], [m:Nuketown] et [m:Raid].",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-35"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque map Zombies à son jeu.",
+   "paires": [
+    [
+     "Nacht der Untoten",
+     "World at War"
+    ],
+    [
+     "Kino der Toten",
+     "Black Ops"
+    ],
+    [
+     "Mob of the Dead",
+     "Black Ops II"
+    ],
+    [
+     "Die Maschine",
+     "Black Ops Cold War"
+    ]
+   ],
+   "ind": "La toute première date de 2008.",
+   "syn": "[m:Treyarch] fait évoluer les Zombies depuis [d:2008], d’un petit bunker jusqu’à de vraies aventures.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-36"
+  },
+  {
+   "t": "vf",
+   "q": "Shipment est l’une des plus grandes maps de la série.",
+   "vrai": false,
+   "syn": "C’est faux. [m:Shipment] est l’une des plus [m:petites] : on peut croiser quelqu’un dès la première seconde.",
+   "c": [
+    "codm"
+   ],
+   "id": "codm-37"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel capitaine porte une moustache et un chapeau de brousse ?",
+   "rep": [
+    "John Price",
+    "Simon Riley",
+    "Alex Mason",
+    "Frank Woods"
+   ],
+   "ind": "On le voit souvent avec un cigare.",
+   "syn": "Le [p:capitaine Price] est le visage des [m:Modern Warfare]. Il est britannique et dirige la [m:Task Force 141].",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-1"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel personnage porte un masque à tête de mort ?",
+   "rep": [
+    "Ghost",
+    "Soap",
+    "Gaz",
+    "Makarov"
+   ],
+   "ind": "Son surnom veut dire « fantôme ».",
+   "syn": "[p:Simon « Ghost » Riley] apparaît dans « [m:Modern Warfare 2] » ([d:2009]). On ne voit presque jamais son visage.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-2"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est le surnom de John MacTavish ?",
+   "rep": [
+    "Soap",
+    "Ghost",
+    "Gaz",
+    "Roach"
+   ],
+   "ind": "En anglais, c’est aussi du savon.",
+   "syn": "[p:John « Soap » MacTavish] est écossais. On le joue dans « [m:Call of Duty 4] » ([d:2007]).",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-3"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est le grand méchant russe de la série Modern Warfare ?",
+   "rep": [
+    "Vladimir Makarov",
+    "Viktor Reznov",
+    "Raul Menendez",
+    "Nikolai Belinski"
+   ],
+   "ind": "Son nom est aussi celui d’un pistolet.",
+   "syn": "[p:Vladimir Makarov] est l’ennemi principal de « [m:Modern Warfare 2] » et « [m:3] ». Il revient en [d:2023].",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-4"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel soldat soviétique apparaît dans « World at War » et dans « Black Ops » ?",
+   "rep": [
+    "Viktor Reznov",
+    "Vladimir Makarov",
+    "Alex Mason",
+    "Imran Zakhaev"
+   ],
+   "ind": "Il commence son histoire à Stalingrad.",
+   "syn": "[p:Viktor Reznov] combat à [l:Stalingrad] dans « [m:World at War] », puis marque l’histoire de « [m:Black Ops] ».",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-5"
+  },
+  {
+   "t": "qcm",
+   "q": "Dans « Black Ops », quel héros entend des nombres dans sa tête ?",
+   "rep": [
+    "Alex Mason",
+    "Frank Woods",
+    "Jason Hudson",
+    "John Price"
+   ],
+   "ind": "« Les nombres, Mason ! »",
+   "syn": "[p:Alex Mason] est un agent de la CIA. La phrase sur les [m:nombres] est l’une des plus connues de la série.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-6"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel sergent est l’ami de Mason dans les Black Ops ?",
+   "rep": [
+    "Frank Woods",
+    "Simon Riley",
+    "John MacTavish",
+    "Tank Dempsey"
+   ],
+   "ind": "Son nom veut dire « bois ».",
+   "syn": "[p:Frank Woods] apparaît dans « [m:Black Ops] », « [m:Black Ops II] » et « [m:Cold War] ». On le croit mort plus d’une fois.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-7"
+  },
+  {
+   "t": "qcm",
+   "q": "Qui est l’ennemi principal de « Black Ops II » ?",
+   "rep": [
+    "Raul Menendez",
+    "Vladimir Makarov",
+    "Imran Zakhaev",
+    "Le général Shepherd"
+   ],
+   "ind": "Il vient du Nicaragua.",
+   "syn": "[p:Raul Menendez] veut se venger. Dans « [m:Black Ops II] », les choix de la personne qui joue changent la [m:fin] de l’histoire.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-8"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle le chien de « Ghosts » ?",
+   "rep": [
+    "Riley",
+    "Rex",
+    "Soap",
+    "Buddy"
+   ],
+   "ind": "C’est aussi le nom de famille de Ghost.",
+   "syn": "[p:Riley] est un berger allemand. On peut le diriger à distance dans « [m:Ghosts] » ([d:2013]).",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-9"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel général trahit son équipe dans « Modern Warfare 2 » (2009) ?",
+   "rep": [
+    "Shepherd",
+    "Price",
+    "MacMillan",
+    "Hudson"
+   ],
+   "ind": "Son nom veut dire « berger ».",
+   "syn": "Le [p:général Shepherd] trahit la [m:Task Force 141]. C’est l’un des moments les plus marquants du jeu.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-10"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle l’équipe d’élite de Price, Soap et Ghost ?",
+   "rep": [
+    "La Task Force 141",
+    "La Shadow Company",
+    "Les Ghosts",
+    "Le SOG"
+   ],
+   "ind": "Son nom contient un nombre.",
+   "syn": "La [m:Task Force 141] réunit des soldats d’élite de plusieurs pays. Elle est [m:imaginaire].",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-11"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel savant allemand fait partie des quatre héros des Zombies ?",
+   "rep": [
+    "Edward Richtofen",
+    "Nikolai Belinski",
+    "Takeo Masaki",
+    "Tank Dempsey"
+   ],
+   "ind": "Son nom ressemble à celui du Baron rouge.",
+   "syn": "Les quatre héros sont [p:Richtofen], [p:Dempsey], [p:Nikolai] et [p:Takeo]. On les suit de « [m:World at War] » à « [m:Black Ops 4] ».",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-12"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque personnage à sa série.",
+   "paires": [
+    [
+     "Price",
+     "Modern Warfare"
+    ],
+    [
+     "Woods",
+     "Black Ops"
+    ],
+    [
+     "Riley, le chien",
+     "Ghosts"
+    ],
+    [
+     "Richtofen",
+     "Zombies"
+    ]
+   ],
+   "ind": "Woods est l’ami de Mason.",
+   "syn": "Chaque sous-série a ses héros : [p:Price] pour [m:Modern Warfare], [p:Woods] pour [m:Black Ops].",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-13"
+  },
+  {
+   "t": "paires",
+   "q": "Associe chaque surnom au vrai nom.",
+   "paires": [
+    [
+     "Ghost",
+     "Simon Riley"
+    ],
+    [
+     "Soap",
+     "John MacTavish"
+    ],
+    [
+     "Gaz",
+     "Kyle Garrick"
+    ],
+    [
+     "Roach",
+     "Gary Sanderson"
+    ]
+   ],
+   "ind": "Soap est écossais.",
+   "syn": "Dans les Modern Warfare, on s’appelle par [m:surnom] : [p:Ghost], [p:Soap], [p:Gaz], [p:Roach].",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-14"
+  },
+  {
+   "t": "vf",
+   "q": "Ghost et Price ont vraiment existé.",
+   "vrai": false,
+   "syn": "C’est faux. Ce sont des personnages [m:inventés]. Le SAS, l’unité britannique de [p:Price], existe vraiment.",
+   "c": [
+    "codp"
+   ],
+   "id": "codp-15"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty",
+    "Ghosts",
+    "Black Ops 7",
+    "World at War"
+   ],
+   "ind": "Le tout premier épisode, sorti sur PC.",
+   "syn": "« [m:Call of Duty] » est sorti le [d:29 octobre 2003]. Le tout premier épisode, sorti sur PC.",
+   "img": "cod1",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-46"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2003",
+    "2002",
+    "2006",
+    "2004"
+   ],
+   "ind": "Le tout premier épisode, sorti sur PC.",
+   "syn": "« [m:Call of Duty] » est sorti le [d:29 octobre 2003].",
+   "img": "cod1",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-47"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty 2",
+    "World at War",
+    "Vanguard",
+    "Modern Warfare III (2023)"
+   ],
+   "ind": "On y joue des soldats soviétiques, britanniques et américains.",
+   "syn": "« [m:Call of Duty 2] » est sorti le [d:25 octobre 2005]. On y joue des soldats soviétiques, britanniques et américains.",
+   "img": "cod2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-48"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2005",
+    "2002",
+    "2006",
+    "2007"
+   ],
+   "ind": "On y joue des soldats soviétiques, britanniques et américains.",
+   "syn": "« [m:Call of Duty 2] » est sorti le [d:25 octobre 2005].",
+   "img": "cod2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-49"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty 3",
+    "Black Ops",
+    "Modern Warfare II (2022)",
+    "Call of Duty: WWII"
+   ],
+   "ind": "La campagne raconte la bataille de Normandie.",
+   "syn": "« [m:Call of Duty 3] » est sorti le [d:7 novembre 2006]. La campagne raconte la bataille de Normandie.",
+   "img": "cod3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-50"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2006",
+    "2007",
+    "2005",
+    "2009"
+   ],
+   "ind": "La campagne raconte la bataille de Normandie.",
+   "syn": "« [m:Call of Duty 3] » est sorti le [d:7 novembre 2006].",
+   "img": "cod3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-51"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty 4: Modern Warfare",
+    "Modern Warfare (2019)",
+    "Black Ops 4",
+    "Black Ops 6"
+   ],
+   "ind": "Le premier épisode qui quitte la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty 4: Modern Warfare] » est sorti le [d:5 novembre 2007]. Le premier épisode qui quitte la Seconde Guerre mondiale.",
+   "img": "cod-mw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-52"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2007",
+    "2009",
+    "2004",
+    "2006"
+   ],
+   "ind": "Le premier épisode qui quitte la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty 4: Modern Warfare] » est sorti le [d:5 novembre 2007].",
+   "img": "cod-mw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-53"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "World at War",
+    "Black Ops Cold War",
+    "Call of Duty: WWII",
+    "Black Ops II"
+   ],
+   "ind": "Le premier avec un mode Zombies.",
+   "syn": "« [m:World at War] » est sorti le [d:11 novembre 2008]. Le premier avec un mode Zombies.",
+   "img": "cod-waw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-54"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2008",
+    "2009",
+    "2010",
+    "2011"
+   ],
+   "ind": "Le premier avec un mode Zombies.",
+   "syn": "« [m:World at War] » est sorti le [d:11 novembre 2008].",
+   "img": "cod-waw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-55"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare 2",
+    "Call of Duty 3",
+    "Modern Warfare III (2023)",
+    "World at War"
+   ],
+   "ind": "Celui de Rust, de Terminal et du fusil Intervention.",
+   "syn": "« [m:Modern Warfare 2] » est sorti le [d:10 novembre 2009]. Celui de Rust, de Terminal et du fusil Intervention.",
+   "img": "cod-mw2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-56"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2009",
+    "2010",
+    "2008",
+    "2012"
+   ],
+   "ind": "Celui de Rust, de Terminal et du fusil Intervention.",
+   "syn": "« [m:Modern Warfare 2] » est sorti le [d:10 novembre 2009].",
+   "img": "cod-mw2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-57"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops",
+    "Call of Duty",
+    "Call of Duty: WWII",
+    "Black Ops 4"
+   ],
+   "ind": "Une histoire d’espions pendant la guerre froide.",
+   "syn": "« [m:Black Ops] » est sorti le [d:9 novembre 2010]. Une histoire d’espions pendant la guerre froide.",
+   "img": "cod-bo",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-58"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2010",
+    "2007",
+    "2009",
+    "2012"
+   ],
+   "ind": "Une histoire d’espions pendant la guerre froide.",
+   "syn": "« [m:Black Ops] » est sorti le [d:9 novembre 2010].",
+   "img": "cod-bo",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-59"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare 3",
+    "Black Ops Cold War",
+    "Ghosts",
+    "Infinite Warfare"
+   ],
+   "ind": "La fin de la première trilogie Modern Warfare.",
+   "syn": "« [m:Modern Warfare 3] » est sorti le [d:8 novembre 2011]. La fin de la première trilogie Modern Warfare.",
+   "img": "cod-mw3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-60"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2011",
+    "2010",
+    "2013",
+    "2009"
+   ],
+   "ind": "La fin de la première trilogie Modern Warfare.",
+   "syn": "« [m:Modern Warfare 3] » est sorti le [d:8 novembre 2011].",
+   "img": "cod-mw3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-61"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops II",
+    "Call of Duty 2",
+    "Modern Warfare II (2022)",
+    "Black Ops Cold War"
+   ],
+   "ind": "La campagne alterne entre les années 1980 et 2025.",
+   "syn": "« [m:Black Ops II] » est sorti le [d:13 novembre 2012]. La campagne alterne entre les années 1980 et 2025.",
+   "img": "cod-bo2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-62"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2012",
+    "2011",
+    "2009",
+    "2013"
+   ],
+   "ind": "La campagne alterne entre les années 1980 et 2025.",
+   "syn": "« [m:Black Ops II] » est sorti le [d:13 novembre 2012].",
+   "img": "cod-bo2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-63"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Ghosts",
+    "Call of Duty 4: Modern Warfare",
+    "Call of Duty 2",
+    "Black Ops"
+   ],
+   "ind": "Un chien, Riley, accompagne l’équipe.",
+   "syn": "« [m:Ghosts] » est sorti le [d:5 novembre 2013]. Un chien, Riley, accompagne l’équipe.",
+   "img": "cod-ghosts",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-64"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2013",
+    "2012",
+    "2010",
+    "2015"
+   ],
+   "ind": "Un chien, Riley, accompagne l’équipe.",
+   "syn": "« [m:Ghosts] » est sorti le [d:5 novembre 2013].",
+   "img": "cod-ghosts",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-65"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Advanced Warfare",
+    "Modern Warfare III (2023)",
+    "Vanguard",
+    "Ghosts"
+   ],
+   "ind": "Les soldats portent un exosquelette.",
+   "syn": "« [m:Advanced Warfare] » est sorti le [d:4 novembre 2014]. Les soldats portent un exosquelette.",
+   "img": "cod-aw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-66"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2014",
+    "2016",
+    "2013",
+    "2017"
+   ],
+   "ind": "Les soldats portent un exosquelette.",
+   "syn": "« [m:Advanced Warfare] » est sorti le [d:4 novembre 2014].",
+   "img": "cod-aw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-67"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops III",
+    "Call of Duty 4: Modern Warfare",
+    "Call of Duty 2",
+    "World at War"
+   ],
+   "ind": "Les « spécialistes » ont chacun un pouvoir.",
+   "syn": "« [m:Black Ops III] » est sorti le [d:6 novembre 2015]. Les « spécialistes » ont chacun un pouvoir.",
+   "img": "cod-bo3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-68"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2015",
+    "2013",
+    "2012",
+    "2018"
+   ],
+   "ind": "Les « spécialistes » ont chacun un pouvoir.",
+   "syn": "« [m:Black Ops III] » est sorti le [d:6 novembre 2015].",
+   "img": "cod-bo3",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-69"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Infinite Warfare",
+    "Black Ops II",
+    "Vanguard",
+    "Black Ops 7"
+   ],
+   "ind": "Une partie du jeu se passe dans l’espace.",
+   "syn": "« [m:Infinite Warfare] » est sorti le [d:4 novembre 2016]. Une partie du jeu se passe dans l’espace.",
+   "img": "cod-iw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-70"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2016",
+    "2014",
+    "2019",
+    "2018"
+   ],
+   "ind": "Une partie du jeu se passe dans l’espace.",
+   "syn": "« [m:Infinite Warfare] » est sorti le [d:4 novembre 2016].",
+   "img": "cod-iw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-71"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Call of Duty: WWII",
+    "Black Ops 6",
+    "Advanced Warfare",
+    "Ghosts"
+   ],
+   "ind": "Le retour à la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty: WWII] » est sorti le [d:3 novembre 2017]. Le retour à la Seconde Guerre mondiale.",
+   "img": "cod-ww2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-72"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2017",
+    "2020",
+    "2016",
+    "2014"
+   ],
+   "ind": "Le retour à la Seconde Guerre mondiale.",
+   "syn": "« [m:Call of Duty: WWII] » est sorti le [d:3 novembre 2017].",
+   "img": "cod-ww2",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-73"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops 4",
+    "Modern Warfare II (2022)",
+    "Black Ops 6",
+    "Modern Warfare 2"
+   ],
+   "ind": "Il n’a pas de campagne solo classique.",
+   "syn": "« [m:Black Ops 4] » est sorti le [d:12 octobre 2018]. Il n’a pas de campagne solo classique.",
+   "img": "cod-bo4",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-74"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2018",
+    "2020",
+    "2016",
+    "2017"
+   ],
+   "ind": "Il n’a pas de campagne solo classique.",
+   "syn": "« [m:Black Ops 4] » est sorti le [d:12 octobre 2018].",
+   "img": "cod-bo4",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-75"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare (2019)",
+    "Black Ops Cold War",
+    "Infinite Warfare",
+    "Modern Warfare 3"
+   ],
+   "ind": "Il relance la série Modern Warfare.",
+   "syn": "« [m:Modern Warfare (2019)] » est sorti le [d:25 octobre 2019]. Il relance la série Modern Warfare.",
+   "img": "cod-mw19",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-76"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2019",
+    "2020",
+    "2021",
+    "2018"
+   ],
+   "ind": "Il relance la série Modern Warfare.",
+   "syn": "« [m:Modern Warfare (2019)] » est sorti le [d:25 octobre 2019].",
+   "img": "cod-mw19",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-77"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops Cold War",
+    "Modern Warfare (2019)",
+    "Black Ops 6",
+    "Call of Duty 2"
+   ],
+   "ind": "Il se passe au début des années 1980.",
+   "syn": "« [m:Black Ops Cold War] » est sorti le [d:13 novembre 2020]. Il se passe au début des années 1980.",
+   "img": "cod-cw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-78"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2020",
+    "2018",
+    "2021",
+    "2022"
+   ],
+   "ind": "Il se passe au début des années 1980.",
+   "syn": "« [m:Black Ops Cold War] » est sorti le [d:13 novembre 2020].",
+   "img": "cod-cw",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-79"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Vanguard",
+    "Advanced Warfare",
+    "Call of Duty 3",
+    "Black Ops II"
+   ],
+   "ind": "Une équipe de soldats alliés pendant la Seconde Guerre mondiale.",
+   "syn": "« [m:Vanguard] » est sorti le [d:5 novembre 2021]. Une équipe de soldats alliés pendant la Seconde Guerre mondiale.",
+   "img": "cod-van",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-80"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2021",
+    "2018",
+    "2019",
+    "2023"
+   ],
+   "ind": "Une équipe de soldats alliés pendant la Seconde Guerre mondiale.",
+   "syn": "« [m:Vanguard] » est sorti le [d:5 novembre 2021].",
+   "img": "cod-van",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-81"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare II (2022)",
+    "Call of Duty 2",
+    "World at War",
+    "Black Ops"
+   ],
+   "ind": "Son titre s’écrit avec un II en chiffres romains.",
+   "syn": "« [m:Modern Warfare II (2022)] » est sorti le [d:28 octobre 2022]. Son titre s’écrit avec un II en chiffres romains.",
+   "img": "cod-mwii",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-82"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2022",
+    "2021",
+    "2023",
+    "2024"
+   ],
+   "ind": "Son titre s’écrit avec un II en chiffres romains.",
+   "syn": "« [m:Modern Warfare II (2022)] » est sorti le [d:28 octobre 2022].",
+   "img": "cod-mwii",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-83"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Modern Warfare III (2023)",
+    "World at War",
+    "Vanguard",
+    "Infinite Warfare"
+   ],
+   "ind": "Makarov y est de retour.",
+   "syn": "« [m:Modern Warfare III (2023)] » est sorti le [d:10 novembre 2023]. Makarov y est de retour.",
+   "img": "cod-mwiii",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-84"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2023",
+    "2020",
+    "2025",
+    "2021"
+   ],
+   "ind": "Makarov y est de retour.",
+   "syn": "« [m:Modern Warfare III (2023)] » est sorti le [d:10 novembre 2023].",
+   "img": "cod-mwiii",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-85"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops 6",
+    "Black Ops III",
+    "Vanguard",
+    "Call of Duty: WWII"
+   ],
+   "ind": "Il se passe au début des années 1990.",
+   "syn": "« [m:Black Ops 6] » est sorti le [d:25 octobre 2024]. Il se passe au début des années 1990.",
+   "img": "cod-bo6",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-86"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2024",
+    "2025",
+    "2021",
+    "2022"
+   ],
+   "ind": "Il se passe au début des années 1990.",
+   "syn": "« [m:Black Ops 6] » est sorti le [d:25 octobre 2024].",
+   "img": "cod-bo6",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-87"
+  },
+  {
+   "t": "qcm",
+   "q": "Quel est ce jeu, d’après sa jaquette ?",
+   "rep": [
+    "Black Ops 7",
+    "Modern Warfare 3",
+    "Call of Duty 3",
+    "World at War"
+   ],
+   "ind": "Il sort un an après Black Ops 6.",
+   "syn": "« [m:Black Ops 7] » est sorti le [d:14 novembre 2025]. Il sort un an après Black Ops 6.",
+   "img": "cod-bo7",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-88"
+  },
+  {
+   "t": "qcm",
+   "q": "D’après sa jaquette, en quelle année ce jeu est-il sorti ?",
+   "rep": [
+    "2025",
+    "2024",
+    "2022",
+    "2023"
+   ],
+   "ind": "Il sort un an après Black Ops 6.",
+   "syn": "« [m:Black Ops 7] » est sorti le [d:14 novembre 2025].",
+   "img": "cod-bo7",
+   "besoin": 1,
+   "c": [
+    "cod"
+   ],
+   "id": "cod-89"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Nuketown",
+    "Rust",
+    "Crash",
+    "Hijacked"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Nuketown], l’une des maps les plus connues de la série.",
+   "img": "map-nuketown",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-38"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Rust",
+    "Hijacked",
+    "Nuketown",
+    "Firing Range"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Rust], l’une des maps les plus connues de la série.",
+   "img": "map-rust",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-39"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Terminal",
+    "Raid",
+    "Kino der Toten",
+    "Shipment"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Terminal], l’une des maps les plus connues de la série.",
+   "img": "map-terminal",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-40"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Shipment",
+    "Kino der Toten",
+    "Hijacked",
+    "Nuketown"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Shipment], l’une des maps les plus connues de la série.",
+   "img": "map-shipment",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-41"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Crash",
+    "Hijacked",
+    "Nuketown",
+    "Verdansk"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Crash], l’une des maps les plus connues de la série.",
+   "img": "map-crash",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-42"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Firing Range",
+    "Verdansk",
+    "Rust",
+    "Raid"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Firing Range], l’une des maps les plus connues de la série.",
+   "img": "map-firing",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-43"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Hijacked",
+    "Rust",
+    "Raid",
+    "Kino der Toten"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Hijacked], l’une des maps les plus connues de la série.",
+   "img": "map-hijacked",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-44"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Raid",
+    "Rust",
+    "Nuketown",
+    "Hijacked"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Raid], l’une des maps les plus connues de la série.",
+   "img": "map-raid",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-45"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Kino der Toten",
+    "Terminal",
+    "Rust",
+    "Nuketown"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Kino der Toten], l’une des maps les plus connues de la série.",
+   "img": "map-kino",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-46"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette map ?",
+   "rep": [
+    "Verdansk",
+    "Crash",
+    "Nuketown",
+    "Rust"
+   ],
+   "ind": "Regarde les bâtiments et le décor.",
+   "syn": "C’est [m:Verdansk], l’une des maps les plus connues de la série.",
+   "img": "map-verdansk",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-47"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "Intervention",
+    "MP5",
+    "ACR",
+    "Ray Gun"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:Intervention], l’une des plus connues de la série.",
+   "img": "arme-intervention",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-28"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "Ray Gun",
+    "MP5",
+    "Commando",
+    "ACR"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:Ray Gun], l’une des plus connues de la série.",
+   "img": "arme-raygun",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-29"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "ACR",
+    "Commando",
+    "Intervention",
+    "Ray Gun"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:ACR], l’une des plus connues de la série.",
+   "img": "arme-acr",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-30"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "PPSh-41",
+    "Intervention",
+    "ACR",
+    "Commando"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:PPSh-41], l’une des plus connues de la série.",
+   "img": "arme-ppsh",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-31"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "MP5",
+    "ACR",
+    "Intervention",
+    "Commando"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:MP5], l’une des plus connues de la série.",
+   "img": "arme-mp5",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-32"
+  },
+  {
+   "t": "qcm",
+   "q": "Comment s’appelle cette arme ?",
+   "rep": [
+    "Commando",
+    "Ray Gun",
+    "Intervention",
+    "MP5"
+   ],
+   "ind": "Observe sa forme et son chargeur.",
+   "syn": "C’est l’arme [m:Commando], l’une des plus connues de la série.",
+   "img": "arme-commando",
+   "besoin": 1,
+   "c": [
+    "coda"
+   ],
+   "id": "coda-33"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty",
+    "Black Ops",
+    "Modern Warfare 3",
+    "Vanguard"
+   ],
+   "ind": "On y voit une traversée du fleuve, à Stalingrad.",
+   "syn": "C’est « [m:Call of Duty] » : une traversée du fleuve, à Stalingrad. Le vrai fleuve s’appelle la [l:Volga]. La vraie bataille dure de [d:1942 à 1943].",
+   "img": "scene-stalingrad",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-48"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty 2",
+    "Black Ops",
+    "Modern Warfare 3",
+    "Vanguard"
+   ],
+   "ind": "On y voit l’assaut de la pointe du Hoc.",
+   "syn": "C’est « [m:Call of Duty 2] » : l’assaut de la pointe du Hoc. La vraie [l:pointe du Hoc] est en Normandie. Des soldats américains ont grimpé la falaise le [d:6 juin 1944].",
+   "img": "scene-hoc",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-49"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "World at War",
+    "Black Ops",
+    "Modern Warfare 3",
+    "Vanguard"
+   ],
+   "ind": "On y voit la prise du Reichstag, à Berlin.",
+   "syn": "C’est « [m:World at War] » : la prise du Reichstag, à Berlin. Le [m:Reichstag] est le parlement allemand. L’armée soviétique le prend en [d:1945].",
+   "img": "scene-reichstag",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-50"
+  },
+  {
+   "t": "qcm",
+   "q": "De quel jeu vient cette scène ?",
+   "rep": [
+    "Call of Duty: WWII",
+    "Black Ops",
+    "Modern Warfare 3",
+    "Vanguard"
+   ],
+   "ind": "On y voit le Débarquement sur la plage d’Omaha.",
+   "syn": "C’est « [m:Call of Duty: WWII] » : le Débarquement sur la plage d’Omaha. [l:Omaha] est la plage la plus meurtrière du [d:6 juin 1944].",
+   "img": "scene-omaha",
+   "besoin": 1,
+   "c": [
+    "codm"
+   ],
+   "id": "codm-51"
+  },
+  {
+   "t": "qcm",
+   "q": "Quelle est la date du débarquement en Normandie ?",
    "rep": [
     "Le 6 juin 1944",
-    "Le 14 juillet 1789",
-    "Le 11 novembre 1918",
-    "Le 8 mai 1945"
+    "Le 8 mai 1945",
+    "Le 25 août 1944",
+    "Le 18 juin 1940"
    ],
    "ind": "C’est au début de l’été 1944.",
    "syn": "Le [d:6 juin 1944], plus de 150 000 soldats alliés arrivent en [l:Normandie], par la mer et par les airs. On l’appelle le [m:jour J].",
@@ -2854,12 +6333,12 @@
   },
   {
    "t": "qcm",
-   "q": "Combien d’années séparent la fin de la Première et le début de la Seconde Guerre mondiale ?",
+   "q": "Combien d’années séparent les deux guerres mondiales ?",
    "rep": [
     "21 ans",
-    "2 ans",
-    "50 ans",
-    "100 ans"
+    "15 ans",
+    "27 ans",
+    "31 ans"
    ],
    "ind": "Calcule : 1939 − 1918.",
    "syn": "De [d:1918] à [d:1939], il y a 21 ans. Des soldats de 14 ont vu leurs propres enfants partir à la guerre. On appelle cette période l’[m:entre-deux-guerres].",
@@ -2870,12 +6349,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quel jour la France et l’Allemagne signent-elles l’armistice de la Première Guerre mondiale ?",
+   "q": "À quelle date l’armistice de la Première Guerre mondiale est-il signé ?",
    "rep": [
     "Le 11 novembre 1918",
-    "Le 1er janvier 1914",
-    "Le 6 juin 1944",
-    "Le 25 décembre 1916"
+    "Le 28 juin 1919",
+    "Le 8 mai 1918",
+    "Le 3 août 1914"
    ],
    "ind": "C’est un jour férié, en automne.",
    "syn": "L’[m:armistice] est signé au petit matin du [d:11 novembre 1918]. Les armes se taisent à 11 heures.",
@@ -2886,12 +6365,12 @@
   },
   {
    "t": "qcm",
-   "q": "Quand Paris est-elle libérée ?",
+   "q": "À quelle date Paris est-elle libérée ?",
    "rep": [
     "Le 25 août 1944",
-    "Le 25 août 1914",
-    "Le 1er mai 1950",
-    "Le 18 juin 1940"
+    "Le 6 juin 1944",
+    "Le 8 mai 1945",
+    "Le 23 novembre 1944"
    ],
    "ind": "C’est l’été, deux mois après le Débarquement.",
    "syn": "[l:Paris] est libérée le [d:25 août 1944]. Les Parisiens se sont soulevés, et la division du général [p:Leclerc] est arrivée.",
